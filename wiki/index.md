@@ -1,6 +1,6 @@
 # OSS Security KB — Master Index
 
-*321 tracked pages across 9 ecosystems. Last updated: 2026-11-28.*
+*322 tracked pages across 9 ecosystems. Last updated: 2026-11-29.*
 
 ## npm (94)
 
@@ -172,8 +172,9 @@
 - [[dotnet/MailKit]] — cross-platform .NET email client (SMTP/IMAP/POP3/S-MIME) and MimeKit MIME library · advisory mapped · 3 GHSA advisories: transitive DoS (GHSA-gmc6-fwg3-75m5 High, fixed MimeKit 4.7.1), CRLF→SMTP command injection (GHSA-g7hc-96xr-gvvx Moderate CVE-2026-30227, fixed 4.15.1), and STARTTLS response injection (GHSA-9j88-vvj5-vhgr High CVE-2026-41319, fixed 4.16.0); current 4.18.1 unaffected
 - [[dotnet/Idunno.AntiCsrf]] — legacy ASP.NET WebForms anti-CSRF module (CodePlex DLL, not on NuGet) · advisory mapped · unauthenticated ObjectStateFormatter deserialization RCE (CVE-2026-131914 Critical, CISA KEV 2026-11-24); defunct, no fix, remove the module
 
-## Python / PyPI (35)
+## Python / PyPI (36)
 
+- [[python/gpustack]] — GPU cluster manager and model-serving control plane · advisory mapped · 4 advisories 2026: loopback-trust admin bypass CVE-2026-102895 (Critical, exploited, CISA KEV 2026-11-09, fixed 2.2.0), unauthenticated SAML bypass CVE-2026-102894 (Critical), Kubernetes proxy authz gap and worker log exposure; upgrade to 2.2.2+
 - [[python/litellm]] — LLM gateway/proxy package · advisory mapped · 2024-2026 proxy auth-bypass / SSTI / SQLi / MCP command-injection history (4 CVEs on CISA KEV, fixes through 1.100.4) plus March 2026 malicious PyPI release incident
 - [[python/monai]] — PyTorch medical-imaging framework · advisory mapped · 17 advisories 2025-2026, mostly code execution through untrusted bundles, pickles, checkpoints and caches; fixes through 1.6.1, three records with no stated fix
 - [[python/monailabel]] — MONAI Label medical-image annotation server · advisory mapped · CVE-2026-133968 datastore path traversal to RCE (Critical, exploited since September 2026, CISA KEV 2026-11-23), fixed 0.8.6
@@ -333,7 +334,7 @@
 - [[linux/nginx]] — dominant web server and reverse proxy · advisory mapped · 36 CVEs fixed in 2026 through 1.31.9 / 1.30.7, including the 2026-11-18 "nginx2root" HTTP/2, HTTP/3 and mail use-after-free / overflow cluster (CVE-2026-123007 and four others), the exploited "NGINX Rift" rewrite overflow (CVE-2026-42945), plus historical range-filter, resolver and MP4-module history
 - [[linux/openjdk]] — OpenJDK / Java SE runtime (openjdk-* distro packages, Corretto, Temurin) · advisory mapped · 87 CVEs fixed in 2026 from the January CPU through the 2026-11-17 out-of-band release, including Java4Shell (CVE-2026-114938, HotSpot compiler heap overflow, CVSS 8.1) and two Critical java.security fixes (CVE-2026-91403, CVE-2026-114820); 13 older Java SE CVEs on CISA KEV
 - [[linux/php]] — PHP language runtime (php-src; php8.x distro packages, PHP-FPM, PHP-CGI) · advisory mapped · 52 CVEs fixed in 2026 releases through 8.5.13 / 8.4.28 / 8.3.37 / 8.2.36 (2026-11-19), including the PHP2Shell bailout pair on CISA KEV (CVE-2026-109618, CVE-2026-109619) and the November session, timezone-cache and PHP-FPM / PHP-CGI fixes
-- [[linux/git]] — foundational VCS · advisory mapped · two Critical RCE batches (2023-01, 2024-05), path traversal via git apply, and case-insensitive FS hook execution (CVE-2024-32002)
+- [[linux/git]] — foundational VCS · advisory mapped · RCE batches 2023-01 and 2024-05, CVE-2025-48384 submodule CR hook execution (CISA KEV), and the 2026-11 batch of 6 CVEs (recursive-clone RCE CVE-2026-111760, merge heap overflow CVE-2026-105437) fixed 2.50.2 to 2.56.1
 - [[linux/sudo]] — privilege escalation tool · advisory mapped · pwfeedback, Baron Samedit, host-option, and chroot local privilege-escalation history
 - [[linux/cve-2026-31431-copy-fail]] — Linux kernel Copy Fail advisory note · advisory mapped · page-cache write / local privilege escalation discussion from public write-up
 - [[linux/cve-2026-99362-nfs2root]] — Linux kernel nfsd "NFS2ROOT" advisory note · advisory mapped · CVE-2026-99362 NFSv4.1 SEQUENCE reply-cache slab overflow, CNA-rated Critical 9.8 pre-auth over the network; fixed 5.10.275 / 5.15.226 / 6.1.193 / 6.6.163 / 6.12.117 / 6.18.61 / 7.3.2
