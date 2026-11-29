@@ -1,6 +1,7 @@
 # Python / PyPI Index
 
 ## Seed Pages
+- [[python/gpustack]] — GPU cluster manager and model-serving control plane · advisory mapped · 4 advisories 2026: loopback-trust admin bypass CVE-2026-102895 (Critical, exploited, CISA KEV 2026-11-09, fixed 2.2.0), unauthenticated SAML bypass CVE-2026-102894 (Critical), Kubernetes proxy authz gap and worker log exposure; upgrade to 2.2.2+
 - [[python/litellm]] — LLM gateway/proxy package · advisory mapped · 2024-2026 proxy auth-bypass / SSTI / SQLi / MCP command-injection history (4 CVEs on CISA KEV, fixes through 1.100.4) plus March 2026 malicious PyPI release incident
 - [[python/monai]] — PyTorch medical-imaging framework · advisory mapped · 17 advisories 2025-2026, mostly code execution through untrusted bundles, pickles, checkpoints and caches; fixes through 1.6.1, three records with no stated fix
 - [[python/monailabel]] — MONAI Label medical-image annotation server · advisory mapped · CVE-2026-133968 datastore path traversal to RCE (Critical, exploited since September 2026, CISA KEV 2026-11-23), fixed 0.8.6
