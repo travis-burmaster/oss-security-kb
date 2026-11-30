@@ -107,8 +107,8 @@ All 78 curl advisories announced from 2025-02-05 through 2026-10-14, taken from 
 |-------------|----------|-------------|----------|--------|
 | CVE-2023-38545 | High | SOCKS5 heap buffer overflow — during the SOCKS5 proxy handshake, a too-long hostname can overflow a heap buffer via the slow-path SOCKS5 hostname resolution fallback | 8.4.0 | [curl advisory](https://curl.se/docs/CVE-2023-38545.html) |
 | CVE-2023-38546 | Low | Cookie injection — an attacker can inject arbitrary cookies when curl is built with cookie support and a certain condition is met during the request | 8.4.0 | [curl advisory](https://curl.se/docs/CVE-2023-38546.html) |
-| CVE-2024-2004 | Low | Protocol selection logic error — `--proto -all,-http` disables the full protocol set yet the default allowed set remains active, enabling unexpected plaintext requests | 8.7.1 | [curl advisory](https://curl.se/docs/CVE-2024-2004.html) |
-| CVE-2024-7264 | Medium | `CURLINFO_CERTINFO` use-after-free — ASN.1 date parsing can access freed memory when retrieving certificate information via libcurl | 8.9.0 | [curl advisory](https://curl.se/docs/CVE-2024-7264.html) |
+| CVE-2024-2004 | Low | Usage of disabled protocol: `--proto -all,-http` still allows plaintext requests (affects 7.85.0 to 8.6.0; upstream lists 8.7.0 as the first unaffected version, corrected 2026-11-30 from 8.7.1) | 8.7.0 | [curl advisory](https://curl.se/docs/CVE-2024-2004.html) |
+| CVE-2024-7264 | Low | ASN.1 date parser overread when retrieving certificate information with `CURLINFO_CERTINFO` (affects 7.32.0 to 8.9.0; corrected 2026-11-30 from "Medium, use-after-free, 8.9.0") | 8.9.1 | [curl advisory](https://curl.se/docs/CVE-2024-7264.html) |
 | CVE-2024-8096 | Medium | OCSP stapling bypass — curl does not verify the OCSP stapling response when using the GnuTLS backend, allowing revoked certificates to pass TLS verification | 8.10.0 | [curl advisory](https://curl.se/docs/CVE-2024-8096.html) |
 
 *Upstream full history: https://curl.se/docs/vuln.html — curl publishes security advisories for every released fix.*
@@ -156,4 +156,4 @@ curl maintains a dedicated security team (curl-security@haxx.se), a published ha
 - [[linux/index]]
 
 ---
-*Last updated: 2026-11-26 | Sources: 5 (curl/curl-www `docs/vuln.pm` and per-CVE advisory markdown via raw.githubusercontent.com, curl/curl release tags, CISA KEV catalog 2026.11.25, curl.se/docs/vuln.html advisory trail, github/advisory-database code search, CVE metadata from kubernetes-sigs/cve-feed-osv and anchore/cve-data-enrichment)*
+*Last updated: 2026-11-30 (CVE-2024-7264 and CVE-2024-2004 rows corrected against upstream advisories) | Sources: 5 (curl/curl-www `docs/vuln.pm` and per-CVE advisory markdown via raw.githubusercontent.com, curl/curl release tags, CISA KEV catalog 2026.11.25, curl.se/docs/vuln.html advisory trail, github/advisory-database code search, CVE metadata from kubernetes-sigs/cve-feed-osv and anchore/cve-data-enrichment)*
