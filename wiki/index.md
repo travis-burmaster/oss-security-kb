@@ -1,6 +1,6 @@
 # OSS Security KB — Master Index
 
-*322 tracked pages across 9 ecosystems. Last updated: 2026-11-29.*
+*322 tracked pages across 9 ecosystems. Last updated: 2026-11-30.*
 
 ## npm (94)
 
@@ -254,8 +254,8 @@
 ## Homebrew (9)
 
 - [[homebrew/openssl@3]] — cryptographic foundation formula · advisory mapped · long history mapping upstream OpenSSL CVEs to macOS Homebrew packaging; tracks OpenSSL 3.x with 1–3 day patch lag
-- [[homebrew/curl]] — URL transfer CLI/library formula · advisory mapped · 6 upstream CVEs through CVE-2025-0167 including High CVE-2023-38545 SOCKS5 heap overflow
-- [[homebrew/git]] — developer VCS formula tracking upstream git-scm.com · advisory mapped · 7 CVEs including Critical macOS-affecting CVE-2024-32002 (submodule+symlink hook execution on case-insensitive FS)
+- [[homebrew/curl]] — URL transfer CLI/library formula · advisory mapped · 83 upstream advisories through the 2026-10-14 release (8.23.0, the current formula) incl. High CVE-2026-92392 HTTP/2 upload use-after-free; OpenSSL backend, so GnuTLS/wolfSSL/libssh advisories do not apply
+- [[homebrew/git]] — developer VCS formula tracking upstream git-scm.com · advisory mapped · 26 CVEs through the November 2026 batch (fixed in 2.56.1, the current formula) incl. CISA KEV CVE-2025-48384 and Critical macOS-affecting CVE-2024-32002
 - [[homebrew/imagemagick]] — image-processing formula · advisory mapped · 4 representative advisories from 698+ CVE history including ImageTragick CVE-2016-3714 RCE and CVE-2022-44268 arbitrary file read
 - [[homebrew/wget]] — GNU Wget CLI download tool · advisory mapped · CVE-2024-38428 Critical SSRF/credential exposure fixed ≥ 1.25.0 and CVE-2016-4971 High arbitrary file write
 - [[homebrew/ffmpeg]] — multimedia codec/processing framework · advisory mapped · 4 representative advisories from 700+ CVE history; current formula 8.1.2
