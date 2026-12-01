@@ -1,6 +1,6 @@
 # OSS Security KB — Master Index
 
-*322 tracked pages across 9 ecosystems. Last updated: 2026-11-30.*
+*322 tracked pages across 9 ecosystems. Last updated: 2026-12-01.*
 
 ## npm (94)
 
@@ -253,7 +253,7 @@
 
 ## Homebrew (9)
 
-- [[homebrew/openssl@3]] — cryptographic foundation formula · advisory mapped · long history mapping upstream OpenSSL CVEs to macOS Homebrew packaging; tracks OpenSSL 3.x with 1–3 day patch lag
+- [[homebrew/openssl@3]] — cryptographic foundation formula · advisory mapped · formula now ships the 3.5 LTS line (3.5.9); 73 OpenSSL advisories affecting 3.5 since 2025-05 (3 High), 12 Low from 2026-11 awaiting 3.5.10
 - [[homebrew/curl]] — URL transfer CLI/library formula · advisory mapped · 83 upstream advisories through the 2026-10-14 release (8.23.0, the current formula) incl. High CVE-2026-92392 HTTP/2 upload use-after-free; OpenSSL backend, so GnuTLS/wolfSSL/libssh advisories do not apply
 - [[homebrew/git]] — developer VCS formula tracking upstream git-scm.com · advisory mapped · 26 CVEs through the November 2026 batch (fixed in 2.56.1, the current formula) incl. CISA KEV CVE-2025-48384 and Critical macOS-affecting CVE-2024-32002
 - [[homebrew/imagemagick]] — image-processing formula · advisory mapped · 4 representative advisories from 698+ CVE history including ImageTragick CVE-2016-3714 RCE and CVE-2022-44268 arbitrary file read
@@ -326,7 +326,7 @@
 
 ## Linux (22)
 
-- [[linux/openssl]] — OpenSSL · advisory mapped · Heartbleed, padding oracle, and recent buffer-overflow history through 3.3.0
+- [[linux/openssl]] — OpenSSL · advisory mapped · Heartbleed and historical Highs plus 81 advisories 2024-09 to 2026-11 (4 High incl. CVE-2025-15467 CMS stack overflow); 12 Low from 2026-11 awaiting 3.5.10 / 4.0.4 / 4.1.1
 - [[linux/openssh]] — remote access daemon · advisory mapped · ssh-agent PKCS#11 RCE, regreSSHion SIGALRM race, Terrapin prefix truncation, and VerifyHostKeyDNS MITM history through 9.9p2; 2026 fix train through 10.6p2 (sshhole musl/no-PAM password bypass on CISA KEV, UAF, sftp/scp path traversal, compression and GSSAPI issues)
 - [[linux/bash]] — GNU Bash · advisory mapped · Shellshock cluster (CVE-2014-6271 Critical CVSS 9.8) and heap-buffer overflow (CVE-2022-3715 Critical CVSS 9.8); fixed through bash 5.2
 - [[linux/curl]] — data transfer tool · advisory mapped · all 78 upstream advisories from 2025-2026 through 8.23.0 (incl. High CVE-2026-92392 HTTP/2 upload UAF) plus SOCKS5 heap overflow and earlier history
