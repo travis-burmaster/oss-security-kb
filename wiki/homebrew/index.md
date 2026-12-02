@@ -1,7 +1,7 @@
 # Homebrew Index
 
 ## Seed Pages
-- [[homebrew/openssl@3]] — cryptographic foundation formula (3.5 LTS line, 3.5.9); 73 advisories mapped since 2025-05, 12 awaiting 3.5.10
+- [[homebrew/openssl@3]] — cryptographic foundation formula (3.5 LTS line, 3.5.10); 74 advisories mapped since 2025-05, all fixed in 3.5.10
 
 - [[homebrew/curl]] — URL transfer CLI/library formula · advisory mapped · 83 upstream advisories through the 2026-10-14 release (8.23.0, the current formula) incl. High CVE-2026-92392 HTTP/2 upload use-after-free; OpenSSL backend, so GnuTLS/wolfSSL/libssh advisories do not apply
 - [[homebrew/git]] — developer VCS formula tracking upstream git-scm.com · advisory mapped · 26 CVEs through the November 2026 batch (fixed in 2.56.1, the current formula) incl. CISA KEV CVE-2025-48384 and Critical macOS-affecting CVE-2024-32002

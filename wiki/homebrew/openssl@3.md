@@ -1,7 +1,7 @@
 # openssl@3 (homebrew)
 
 **Registry:** Homebrew
-**Stable Version:** 3.5.9 (homebrew-core formula, checked 2026-12-01)
+**Stable Version:** 3.5.10 (homebrew-core formula, checked 2026-12-02)
 **30-day Installs:** 534,400 (Homebrew analytics; as of 2026-04-27)
 **Repository:** https://github.com/openssl/openssl
 **Security Contact:** https://www.openssl.org/community/omc.html
@@ -16,9 +16,9 @@
 
 ## Known Vulnerabilities
 
-The `openssl@3` formula now builds the OpenSSL 3.5 LTS line: the formula URL is `openssl-3.5.9.tar.gz`, its livecheck regex matches only `3.5.x`, and it cites OpenSSL's 3.0 end-of-life post. This page recorded 3.6.2 on 2026-04-27; the date Homebrew moved the formula to 3.5 was not verified. The table therefore lists every OpenSSL advisory from 2025-05 onward whose CVE record names an affected 3.5 range, with the first 3.5.x release that fixes it. Severity is OpenSSL's own rating. Fixed releases and dates come from `openssl/openssl` `CHANGES.md` on the `openssl-3.5` branch. Homebrew bottle dates per release were not verified (formulae.brew.sh is blocked). None of these CVEs is in CISA KEV (catalog 2026.11.27).
+The `openssl@3` formula now builds the OpenSSL 3.5 LTS line: the formula URL is `openssl-3.5.10.tar.gz` (checked 2026-12-02), its livecheck regex matches only `3.5.x`, and it cites OpenSSL's 3.0 end-of-life post. This page recorded 3.6.2 on 2026-04-27; the date Homebrew moved the formula to 3.5 was not verified. The table therefore lists every OpenSSL advisory from 2025-05 onward whose CVE record names an affected 3.5 range, with the first 3.5.x release that fixes it. Severity is OpenSSL's own rating. Fixed releases and dates come from `openssl/openssl` `CHANGES.md` on the `openssl-3.5` branch. Homebrew bottle dates per release were not verified (formulae.brew.sh is blocked). None of these CVEs is in CISA KEV (catalog 2026.11.30).
 
-### Fixed in released 3.5.x versions (all fixed in the current 3.5.9)
+### Fixed in 3.5.1 to 3.5.9
 
 | CVE / Issue | Severity (OpenSSL) | Description | Fixed in (Homebrew `openssl@3`, 3.5 line) | Source |
 |-------------|----------|-------------|----------|--------|
@@ -84,35 +84,37 @@ The `openssl@3` formula now builds the OpenSSL 3.5 LTS line: the formula URL is 
 | CVE-2026-84782 | High | DTLS Retransmits Handshake Messages From a Stale Buffer Offset. | 3.5.9 (2026-09-29) | https://openssl-library.org/news/secadv/20260929.txt ; GHSA-6w84-hw79-7wgf |
 | CVE-2026-84784 | Low | QUIC: Unbounded RETIRE_CONNECTION_ID Backlog. | 3.5.9 (2026-09-29) | https://openssl-library.org/news/secadv/20260929.txt ; GHSA-4fx9-95x6-pq4q |
 
-### Published 2026-11, fix not yet released
+### Fixed in 3.5.10 (2026-12-01)
 
-OpenSSL published these 12 Low-severity advisories between 2026-11-10 and 2026-11-24. The fixes are committed on `openssl-3.5` under the unreleased 3.5.10 heading, so the current formula (3.5.9) is affected until Homebrew ships 3.5.10.
+OpenSSL released 3.5.10 on 2026-12-01 with fixes for the 12 Low-severity advisories published between 2026-11-10 and 2026-11-24 and for CVE-2026-120666, disclosed with the release. The homebrew-core formula already points at 3.5.10 (checked 2026-12-02), so the current formula fixes all 74 advisories on this page. The bottle publication date was not verified.
 
 | CVE / Issue | Severity (OpenSSL) | Description | Fixed in (Homebrew `openssl@3`, 3.5 line) | Source |
 |-------------|----------|-------------|----------|--------|
-| CVE-2026-107496 | Low | Infinite Loop in CMS_encrypt() With an EC Group Order of 1. | 3.5.10 (not yet released; fix committed on openssl-3.5) | https://openssl-library.org/news/secadv/20261110.txt ; GHSA-vv67-6crp-mvmp |
-| CVE-2026-88822 | Low | QUIC Uses Uninitialized Stack Bytes During Automated Peer Detection. | 3.5.10 (not yet released; fix committed on openssl-3.5) | https://openssl-library.org/news/secadv/20261110.txt ; GHSA-m2vh-6qf5-47p9 |
-| CVE-2026-88823 | Low | AES-GCM-SIV AAD Forgery After Zero-length Incremental AAD Update. | 3.5.10 (not yet released; fix committed on openssl-3.5) | https://openssl-library.org/news/secadv/20261110.txt ; GHSA-mwpv-32cf-mj9v |
-| CVE-2026-95691 | Low | Retransmitted QUIC CRYPTO Frames Can Cause DoS or One-byte Disclosure. | 3.5.10 (not yet released; fix committed on openssl-3.5) | https://openssl-library.org/news/secadv/20261110.txt ; GHSA-q8c3-jq6j-fc5f |
-| CVE-2026-95692 | Low | Out-of-Bounds Read and Incorrect IV Length Handling in AES-GCM-SIV. | 3.5.10 (not yet released; fix committed on openssl-3.5) | https://openssl-library.org/news/secadv/20261110.txt ; GHSA-529p-7xq5-2rq6 |
-| CVE-2026-107493 | Low | Use-After-Free in PEM_X509_INFO_read_bio_ex() when appending to a caller-supplied stack fails. | 3.5.10 (not yet released; fix committed on openssl-3.5) | https://openssl-library.org/news/secadv/20261117.txt ; GHSA-jvvm-vvmf-jf3r |
-| CVE-2026-124709 | Low | Unbounded Memory Retention in QUIC Server for Rejected Streams. | 3.5.10 (not yet released; fix committed on openssl-3.5) | https://openssl-library.org/news/secadv/20261117.txt ; GHSA-v2xh-2vwr-xq7g |
-| CVE-2026-35190 | Low | Out-of-Bounds Read in TLS 1.3 Key-Share Processing with Suite B Certificate Flag. | 3.5.10 (not yet released; fix committed on openssl-3.5) | https://openssl-library.org/news/secadv/20261117.txt ; GHSA-r3mj-hq6x-h82q |
-| CVE-2026-107494 | Low | Unbounded QUIC RETIRE_CONNECTION_ID Frame Sending Queue. | 3.5.10 (not yet released; fix committed on openssl-3.5) | https://openssl-library.org/news/secadv/20261124.txt ; GHSA-9x26-7724-x23j |
-| CVE-2026-121482 | Low | Relative CRL Distribution Point Names Rebuilt per CRL in X.509 Verification. | 3.5.10 (not yet released; fix committed on openssl-3.5) | https://openssl-library.org/news/secadv/20261124.txt ; GHSA-frqh-hqg8-j36v |
-| CVE-2026-84786 | Low | Possible NULL Dereference in Non-SMTP DANE Clients. | 3.5.10 (not yet released; fix committed on openssl-3.5) | https://openssl-library.org/news/secadv/20261124.txt ; GHSA-fwhc-6r4g-7gqw |
-| CVE-2026-84785 | Low | Unbounded Out-of-Order Fragment Reassembly in QUIC Streams. | 3.5.10 (not yet released; fix committed on openssl-3.5) | https://openssl-library.org/news/secadv/20261124.txt ; GHSA-p7pj-vwgw-498c |
+| CVE-2026-107496 | Low | Infinite Loop in CMS_encrypt() With an EC Group Order of 1. | 3.5.10 (2026-12-01) | https://openssl-library.org/news/secadv/20261110.txt ; GHSA-vv67-6crp-mvmp |
+| CVE-2026-88822 | Low | QUIC Uses Uninitialized Stack Bytes During Automated Peer Detection. | 3.5.10 (2026-12-01) | https://openssl-library.org/news/secadv/20261110.txt ; GHSA-m2vh-6qf5-47p9 |
+| CVE-2026-88823 | Low | AES-GCM-SIV AAD Forgery After Zero-length Incremental AAD Update. | 3.5.10 (2026-12-01) | https://openssl-library.org/news/secadv/20261110.txt ; GHSA-mwpv-32cf-mj9v |
+| CVE-2026-95691 | Low | Retransmitted QUIC CRYPTO Frames Can Cause DoS or One-byte Disclosure. | 3.5.10 (2026-12-01) | https://openssl-library.org/news/secadv/20261110.txt ; GHSA-q8c3-jq6j-fc5f |
+| CVE-2026-95692 | Low | Out-of-Bounds Read and Incorrect IV Length Handling in AES-GCM-SIV. | 3.5.10 (2026-12-01) | https://openssl-library.org/news/secadv/20261110.txt ; GHSA-529p-7xq5-2rq6 |
+| CVE-2026-107493 | Low | Use-After-Free in PEM_X509_INFO_read_bio_ex() when appending to a caller-supplied stack fails. | 3.5.10 (2026-12-01) | https://openssl-library.org/news/secadv/20261117.txt ; GHSA-jvvm-vvmf-jf3r |
+| CVE-2026-124709 | Low | Unbounded Memory Retention in QUIC Server for Rejected Streams. | 3.5.10 (2026-12-01) | https://openssl-library.org/news/secadv/20261117.txt ; GHSA-v2xh-2vwr-xq7g |
+| CVE-2026-35190 | Low | Out-of-Bounds Read in TLS 1.3 Key-Share Processing with Suite B Certificate Flag. | 3.5.10 (2026-12-01) | https://openssl-library.org/news/secadv/20261117.txt ; GHSA-r3mj-hq6x-h82q |
+| CVE-2026-107494 | Low | Unbounded QUIC RETIRE_CONNECTION_ID Frame Sending Queue. | 3.5.10 (2026-12-01) | https://openssl-library.org/news/secadv/20261124.txt ; GHSA-9x26-7724-x23j |
+| CVE-2026-121482 | Low | Relative CRL Distribution Point Names Rebuilt per CRL in X.509 Verification. | 3.5.10 (2026-12-01) | https://openssl-library.org/news/secadv/20261124.txt ; GHSA-frqh-hqg8-j36v |
+| CVE-2026-84786 | Low | Possible NULL Dereference in Non-SMTP DANE Clients. | 3.5.10 (2026-12-01) | https://openssl-library.org/news/secadv/20261124.txt ; GHSA-fwhc-6r4g-7gqw |
+| CVE-2026-84785 | Low | Unbounded Out-of-Order Fragment Reassembly in QUIC Streams. | 3.5.10 (2026-12-01) | https://openssl-library.org/news/secadv/20261124.txt ; GHSA-p7pj-vwgw-498c |
+| CVE-2026-120666 | Low | AES-SIV Silently Ignores Additional Authenticated Data Supplied After Plaintext. | 3.5.10 (2026-12-01) | https://openssl-library.org/news/secadv/20261201.txt ; GHSA-jmxr-64pp-4vfg |
 
 ### Not applicable to the 3.5 line
 
 - Advisories fixed before 3.5.0 (2025-04-08), such as CVE-2024-6119, CVE-2024-9143, CVE-2024-12797 and CVE-2024-13176, are not listed: their CVE records name no affected 3.5 range. See [[linux/openssl]].
 - CVE-2026-28386, CVE-2026-35188, CVE-2026-42765, CVE-2026-42771, CVE-2026-54876 and CVE-2026-84783 affect only 3.6 and/or 4.0 per their CVE records. They applied to this formula while it shipped 3.6.x.
+- CVE-2026-120665, CVE-2026-120667 and CVE-2026-123780 (Moderate, advisory 20261201) affect only 4.0 and 4.1 per their CVE records.
 
 ## Security Posture Notes
 
 - `openssl@3` is a high-value Homebrew anchor because many developer tools and local services rely on it directly or indirectly for TLS, certificate handling, and cryptographic primitives on macOS systems.
 - Homebrew analytics currently report 534,400 installs over 30 days (as of 2026-04-27), which makes this formula useful as a site seed even though formula analytics are not equivalent to registry package downloads.
-- Since 2025-05 the 3.5 line has 73 advisories (3 High, 11 Moderate, 59 Low by OpenSSL's rating): 61 fixed in 3.5.1 to 3.5.9 and 12 published in 2026-11 that wait on 3.5.10. The High issues are CVE-2025-15467 (CMS AuthEnvelopedData stack overflow, fixed 3.5.5), CVE-2026-45447 (`PKCS7_verify()` use-after-free, fixed 3.5.7) and CVE-2026-84782 (DTLS retransmission over-read, fixed 3.5.9).
+- Since 2025-05 the 3.5 line has 74 advisories (3 High, 11 Moderate, 60 Low by OpenSSL's rating): 61 fixed in 3.5.1 to 3.5.9 and 13 fixed in 3.5.10 (2026-12-01). The High issues are CVE-2025-15467 (CMS AuthEnvelopedData stack overflow, fixed 3.5.5), CVE-2026-45447 (`PKCS7_verify()` use-after-free, fixed 3.5.7) and CVE-2026-84782 (DTLS retransmission over-read, fixed 3.5.9).
 - Formula state: the formula file has no `patch` blocks, is keg-only (`keg_only :versioned_formula`) and is set to deprecate on 2030-04-08 and disable on 2031-04-08, matching the 3.5 LTS window.
 - Still open: how quickly Homebrew shipped each upstream release, and whether any lag created exposure windows.
 
@@ -133,4 +135,4 @@ OpenSSL published these 12 Low-severity advisories between 2026-11-10 and 2026-1
 - [[homebrew/index]]
 
 ---
-*Last updated: 2026-12-01 | Sources: Homebrew formula API and formula page (2026-04-27 install count); homebrew-core `Formula/o/openssl@3.rb` (2026-12-01); openssl/openssl `CHANGES.md` (openssl-3.5 branch); OpenSSL advisories 20250522 to 20261124 via CVEProject/cvelistV5 CNA records; GitHub Advisory Database records listed per row*
+*Last updated: 2026-12-02 | Sources: Homebrew formula API and formula page (2026-04-27 install count); homebrew-core `Formula/o/openssl@3.rb` (2026-12-02); openssl/openssl `CHANGES.md` (openssl-3.5 branch) and release tags; OpenSSL advisories 20250522 to 20261201 via CVEProject/cvelistV5 CNA records; GitHub Advisory Database records listed per row*
