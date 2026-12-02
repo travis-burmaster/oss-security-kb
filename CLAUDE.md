@@ -7,14 +7,12 @@ This file is read automatically at the start of every Claude Code session in thi
 ### Git / push
 As of 2026-11-19, `git push -u origin <branch>` works through the session's git proxy (`git push --dry-run origin HEAD:refs/heads/access-check` is a cheap check). The 2026-06-18 note that push returned HTTP 403 is no longer accurate. Commit locally and push the `nightly/oss-kb-<UTC YYYYMMDD-HHMM>` branch with git.
 
-For PRs and merges, use the MCP GitHub tools (load them with ToolSearch if they are deferred):
-- **Open PR:** `mcp__github__create_pull_request`
-- **Merge PR:** `mcp__github__merge_pull_request` with `merge_method: squash`
-- `mcp__github__create_branch` / `mcp__github__push_files` still work as a fallback if git push is refused.
+For PRs and merges, use `gh api` REST (updated 2026-12-02: the `mcp__github__*` tools are retired in this environment, and `gh pr` porcelain is refused because it needs GraphQL):
+- **Open PR:** `gh api repos/travis-burmaster/oss-security-kb/pulls -f title=... -f head=<branch> -f base=main -f body=...`
+- **Merge PR:** `gh api -X PUT repos/travis-burmaster/oss-security-kb/pulls/<n>/merge -f merge_method=squash`
 
 ### `gh` CLI
-`gh` is installed, but use it only for search: `gh api -X GET search/code -f q='<terms> repo:github/advisory-database'` (a few searches per minute; sleep ~7s between calls). Use the MCP tools for everything else.
-
+`gh` is installed; use `gh api` REST for PRs (above) and for search: `gh api -X GET search/code -f q='<terms> repo:github/advisory-database'` (a few searches per minute; sleep ~7s between calls). 
 ### Network reachability (2026-11-21)
 - **Works:** raw.githubusercontent.com (advisory-database, rustsec/advisory-db, upstream project files such as `nginx/nginx/<branch>/docs/xml/nginx/changes.xml`, and `cisagov/kev-data/develop/known_exploited_vulnerabilities.json` for CISA KEV status, and `php/php-src/<PHP-8.x>/NEWS` changelogs, which name each CVE and php-src GHSA per release), GitHub code search via `gh api`, WebSearch.
 - **Blocked:** api.osv.dev, nginx.org, services.nvd.nist.gov, www.cve.org, my.f5.com, www.php.net, cert.europa.eu, www.openssh.org, www.openssh.com, openjdk.org, www.openwall.com, github.com advisory HTML pages (HTTP 403), unauthenticated api.github.com REST.
@@ -35,7 +33,6 @@ For PRs and merges, use the MCP GitHub tools (load them with ToolSearch if they 
 `https://api.osv.dev` returns **HTTP 403** (blocked by network policy). Use these fallbacks:
 - **RustSec advisories:** fetch `https://raw.githubusercontent.com/rustsec/advisory-db/main/crates/<crate>/<ID>.md` with curl or WebFetch, found via `gh api` code search with `repo:rustsec/advisory-db`.
 - **GHSA records:** fetch `https://raw.githubusercontent.com/github/advisory-database/main/advisories/.../<GHSA-id>/<GHSA-id>.json`, found via `gh api` code search with `repo:github/advisory-database`. Unreviewed (non-package) records for C projects such as nginx live under `advisories/unreviewed/<YYYY>/<MM>/`.
-- `mcp__github__get_file_contents` is restricted to `travis-burmaster/oss-security-kb` only.
 
 ### Notification
 After a successful nightly pass, send a push notification via PushNotification so the owner sees results on mobile / email. Always send one — either on success (pages added, PR merged) or on failure (what blocked the run).
@@ -50,9 +47,9 @@ After a successful nightly pass, send a push notification via PushNotification s
 6. **Save evidence:** `raw/advisory-review-<YYYYMMDD-HHMM>/notes.md` with all URLs consulted.
 7. **Ship:**
    a. Create branch `nightly/oss-kb-<UTC YYYYMMDD-HHMM>` from up-to-date main.
-   b. Commit all changed/new files in one commit and `git push -u origin <branch>` (fallback: `mcp__github__create_branch` + `mcp__github__push_files`).
-   c. `mcp__github__create_pull_request` — base `main`, include self-review checklist in body.
-   d. `mcp__github__merge_pull_request` — `merge_method: squash`.
+   b. Commit all changed/new files in one commit and `git push -u origin <branch>`.
+   c. Open the PR with `gh api .../pulls` — base `main`, include self-review checklist in body.
+   d. Merge with `gh api -X PUT .../pulls/<n>/merge` — `merge_method=squash`.
 8. **Notify** via PushNotification with PR number, pages added, and advisory counts.
 
 ## Ground rules
