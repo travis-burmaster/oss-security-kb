@@ -11,9 +11,24 @@
 
 | Date | Auditor | Scope | Methodology | Findings | Source |
 |------|---------|-------|-------------|----------|--------|
+| 2026-12-03 | nightly advisory-review pass | 2026-12-02 security release | public-source advisory mapping from Django release notes and `security.txt`, GitHub Advisory Database records, PyPI metadata, CISA KEV | 7 CVEs (2 high, 1 moderate, 4 low by Django's rating), all fixed in 5.2.20 / 6.0.11 / 6.1.4 | https://www.djangoproject.com/weblog/2026/dec/02/security-releases/ |
 | 2026-05-08 | OpenClaw recurring review | package advisory history | public-source advisory mapping using OSV package query, GitHub Advisory Database records, Django security archive, Django release notes, PyPI metadata, and public CVE aliases | 152 unique CVE/GHSA-style public records observed in OSV for `django`; representative rows curated across SQL injection, ASGI/header boundary issues, upload/resource-limit bypasses, cache/session exposure, path traversal, user enumeration, and recurrent denial-of-service surfaces | https://osv.dev/list?ecosystem=PyPI&q=django |
 
 ## Known Vulnerabilities
+
+### 2026-12-02 security release added 2026-12-03
+
+Django 5.2.20, 6.0.11 and 6.1.4 were tagged and uploaded to PyPI on 2026-12-02 and fix the same seven CVEs on every supported branch. Severity is Django's rating, with the label on the GitHub Advisory Database record (unreviewed, no package mapping yet) alongside. Dependency scanners that read GHSA package ranges will not flag these until GitHub reviews the records.
+
+| CVE / Issue | Severity | Description | Fixed in | Source |
+|-------------|----------|-------------|----------|--------|
+| CVE-2026-124827 / GHSA-fh3p-824r-m74q | High (Django); GHSA High | Server-side file write via `RasterField` assignment: a user-controlled raster `name` with a non-default GDAL driver can write a file to an attacker-chosen path, which Django says can enable remote code execution depending on the driver. Reachable by default where a `RasterField` model is in the admin, a `ModelForm` or a writable serializer. PostGIS only; `RasterField` now defaults to `editable=False`. SSRF through untrusted raster input remains possible. Released 2026-12-02. | 5.2.20, 6.0.11, 6.1.4 | [Django security release](https://www.djangoproject.com/weblog/2026/dec/02/security-releases/); [GHSA-fh3p-824r-m74q](https://github.com/advisories/GHSA-fh3p-824r-m74q) |
+| CVE-2026-132092 / GHSA-c7wh-8726-4mmj | High (Django); GHSA Critical | Potential SQL injection in `range` and `in` lookups for queries whose aliases or key transforms contain percent signs. The `__range` case needs more than two right-hand values (now rejected); the `__in` case needs a bilateral transform. Released 2026-12-02. | 5.2.20, 6.0.11, 6.1.4 | [Django security release](https://www.djangoproject.com/weblog/2026/dec/02/security-releases/); [GHSA-c7wh-8726-4mmj](https://github.com/advisories/GHSA-c7wh-8726-4mmj) |
+| CVE-2026-115868 / GHSA-2q44-jvmf-fqjp | Moderate (Django); GHSA Moderate | Potential XSS in `truncatechars_html` and `Truncator.chars(html=True)` when input whose text length equals the truncation length is rendered in an HTML attribute. Released 2026-12-02. | 5.2.20, 6.0.11, 6.1.4 | [Django security release](https://www.djangoproject.com/weblog/2026/dec/02/security-releases/); [GHSA-2q44-jvmf-fqjp](https://github.com/advisories/GHSA-2q44-jvmf-fqjp) |
+| CVE-2026-125673 / GHSA-6v66-qxmf-99r3 | Low (Django); GHSA Moderate | Potential cache poisoning: `build_absolute_uri()` normalized `.` and `..` path segments, so `UpdateCacheMiddleware` and `cache_page` could serve cached responses for unintended URLs. Existing cache entries are not invalidated; Django advises clearing affected caches after upgrading. Released 2026-12-02. | 5.2.20, 6.0.11, 6.1.4 | [Django security release](https://www.djangoproject.com/weblog/2026/dec/02/security-releases/); [GHSA-6v66-qxmf-99r3](https://github.com/advisories/GHSA-6v66-qxmf-99r3) |
+| CVE-2026-119642 / GHSA-q4vj-h54x-h77f | Low (Django); GHSA Moderate | Admin changelist data enumeration by view-only staff via the `pk` alias on models with a `OneToOneField` primary key, including multi-table inheritance models by default. Special case of CVE-2010-4534. Released 2026-12-02. | 5.2.20, 6.0.11, 6.1.4 | [Django security release](https://www.djangoproject.com/weblog/2026/dec/02/security-releases/); [GHSA-q4vj-h54x-h77f](https://github.com/advisories/GHSA-q4vj-h54x-h77f) |
+| CVE-2026-127929 / GHSA-863v-qwvv-xg3r | Low (Django); GHSA Moderate | Admin changelist data enumeration by view-only staff via reverse-relation lookups in the querystring. Special case of CVE-2010-4534 that regressed in Django 5.0.3. Released 2026-12-02. | 5.2.20, 6.0.11, 6.1.4 | [Django security release](https://www.djangoproject.com/weblog/2026/dec/02/security-releases/); [GHSA-863v-qwvv-xg3r](https://github.com/advisories/GHSA-863v-qwvv-xg3r) |
+| CVE-2026-132809 / GHSA-hp5x-9rj6-742r | Low (Django); GHSA Moderate | Heap buffer overflow in `OGRGeometry.wkb` (also `.hex`, `.geos` and pickling) for geometries over 4 GB on 64-bit platforms. Released 2026-12-02. | 5.2.20, 6.0.11, 6.1.4 | [Django security release](https://www.djangoproject.com/weblog/2026/dec/02/security-releases/); [GHSA-hp5x-9rj6-742r](https://github.com/advisories/GHSA-hp5x-9rj6-742r) |
 
 ### 2026 security releases added 2026-11-26 (from Django's release notes)
 
@@ -80,7 +95,7 @@ Every 2026 Django CVE not already listed below, through the 2026-11-03 release. 
 - Recent 2025-2026 records cluster around ORM / SQL-construction edge cases, ASGI request-header and upload-size trust boundaries, Windows-specific Unicode normalization DoS, admin privilege boundaries, cache/session exposure, and parser / serializer resource exhaustion.
 - SQL injection advisories are often backend- or API-specific (`JSONField`, PostGIS raster lookups, Oracle `HasKey`, FilteredRelation aliases, `_connector`), so downstream risk depends heavily on database backend and whether user-controlled dictionaries / aliases / lookup expressions reach ORM construction APIs.
 - From June to November 2026 Django shipped five security releases with 22 CVEs (1 high, 6 moderate, 15 low by Django's rating). The one high, CVE-2026-15307 (2026-08-04), allows server-side file write and request forgery through GIS spatial lookups. GeoDjango (`django.contrib.gis`, including GDAL raster handling) accounts for 7 of the 22, including two SSRF fixes on 2026-11-03 (CVE-2026-111362 GeoJSON `crs`, CVE-2026-114582 `SpatialReference` strings). Cache-header private-data exposure (`Vary`, `Cache-Control`, `Set-Cookie`) recurs in 5 of them. No Django CVE is in CISA KEV (catalog 2026.11.25).
-- Django's 5.2.20, 6.0.11 and 6.1.4 release notes, dated 2026-12-02, pre-announce two "high", one "moderate" and four "low" security fixes. Details are not yet published, so they are not mapped here.
+- The 2026-12-02 release (5.2.20 / 6.0.11 / 6.1.4) fixed 7 CVEs: 2 high, 1 moderate, 4 low by Django's rating. It is the second release in 2026 with a "high" GeoDjango file-write issue (CVE-2026-124827 `RasterField`, after CVE-2026-15307 in August), and adds another ORM SQL injection tied to percent signs in aliases (CVE-2026-132092; GHSA rates it Critical). GeoDjango accounts for 2 of the 7. Sites using `cache_page` or `UpdateCacheMiddleware` should clear caches after upgrading (CVE-2026-125673). No Django CVE is in CISA KEV (catalog 2026.11.30).
 - Deployments should not rely solely on Django application-level upload limits; Django's 2026 advisories explicitly reinforce using web-server or gateway-level request-size limits.
 - Cache middleware, session settings, ASGI header normalization, and reverse-proxy behavior remain security-sensitive deployment boundaries even when application code is otherwise straightforward.
 
@@ -92,7 +107,7 @@ Every 2026 Django CVE not already listed below, through the 2026-11-03 release. 
 
 ## Open Questions
 
-- Map the 2026-12-02 Django security release (5.2.20 / 6.0.11 / 6.1.4) once its CVEs are published.
+- Recheck the seven 2026-12-02 GHSA records once GitHub reviews them and adds `django` package ranges.
 - Add GHSA IDs to the 2026-11-26 rows; this pass cited Django's own release notes and weblog posts only.
 - Should this page be split later into a timeline page for Django's dense 2024-2026 security-release cadence?
 - Which downstream frameworks and internal platforms pin unsupported Django series that were not evaluated in newer advisories?
@@ -107,4 +122,4 @@ Every 2026 Django CVE not already listed below, through the 2026-11-03 release. 
 - [[python/index]]
 
 ---
-*Last updated: 2026-11-26 | Sources: 10 (django/django `docs/releases/security.txt` and per-release notes via GitHub, Django security weblog posts, CISA KEV catalog 2026.11.25, OSV package query, GitHub Advisory Database API, Django security archive, Django 5.2 release notes, Django security policy, PyPI metadata, public CVE aliases)*
+*Last updated: 2026-12-03 | Sources: 12 (django/django `docs/releases/security.txt` and per-release notes via GitHub, Django security weblog posts, GitHub Advisory Database records (sparse clone), PyPI JSON metadata, CISA KEV catalog 2026.11.30, OSV package query, GitHub Advisory Database API, Django security archive, Django 5.2 release notes, Django security policy, PyPI metadata, public CVE aliases)*
