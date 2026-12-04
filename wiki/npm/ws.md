@@ -1,7 +1,7 @@
 # ws (npm)
 
 **Registry:** npm
-**Weekly Downloads:** ~184,200,000 (2026-04-07 to 2026-04-13)
+**Weekly Downloads:** ~184,200,000 (2026-04-07 to 2026-04-13; not refreshed 2026-12-04, npm downloads API returned no data)
 **Repository:** https://github.com/websockets/ws
 **Security Contact:** security@3rd-Eden.com
 **Disclosure Policy:** https://github.com/websockets/ws/security/policy
@@ -11,6 +11,7 @@
 
 | Date | Auditor | Scope | Methodology | Findings | Source |
 |------|---------|-------|-------------|----------|--------|
+| 2026-12-04 | nightly advisory review | GitHub-reviewed advisories published 2026-05 to 2026-12-04 | public-source curation (GitHub Advisory Database clone, npm registry metadata) | Added 3 advisories (2 High DoS, 1 Moderate memory disclosure); page now maps 8 records | [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr) |
 | 2026-04-14 | OpenClaw recurring review | package advisory curation | public-source curation (OSV.dev, GitHub Advisory Database, public repository security advisories, upstream release notes, npm registry metadata) | 5 published records mapped; repeated header-parser and resource-exhaustion history confirmed | [oss-security-kb](https://github.com/travis-burmaster/oss-security-kb) |
 
 ## Known Vulnerabilities
@@ -22,6 +23,9 @@
 | GHSA-5v72-xg48-5rpm | High | A crafted `Sec-WebSocket-Extensions` header using `Object.prototype` property names could crash the server during extension parsing. | 1.1.5 and 3.3.1 | [GitHub Advisory Database](https://github.com/advisories/GHSA-5v72-xg48-5rpm), [3.3.1 release](https://github.com/websockets/ws/releases/tag/3.3.1) |
 | GHSA-6fc8-4gx4-v693 / CVE-2021-32640 | Moderate | A crafted `Sec-Websocket-Protocol` header could trigger regex-based denial of service; the fix was backported across the 5.x, 6.x, and 7.x lines. | 5.2.3 / 6.2.2 / 7.4.6 | [GitHub Advisory Database](https://github.com/advisories/GHSA-6fc8-4gx4-v693), [7.4.6 release](https://github.com/websockets/ws/releases/tag/7.4.6) |
 | GHSA-3h5v-q93c-6h6q / CVE-2024-37890 | High | A request with enough HTTP headers to exceed `server.maxHeadersCount` could crash a `ws` server; the fix was backported across maintained major lines. | 5.2.4 / 6.2.3 / 7.5.10 / 8.17.1 | [GitHub Advisory Database](https://github.com/advisories/GHSA-3h5v-q93c-6h6q), [8.17.1 release](https://github.com/websockets/ws/releases/tag/8.17.1) |
+| GHSA-58qx-3vcg-4xpx / CVE-2026-45736 | Moderate (CVSS 3.1 AV:N/AC:H/PR:H) | Uninitialized memory disclosure in the 8.x line. | 8.20.1 | [GitHub Advisory Database](https://github.com/advisories/GHSA-58qx-3vcg-4xpx) |
+| GHSA-96hv-2xvq-fx4p / CVE-2026-48779 | High | Memory exhaustion denial of service from many tiny message fragments and data chunks; fixed on every maintained major line. | 5.2.5 / 6.2.4 / 7.5.11 / 8.21.0 | [GitHub Advisory Database](https://github.com/advisories/GHSA-96hv-2xvq-fx4p) |
+| GHSA-37g9-w4hg-h9qr / CVE-2026-140009 | High | Memory exhaustion denial of service through unbounded automatic pong responses to pings; the advisory's workaround is rate limiting with heartbeats or setting `autoPong: false` where available. | 5.2.8 / 6.2.7 / 7.5.14 / 8.23.0 | [GitHub Advisory Database](https://github.com/advisories/GHSA-37g9-w4hg-h9qr), [fix commit](https://github.com/websockets/ws/commit/ace7248f685b10a87eff882e66c5b37fbee03d63) |
 
 ## Security Posture Notes
 
@@ -29,11 +33,11 @@
 - The upstream security-policy page publicly lists a disclosure address and also records a concise timeline of four security events: the 2016 buffer disclosure, the 2017 `Sec-WebSocket-Extensions` DoS, the 2021 `Sec-Websocket-Protocol` ReDoS, and the 2024 header-count crash. That makes the project's public response trail unusually easy to verify.
 - Public release and advisory material shows active backporting discipline across older major lines. Both the 2021 ReDoS and 2024 header-count DoS were fixed on several supported branches instead of only in the latest major release.
 - The package's operational blast radius is high: npm download data in this review was ~184.2M per week, putting even "just DoS" bugs in a high-impact ecosystem position because `ws` is frequently pulled in transitively by developer tooling and server frameworks.
-- npm registry metadata in this pass showed `latest=8.20.0`, which is above all currently published fixed versions captured here.
+- 2026 added three records: an 8.x uninitialized memory disclosure (fixed 8.20.1) and two remotely triggerable memory-exhaustion DoS issues (tiny fragments, fixed 2026-06; automatic pong responses, published 2026-12-01 with fixes released 2026-11-12), both backported to 5.x, 6.x and 7.x. npm `latest` on 2026-12-04 is 8.23.1. No ws CVE is in CISA KEV (catalog 2026.11.30).
 
 ## Recommendations for Developers
 
-1. **Run a patched line** — at minimum `5.2.4`, `6.2.3`, `7.5.10`, or `8.17.1`, and preferably the current clean latest on your active branch.
+1. **Run a patched line**: at minimum `5.2.8`, `6.2.7`, `7.5.14`, or `8.23.0` (needed for CVE-2026-140009), and preferably the current latest on your active branch.
 2. **Set `maxPayload` explicitly** for production servers so payload-size handling is not left entirely to defaults.
 3. **Use Node.js header limits defensively** (`server.maxHeadersCount`, `maxHeaderSize`, and/or `--max-http-header-size`) because multiple public `ws` advisories center on upgrade-header parsing pressure.
 4. **Check transitive consumers**, not just direct dependencies — `ws` often arrives through build tooling, test tooling, and higher-level websocket stacks.
@@ -58,4 +62,4 @@
 - [[npm/index]]
 
 ---
-*Last updated: 2026-04-14 | Sources: 7 (OSV.dev package query for npm/ws, GitHub Advisory Database entries for the published GHSA/CVE set, upstream repository security-policy page, GitHub release notes for 1.0.1 / 3.3.1 / 7.4.6 / 8.17.1, npm registry metadata, npm downloads API)*
+*Last updated: 2026-12-04 | Sources: 8 (GitHub Advisory Database records via github/advisory-database clone for the 2026 GHSA set, OSV.dev package query for npm/ws, GitHub Advisory Database entries for the published GHSA/CVE set, upstream repository security-policy page, GitHub release notes for 1.0.1 / 3.3.1 / 7.4.6 / 8.17.1, npm registry metadata, npm downloads API)*
