@@ -1,6 +1,6 @@
 # OSS Security KB — Master Index
 
-*322 tracked pages across 9 ecosystems. Last updated: 2026-12-03.*
+*322 tracked pages across 9 ecosystems. Last updated: 2026-12-04.*
 
 ## npm (94)
 
@@ -55,9 +55,9 @@
 - [[npm/pg]] — PostgreSQL client · advisory mapped · SQL-injection (via tagged-template literals) history through 8.11.3
 - [[npm/redis]] — Redis client · advisory mapped · SSRF (RESP3 injection) history through 4.6.12
 - [[npm/ioredis]] — Redis client · advisory mapped · SSRF (RESP3 injection) history through 5.3.2
-- [[npm/ws]] — WebSocket library · advisory mapped · ReDoS and DoS (large fragmented messages) history through 8.17.1
+- [[npm/ws]] — WebSocket library · advisory mapped · 8 records: header-parser ReDoS / crash and memory-exhaustion DoS history through CVE-2026-140009 (auto-pong DoS, fixed 5.2.8 / 6.2.7 / 7.5.14 / 8.23.0)
 - [[npm/socket.io]] — real-time WebSocket framework · advisory mapped · credential-fixation, header-injection, and resource-exhaustion history through 4.6.2
-- [[npm/tar]] — tar archive library · advisory mapped · long path-traversal / symlink chain (2021–2021) fixed through 6.2.1
+- [[npm/tar]] — tar archive library · advisory mapped · 41 advisories; 2026-12 batch of 20 (19 High) mostly fixed only in breaking 8.0.0, leaving 7.5.24 affected
 - [[npm/node-tar]] — (alias for npm/tar) · see [[npm/tar]]
 - [[npm/glob]] — file-globbing library · advisory mapped · ReDoS history through 10.3.10
 - [[npm/micromatch]] — glob matching · advisory mapped · ReDoS history through 4.0.8
@@ -70,7 +70,7 @@
 - [[npm/yargs]] — CLI argument parser · advisory mapped · prototype-pollution history through 14.2.3
 - [[npm/minimist]] — argument parser · advisory mapped · prototype-pollution history through 1.2.6
 - [[npm/flat]] — flat/unflatten utility · advisory mapped · prototype-pollution history through 5.0.2
-- [[npm/cross-spawn]] — cross-platform child-process spawning · advisory mapped · ReDoS history through 7.0.5
+- [[npm/cross-spawn]] — cross-platform child-process spawning · advisory mapped · 2024 ReDoS plus 2026 Windows `cmd.exe` command injection (Critical) and argument injection, fixed 7.1.0 / 6.0.7
 - [[npm/shell-quote]] — shell argument quoting · advisory mapped · RCE via shell-metacharacter injection history through 1.7.3
 - [[npm/vm2]] — sandboxed VM · advisory mapped · repeated sandbox-escape / RCE history; unmaintained
 - [[npm/node-uuid]] — UUID generation · advisory mapped · predictable-random-values history; superseded by `uuid`
