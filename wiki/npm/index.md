@@ -60,7 +60,7 @@
 - [[npm/mime]] — MIME lookup utility · advisory mapped · historical ReDoS fixed in 1.4.1 and 2.0.3
 - [[npm/minimatch]] — foundational glob matcher · advisory mapped · repeated ReDoS / backtracking hardening across many major lines through 10.2.3
 - [[npm/minimist]] — tiny CLI parser with outsized transitive blast radius
-- [[npm/react-router]] — routing framework/library · advisory mapped · mode-sensitive 6.x/7.x history across cache poisoning, SSR XSS, redirects, and CSRF fixes through 7.12.0
+- [[npm/react-router]] — routing framework/library · advisory mapped · 26 advisories: mode-sensitive cache poisoning, SSR / RSC XSS, open-redirect bypasses, CSRF and manifest DoS through the 2026-12-01 batch (fixed 7.18.5 / 8.5.1); 4 list no 6.x fix
 - [[npm/nanoid]] — ID generator · advisory mapped · collision/predictability flaws fixed in 3.1.31, 3.3.8, and 5.0.9
 - [[npm/nth-check]] — selector parser utility · advisory mapped · pre-2.0.1 regex-complexity DoS fixed by parser rewrite
 - [[npm/node-fetch]] — fetch-compatible HTTP client · advisory mapped · redirect credential leakage, redirect size-limit bypass, and ReDoS history
@@ -93,4 +93,4 @@
 - [[npm/openssl]] — deprecated OpenSSL CLI wrapper · advisory mapped · critical command-execution advisory with no published fix version
 - [[npm/koa]] — Koa web framework · advisory mapped · ReDoS, redirect-helper XSS, open-redirect, and host-header injection history through 2.16.2 / 3.1.2
 - [[npm/koa-router]] — Koa routing middleware · audit ingested · 2026 v15.4.0 source review, prefix-strip boundary bug filed as koajs/router#232
-- [[npm/mongoose]] — dominant MongoDB ODM for Node.js · advisory mapped · recurring prototype-pollution history (5 advisories 2022–2026), $where operator JS-injection pair (CVE-2024-53900 / CVE-2025-23061), and 2026 sanitizeFilter $nor NoSQL-injection bypass (CVE-2026-42334) through 9.7.2
+- [[npm/mongoose]] — dominant MongoDB ODM for Node.js · advisory mapped · recurring prototype-pollution and inherited-property history, $where operator JS-injection pair (CVE-2024-53900 / CVE-2025-23061), and repeated 2026 `sanitizeFilter` / `sanitizeProjection` bypasses incl. Critical CVE-2026-125120; 17 advisories through 6.13.13 / 7.8.14 / 8.24.10 / 9.12.2
