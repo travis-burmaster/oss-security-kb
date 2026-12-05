@@ -1,6 +1,6 @@
 # OSS Security KB — Master Index
 
-*322 tracked pages across 9 ecosystems. Last updated: 2026-12-04.*
+*322 tracked pages across 9 ecosystems. Last updated: 2026-12-05.*
 
 ## npm (94)
 
@@ -9,6 +9,7 @@
 - [[npm/async]] — async control-flow utility · advisory mapped · prototype-pollution issue fixed in 2.6.4 and 3.2.2
 - [[npm/graphql]] — GraphQL reference implementation · advisory mapped · 2023 overlapping-fields resource-exhaustion / DoS fixed in 16.8.1
 - [[npm/react]] — core UI library · advisory mapped · two legacy pre-1.0 XSS records, with no newer direct package-level OSV / GHSA issue surfaced in this pass
+- [[npm/react-router]] — routing framework/library · advisory mapped · 26 advisories: SSR / RSC XSS, open-redirect bypasses, CSRF and manifest DoS through the 2026-12-01 batch (fixed 7.18.5 / 8.5.1); 4 list no 6.x fix
 - [[npm/react-server-dom-webpack]] — React Server Components webpack transport package · advisory mapped · 2025-2026 RSC RCE, source-code exposure, and DoS fix train through 19.0.5 / 19.1.6 / 19.2.5
 - [[npm/zod]] — schema validation library · advisory mapped · 2023 email-validation ReDoS / DoS fixed in 3.22.3
 - [[npm/esbuild]] — JavaScript bundler / dev server · advisory mapped · dev-server CORS exposure fixed in 0.25.0
@@ -50,7 +51,7 @@
 - [[npm/jsonwebtoken]] — JWT library · advisory mapped · signature-bypass and algorithm-confusion history through 9.0.0
 - [[npm/nodemailer]] — email-sending library · advisory mapped · header-injection history through 6.9.9
 - [[npm/sequelize]] — ORM · advisory mapped · SQL-injection and prototype-pollution history through 6.35.0
-- [[npm/mongoose]] — MongoDB ODM · advisory mapped · prototype-pollution and path-traversal gadget history through 7.6.3
+- [[npm/mongoose]] — MongoDB ODM · advisory mapped · 17 advisories: prototype-pollution, `$where` injection and 2026 `sanitizeFilter` / `sanitizeProjection` bypasses (Critical CVE-2026-125120) through 9.12.2
 - [[npm/mysql2]] — MySQL client · advisory mapped · SQL-injection, ASN.1 parsing, and cache-poisoning history through 3.11.0
 - [[npm/pg]] — PostgreSQL client · advisory mapped · SQL-injection (via tagged-template literals) history through 8.11.3
 - [[npm/redis]] — Redis client · advisory mapped · SSRF (RESP3 injection) history through 4.6.12
