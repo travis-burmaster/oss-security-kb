@@ -1,6 +1,6 @@
 # OSS Security KB — Master Index
 
-*322 tracked pages across 9 ecosystems. Last updated: 2026-12-05.*
+*324 tracked pages across 9 ecosystems. Last updated: 2026-12-06.*
 
 ## npm (94)
 
@@ -212,7 +212,7 @@
 - [[python/twisted]] — event-driven networking framework · advisory mapped · HTTP parser/request-smuggling, TLS validation, redirect/header exposure, and SSH/DNS/HTTP2 DoS history through CVE-2026-42304
 - [[python/tornado]] — Python web framework and async networking library · advisory mapped · HTTP request-smuggling, cookie / multipart DoS, CRLF / cookie-attribute injection, and legacy XSRF side-channel history through 6.5.5
 
-## Go (37)
+## Go (38)
 
 - [[go/golang.org-x-net]] — foundational Go networking module · advisory mapped · HTTP/2 DoS / request-smuggling, HTML rendering / parser, and proxy-boundary history through 2025
 - [[go/golang.org-x-crypto]] — foundational Go crypto module · advisory mapped · repeated SSH boundary flaws plus cryptobyte, autocert, and openpgp security history
@@ -249,6 +249,7 @@
 - [[go/github.com/moby/moby]] — Moby / Docker Engine container runtime · advisory mapped · 21 advisories 2021–2026 including Swarm encrypted overlay cluster, AuthZ plugin bypass regression (CVE-2024-41110 Critical CVSS 9.9), and 2026 docker-cp race-condition cluster
 - [[go/github.com/nats-io/nats-server]] — NATS high-performance messaging server · advisory mapped · 24 advisories 2019–2026 including Critical CVSS 9.8 directory traversal (CVE-2022-28357), Critical CVSS 9.1 JetStream cross-account admin (CVE-2025-30215), and March 2026 batch
 - [[go/github.com/quic-go/quic-go]] — dominant pure-Go QUIC and HTTP/3 implementation · advisory mapped · 8 advisories 2023–2026 including handshake nil-ptr pair, PATH_CHALLENGE memory exhaustion, and QPACK field-expansion memory exhaustion pair
+- [[go/github.com/pion/dtls]] — pure-Go DTLS 1.2 (Pion WebRTC transport) · advisory mapped · 14 advisories incl. 2026-11/12 batch of 6 (2 Critical auth bypass / impersonation); fixed v3.1.13 / v3.1.14 / v4.0.0-rc.6; v2 has no fixes
 - [[go/github.com/open-policy-agent/opa]] — CNCF-graduated policy engine (Rego) · advisory mapped · 6 direct advisories 2022–2025 plus opa-envoy-plugin auth bypass (CVE-2026-26205)
 - [[go/github.com/containerd/containerd]] — foundational container runtime (Docker/Kubernetes substrate) · advisory mapped · 4 confirmed advisories 2025–2026 from 36-total GHSA history: TOCTOU host FS modification, CRI label injection RCE, CRI symlink log read, and OCI image index DoS
 
@@ -308,7 +309,7 @@
 - [[maven/com.google.protobuf/protobuf-java]] — Protocol Buffers Java · advisory mapped · DoS and hash-flooding history through 3.25.3
 - [[maven/org.jboss.resteasy/resteasy-core]] — RESTEasy · advisory mapped · XXE and DoS history
 
-## Kubernetes / CNCF (14)
+## Kubernetes / CNCF (15)
 
 - [[kubernetes/kube-apiserver]] — Kubernetes API server · audit-ingested · authentication, authorization, admission, and request-parsing attack surface
 - [[kubernetes/kube-controller-manager]] — Kubernetes control-plane reconciliation manager · advisory mapped · SSRF via in-tree volume plugins, HPA nil-pointer DoS, and credential logging history through 1.34.2
@@ -324,6 +325,7 @@
 - [[kubernetes/cilium]] — CNCF-graduated eBPF-based CNI networking and network policy platform · advisory mapped · L7 HTTP policy bypasses, WireGuard credential leak, and Gateway API route precedence flaw history through v1.20.1
 - [[kubernetes/flux2]] — CNCF-graduated GitOps continuous delivery (FluxCD) · advisory mapped · 10 GHSA advisories 2021–2026 including Critical CVSS 9.9 kubeconfig exec-injection ACE (CVE-2022-24817) through v2.9.5
 - [[kubernetes/prometheus]] — CNCF-graduated monitoring and alerting platform · advisory mapped · 5 GHSA advisories 2022–2026: auth bypass, XSS cluster, pre-auth remote-read OOM (CVE-2026-42154 High), and Azure credential exposure; fixed through 3.5.3/3.11.3
+- [[kubernetes/istio]] — CNCF-graduated service mesh · advisory mapped · 28 GHSA advisories incl. 2026-12-04 batch of 17 (10 High): ambient mTLS / AuthorizationPolicy bypasses and istiod crash DoS (one unauthenticated); fixed 1.30.9 / 1.31.5 / 1.32.1
 
 ## Linux (22)
 
