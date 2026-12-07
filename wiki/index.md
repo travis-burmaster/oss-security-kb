@@ -1,8 +1,8 @@
 # OSS Security KB — Master Index
 
-*324 tracked pages across 9 ecosystems. Last updated: 2026-12-06.*
+*326 tracked pages across 9 ecosystems. Last updated: 2026-12-07.*
 
-## npm (94)
+## npm (95)
 
 - [[npm/axios]] — axios HTTP client · advisory mapped · SSRF / DoS / request-routing / prototype-pollution gadget history plus 2026 supply-chain compromise
 - [[npm/ajv]] — JSON Schema validator · advisory mapped · prototype-pollution and `$data` / pattern ReDoS history across 6.x and 8.x
@@ -57,6 +57,7 @@
 - [[npm/redis]] — Redis client · advisory mapped · SSRF (RESP3 injection) history through 4.6.12
 - [[npm/ioredis]] — Redis client · advisory mapped · SSRF (RESP3 injection) history through 5.3.2
 - [[npm/ws]] — WebSocket library · advisory mapped · 8 records: header-parser ReDoS / crash and memory-exhaustion DoS history through CVE-2026-140009 (auto-pong DoS, fixed 5.2.8 / 6.2.7 / 7.5.14 / 8.23.0)
+- [[npm/websocket-driver]] — WebSocket protocol driver (Faye; used by faye-websocket and sockjs) · advisory mapped · 10 remote DoS / message-corruption advisories 2026-07 to 2026-12 (2 Critical), fixed only in 0.8.x (0.8.3); sockjs 0.3.24 pins ^0.7.4
 - [[npm/socket.io]] — real-time WebSocket framework · advisory mapped · credential-fixation, header-injection, and resource-exhaustion history through 4.6.2
 - [[npm/tar]] — tar archive library · advisory mapped · 41 advisories; 2026-12 batch of 20 (19 High) mostly fixed only in breaking 8.0.0, leaving 7.5.24 affected
 - [[npm/node-tar]] — (alias for npm/tar) · see [[npm/tar]]
@@ -173,13 +174,14 @@
 - [[dotnet/MailKit]] — cross-platform .NET email client (SMTP/IMAP/POP3/S-MIME) and MimeKit MIME library · advisory mapped · 3 GHSA advisories: transitive DoS (GHSA-gmc6-fwg3-75m5 High, fixed MimeKit 4.7.1), CRLF→SMTP command injection (GHSA-g7hc-96xr-gvvx Moderate CVE-2026-30227, fixed 4.15.1), and STARTTLS response injection (GHSA-9j88-vvj5-vhgr High CVE-2026-41319, fixed 4.16.0); current 4.18.1 unaffected
 - [[dotnet/Idunno.AntiCsrf]] — legacy ASP.NET WebForms anti-CSRF module (CodePlex DLL, not on NuGet) · advisory mapped · unauthenticated ObjectStateFormatter deserialization RCE (CVE-2026-131914 Critical, CISA KEV 2026-11-24); defunct, no fix, remove the module
 
-## Python / PyPI (36)
+## Python / PyPI (37)
 
 - [[python/gpustack]] — GPU cluster manager and model-serving control plane · advisory mapped · 4 advisories 2026: loopback-trust admin bypass CVE-2026-102895 (Critical, exploited, CISA KEV 2026-11-09, fixed 2.2.0), unauthenticated SAML bypass CVE-2026-102894 (Critical), Kubernetes proxy authz gap and worker log exposure; upgrade to 2.2.2+
 - [[python/litellm]] — LLM gateway/proxy package · advisory mapped · 2024-2026 proxy auth-bypass / SSTI / SQLi / MCP command-injection history (4 CVEs on CISA KEV, fixes through 1.100.4) plus March 2026 malicious PyPI release incident
 - [[python/monai]] — PyTorch medical-imaging framework · advisory mapped · 17 advisories 2025-2026, mostly code execution through untrusted bundles, pickles, checkpoints and caches; fixes through 1.6.1, three records with no stated fix
 - [[python/monailabel]] — MONAI Label medical-image annotation server · advisory mapped · CVE-2026-133968 datastore path traversal to RCE (Critical, exploited since September 2026, CISA KEV 2026-11-23), fixed 0.8.6
 - [[python/telnyx]] — Telnyx SDK · advisory mapped · March 2026 malicious PyPI release incident (PYSEC-2026-3 / GHSA-955r-262c-33jc)
+- [[python/filelock]] — cross-process file locking (virtualenv, tox, huggingface-hub dependency) · advisory mapped · 51 local-attacker advisories 2025-12 to 2026-12 (1 High, 20 Moderate, 30 Low) incl. 31 published 2026-12-04, fixed 4.3.0; Python 3.10 stops at affected 4.1.0
 - [[python/flask]] — dominant Python web framework · advisory mapped · JSON-input DoS plus session / cache / signing-boundary history
 - [[python/flask-cors]] — Flask CORS extension · advisory mapped · directory traversal plus 2024 CORS matching and private-network-header fix train through 6.0.0
 - [[python/jinja2]] — dominant Python templating engine · advisory mapped · recurring sandbox-escape, xmlattr injection, and ReDoS history

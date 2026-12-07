@@ -24,6 +24,7 @@
 - [[npm/protobufjs]] — protobuf serialization library · advisory mapped · prototype-pollution / generated-code injection and parser DoS history through the 7.5.6 / 8.0.2 fix train
 - [[npm/helmet]] — security-header middleware · baseline stub · no package-level GHSA / OSV record confirmed in this pass; strong disclosure posture via upstream SECURITY.md
 - [[npm/ws]] — widely used WebSocket library · advisory mapped · repeated header-parser and resource-exhaustion / DoS history, incl. 2026 tiny-fragment and auto-pong memory-exhaustion DoS
+- [[npm/websocket-driver]] — WebSocket protocol driver (Faye; used by faye-websocket and sockjs) · advisory mapped · 10 remote DoS / message-corruption advisories 2026-07 to 2026-12 (2 Critical), fixed only in 0.8.x (0.8.3); sockjs 0.3.24 pins ^0.7.4
 - [[npm/tar]] — archive extraction library · advisory mapped · long-running symlink / hardlink traversal, overwrite, and path-sanitization history; 2026-12 batch of 20 mostly fixed only in breaking 8.0.0
 - [[npm/tar-fs]] — tar extraction helper · advisory mapped · recurring archive extraction boundary flaws across hardlinks, symlinks, and path traversal fixes through 3.1.1
 - [[npm/tough-cookie]] — cookie-jar library · advisory mapped · parser ReDoS history plus the 2023 prototype-pollution fix in 4.1.3
