@@ -1,6 +1,6 @@
 # OSS Security KB — Master Index
 
-*326 tracked pages across 9 ecosystems. Last updated: 2026-12-07.*
+*326 tracked pages across 9 ecosystems. Last updated: 2026-12-08.*
 
 ## npm (95)
 
@@ -61,9 +61,9 @@
 - [[npm/socket.io]] — real-time WebSocket framework · advisory mapped · credential-fixation, header-injection, and resource-exhaustion history through 4.6.2
 - [[npm/tar]] — tar archive library · advisory mapped · 41 advisories; 2026-12 batch of 20 (19 High) mostly fixed only in breaking 8.0.0, leaving 7.5.24 affected
 - [[npm/node-tar]] — (alias for npm/tar) · see [[npm/tar]]
-- [[npm/glob]] — file-globbing library · advisory mapped · ReDoS history through 10.3.10
+- [[npm/glob]] — file-globbing library · advisory mapped · CLI command injection (fixed 10.5.0 / 11.1.0) plus 3 library advisories 2026-10 to 2026-12 (AbortSignal bypass, `ignore` bypass / DoS); fixed 14.0.6, no 13.x fix for two
 - [[npm/micromatch]] — glob matching · advisory mapped · ReDoS history through 4.0.8
-- [[npm/minimatch]] — glob matching · advisory mapped · ReDoS history through 9.0.4
+- [[npm/minimatch]] — glob matching · advisory mapped · 10 advisories: ReDoS history plus 5 records 2026-10 to 2026-12 (11.x regressions, `escape()` flaw, cache poisoning); all fixed only in 11.0.10+
 - [[npm/ansi-regex]] — ANSI escape code matching · advisory mapped · ReDoS history through 6.0.1 / 5.0.1
 - [[npm/semver]] — semantic version parsing · advisory mapped · ReDoS history through 7.5.2
 - [[npm/tough-cookie]] — cookie parsing · advisory mapped · prototype-pollution history through 4.1.3
@@ -336,7 +336,7 @@
 - [[linux/bash]] — GNU Bash · advisory mapped · Shellshock cluster (CVE-2014-6271 Critical CVSS 9.8) and heap-buffer overflow (CVE-2022-3715 Critical CVSS 9.8); fixed through bash 5.2
 - [[linux/curl]] — data transfer tool · advisory mapped · all 78 upstream advisories from 2025-2026 through 8.23.0 (incl. High CVE-2026-92392 HTTP/2 upload UAF) plus SOCKS5 heap overflow and earlier history
 - [[linux/glibc]] — GNU C Library · advisory mapped · GHOST, getaddrinfo overflow, Looney Tunables LPE (CISA KEV), plus all 32 upstream 2026 advisories (GLIBC-SA-2026-0001 to 0032) incl. ld.so $ORIGIN LPE and gettext LANGUAGE traversal
-- [[linux/nginx]] — dominant web server and reverse proxy · advisory mapped · 36 CVEs fixed in 2026 through 1.31.9 / 1.30.7, including the 2026-11-18 "nginx2root" HTTP/2, HTTP/3 and mail use-after-free / overflow cluster (CVE-2026-123007 and four others), the exploited "NGINX Rift" rewrite overflow (CVE-2026-42945), plus historical range-filter, resolver and MP4-module history
+- [[linux/nginx]] — dominant web server and reverse proxy · advisory mapped · 37 CVEs fixed in 2026 through 1.31.10 / 1.30.8 (2026-11-23 `ssl_early_data` DoS CVE-2026-132779 added 2026-12-08), including the 2026-11-18 "nginx2root" HTTP/2, HTTP/3 and mail use-after-free / overflow cluster (CVE-2026-123007 and four others), the exploited "NGINX Rift" rewrite overflow (CVE-2026-42945), plus historical range-filter, resolver and MP4-module history
 - [[linux/openjdk]] — OpenJDK / Java SE runtime (openjdk-* distro packages, Corretto, Temurin) · advisory mapped · 87 CVEs fixed in 2026 from the January CPU through the 2026-11-17 out-of-band release, including Java4Shell (CVE-2026-114938, HotSpot compiler heap overflow, CVSS 8.1) and two Critical java.security fixes (CVE-2026-91403, CVE-2026-114820); 13 older Java SE CVEs on CISA KEV
 - [[linux/php]] — PHP language runtime (php-src; php8.x distro packages, PHP-FPM, PHP-CGI) · advisory mapped · 52 CVEs fixed in 2026 releases through 8.5.13 / 8.4.28 / 8.3.37 / 8.2.36 (2026-11-19), including the PHP2Shell bailout pair on CISA KEV (CVE-2026-109618, CVE-2026-109619) and the November session, timezone-cache and PHP-FPM / PHP-CGI fixes
 - [[linux/git]] — foundational VCS · advisory mapped · RCE batches 2023-01 and 2024-05, CVE-2025-48384 submodule CR hook execution (CISA KEV), and the 2026-11 batch of 6 CVEs (recursive-clone RCE CVE-2026-111760, merge heap overflow CVE-2026-105437) fixed 2.50.2 to 2.56.1

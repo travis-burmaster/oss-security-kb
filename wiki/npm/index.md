@@ -46,7 +46,7 @@
 - [[npm/form-data]] — multipart request builder · advisory mapped · 2025 predictable-boundary fix across 2.x, 3.x, and 4.x
 - [[npm/got]] — HTTP client · advisory mapped · redirect-to-UNIX-socket boundary flaw fixed in 11.8.5 and 12.1.0
 - [[npm/glob-parent]] — glob utility dependency · advisory mapped · two ReDoS fixes across 5.1.2 and 6.0.1
-- [[npm/glob]] — glob CLI/library package · advisory mapped · CLI `-c` / `--cmd` command-injection flaw fixed in 10.5.0 / 11.1.0
+- [[npm/glob]] — glob CLI/library package · advisory mapped · CLI `-c` / `--cmd` command-injection flaw fixed in 10.5.0 / 11.1.0, plus 3 library advisories (2026-10 to 2026-12) fixed in 14.0.6
 - [[npm/undici]] — modern HTTP client / fetch foundation · advisory mapped · recurring redirect leakage, CRLF injection, and 2026 WebSocket / DoS cluster
 - [[npm/jsonwebtoken]] — JWT verification surface · advisory mapped · 9.0.0 security watershed and one rejected CVE to interpret carefully
 - [[npm/js-yaml]] — YAML parser · audit ingested · historical RCE plus 2026 alias-expansion DoS finding
@@ -59,7 +59,7 @@
 - [[npm/morgan]] — HTTP request logger · advisory mapped · 2019 format-compilation code injection fixed in 1.9.1
 - [[npm/multer]] — multipart upload middleware · advisory mapped · dense 2025-2026 DoS fix train from 2.0.0 through 2.1.1
 - [[npm/mime]] — MIME lookup utility · advisory mapped · historical ReDoS fixed in 1.4.1 and 2.0.3
-- [[npm/minimatch]] — foundational glob matcher · advisory mapped · repeated ReDoS / backtracking hardening across many major lines through 10.2.3
+- [[npm/minimatch]] — foundational glob matcher · advisory mapped · repeated ReDoS / backtracking hardening across many major lines through 10.2.3, plus 5 advisories 2026-10 to 2026-12 fixed only on 11.x (11.0.10+)
 - [[npm/minimist]] — tiny CLI parser with outsized transitive blast radius
 - [[npm/react-router]] — routing framework/library · advisory mapped · 26 advisories: mode-sensitive cache poisoning, SSR / RSC XSS, open-redirect bypasses, CSRF and manifest DoS through the 2026-12-01 batch (fixed 7.18.5 / 8.5.1); 4 list no 6.x fix
 - [[npm/nanoid]] — ID generator · advisory mapped · collision/predictability flaws fixed in 3.1.31, 3.3.8, and 5.0.9

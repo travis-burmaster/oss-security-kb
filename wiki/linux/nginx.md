@@ -11,6 +11,7 @@
 
 | Date | Auditor | Scope | Methodology | Findings | Source |
 |------|---------|-------|-------------|----------|--------|
+| 2026-12-08 | OSS Security KB | GHSA database lookup (sparse clone of github/advisory-database) + upstream changelog (`changes.xml` master and stable-1.30) + CISA KEV 2026.12.07 | automated | 1 new advisory mapped: CVE-2026-132779 (`ssl_early_data` CPU loop), fixed in 1.31.10 / 1.30.8 on 2026-11-23 | [GHSA-8jpx-4j5j-qwfq](https://github.com/advisories/GHSA-8jpx-4j5j-qwfq), [nginx changes.xml](https://github.com/nginx/nginx/blob/master/docs/xml/nginx/changes.xml) |
 | 2026-11-19 | OSS Security KB | GHSA database lookup + upstream changelog (`docs/xml/nginx/changes.xml`, mainline and stable-1.30 / stable-1.28 branches) | automated | 36 advisories published 2026-02-04 through 2026-11-18 mapped, including the 2026-11-18 "nginx2root" HTTP/2 / HTTP/3 / mail cluster | [github/advisory-database](https://github.com/github/advisory-database), [nginx changes.xml](https://github.com/nginx/nginx/blob/master/docs/xml/nginx/changes.xml) |
 | 2026-06-22 | OSS Security KB | GHSA database lookup | automated | 6 representative public advisories mapped (CVE-2017-7529 through CVE-2024-7347) | [github/advisory-database](https://github.com/github/advisory-database) |
 
@@ -22,6 +23,7 @@ Severity labels are the GitHub Advisory Database labels. Where a score is shown,
 
 | CVE / Issue | Severity | Description | Fixed in | Source |
 |-------------|----------|-------------|----------|--------|
+| CVE-2026-132779 / GHSA-8jpx-4j5j-qwfq | Moderate — CVSS 3.1 5.3 | With TLS 1.3 early data enabled (`ssl_early_data on`), a crafted TLS 1.3 connection drives a worker into a tight send-retry loop that pins one CPU core at 100% until the worker restarts (unauthenticated DoS; data plane only). CWE-835. | 1.31.10, 1.30.8 (2026-11-23) | [GHSA-8jpx-4j5j-qwfq](https://github.com/advisories/GHSA-8jpx-4j5j-qwfq), [F5 K000163947](https://my.f5.com/manage/s/article/K000163947), [nginx changes.xml](https://github.com/nginx/nginx/blob/master/docs/xml/nginx/changes.xml) |
 | CVE-2026-123007 / GHSA-m4q8-cf44-f42r | Critical — CVSS 3.1 8.1 | **nginx2root.** HTTP/2 flow-control window integer underflow: crafted traffic pushes the flow-control window past its allowed threshold, causing a heap buffer overflow in the worker. Code execution is possible when ASLR is disabled or bypassed. Affects any configuration that uses HTTP/2. | 1.31.9, 1.30.7 | [GHSA-m4q8-cf44-f42r](https://github.com/advisories/GHSA-m4q8-cf44-f42r), [F5 K000163926](https://my.f5.com/manage/s/article/K000163926) |
 | CVE-2026-123633 / GHSA-7xxj-p8w5-434q | Critical — CVSS 3.1 8.1 | **nginx2root.** Use-after-free when HTTP/2 client connections are proxied to a backend and the worker is running low on `worker_connections`. Code execution possible when ASLR is disabled or bypassed. | 1.31.9, 1.30.7 | [GHSA-7xxj-p8w5-434q](https://github.com/advisories/GHSA-7xxj-p8w5-434q), [F5 K000163928](https://my.f5.com/manage/s/article/K000163928) |
 | CVE-2026-123634 / GHSA-qxf8-26hv-4jh5 | Critical — CVSS 3.1 8.1 | **nginx2root.** Use-after-free when nginx proxies to a server name containing variables and an SSI or `mirror` subrequest resolves the same server name. Code execution possible when ASLR is disabled or bypassed. | 1.31.9, 1.30.7 | [GHSA-qxf8-26hv-4jh5](https://github.com/advisories/GHSA-qxf8-26hv-4jh5), [F5 K000163925](https://my.f5.com/manage/s/article/K000163925) |
@@ -76,7 +78,7 @@ Severity labels are the GitHub Advisory Database labels. Where a score is shown,
 
 nginx is one of the two most-deployed HTTP servers and reverse proxies globally, running in high-traffic production infrastructure and serving as the default ingress in many Kubernetes clusters. Its attack surface spans the HTTP/1.1, HTTP/2 and HTTP/3 (QUIC) parsers, the optional stream/mail modules, the DNS resolver, and optional media-serving modules.
 
-**2026 advisory volume:** 36 CVEs were fixed between nginx 1.29.5 (2026-02-04) and 1.31.9 / 1.30.7 (2026-11-18). Thirteen carry a GHSA "Critical" label, and most of those are heap overflows or use-after-frees where F5 states code execution is possible when ASLR is disabled or bypassed. Anyone not on 1.31.9 (mainline) or 1.30.7 (stable) as of 2026-11-19 is missing at least nine of these fixes.
+**2026 advisory volume:** 37 CVEs were fixed between nginx 1.29.5 (2026-02-04) and 1.31.10 / 1.30.8 (2026-11-23). The 1.31.10 / 1.30.8 follow-up release five days after nginx2root fixed one more DoS (CVE-2026-132779, `ssl_early_data`); 1.31.9 / 1.30.7 are no longer the minimum safe versions. Thirteen carry a GHSA "Critical" label, and most of those are heap overflows or use-after-frees where F5 states code execution is possible when ASLR is disabled or bypassed. Anyone not on 1.31.9 (mainline) or 1.30.7 (stable) as of 2026-11-19 is missing at least nine of these fixes.
 
 **"nginx2root" cluster (2026-11-18):** Five memory-safety CVEs (CVE-2026-123007, -123633, -123634, -121810, -113425) were disclosed together under the "nginx2root" name (Xint write-up and nginx2root.com are referenced from the GHSA records), alongside five lower-severity fixes in the same release. CVE-2026-123007 (HTTP/2 flow-control underflow) needs only HTTP/2 to be enabled, which makes it the broadest-reach item. The upstream fix commits are referenced in the GHSA records (for example nginx commit `b89c4100` for CVE-2026-123007 and `0c87dd1d` for CVE-2026-123633).
 
@@ -86,7 +88,7 @@ nginx is one of the two most-deployed HTTP servers and reverse proxies globally,
 - *Client certificate verification bypasses:* CVE-2026-28755, CVE-2026-97629 and CVE-2026-120967. Deployments that rely on mTLS for authorization should treat these as authentication bypasses.
 - *`ngx_http_mp4_module`:* CVE-2026-32647 and CVE-2026-27784 continue the 2022 to 2024 pattern. Sites that do not need MP4 pseudo-streaming should omit `--with-http_mp4_module` or the `mp4` directive.
 
-**Exploitation status:** CVE-2026-42945 was reported as exploited in the wild by VulnCheck shortly after its 2026-05-13 disclosure (reported by Security Affairs and others; secondary sources). No nginx CVE appears in the CISA KEV catalog as of catalog version 2026.11.18.
+**Exploitation status:** CVE-2026-42945 was reported as exploited in the wild by VulnCheck shortly after its 2026-05-13 disclosure (reported by Security Affairs and others; secondary sources). No nginx CVE appears in the CISA KEV catalog as of catalog version 2026.12.07 (rechecked 2026-12-08).
 
 **Excluded from this page:** CVE-2026-50107 (GHSA-gx48-gh32-62q5) is a configuration-injection bug in the NGINX Gateway Fabric control plane, not in nginx itself, and is not listed in the nginx changelog. It belongs on a future Gateway Fabric page.
 
@@ -110,6 +112,8 @@ nginx is one of the two most-deployed HTTP servers and reverse proxies globally,
 - Confirm whether CVE-2026-120993 and CVE-2026-42530 affect the stable 1.30 branch at all (neither appears in the stable 1.30.x changelog).
 - Map pre-2017 advisories for completeness; nginx has security advisories back to 2009.
 - Track whether any nginx2root CVE is added to the CISA KEV catalog.
+- GHSA-8jpx-4j5j-qwfq (CVE-2026-132779) is an unreviewed record with no package range; the fixed versions on this page come from the upstream changelog. Debian LTS announced a fix (debian-lts-announce 2026/12/msg00004, referenced from the GHSA record).
+- Excluded from the 2026-12-08 pass as separate products: NGINX Unit / FreeUnit CVE-2026-144468, OpenResty stream-lua-nginx-module CVE-2026-136412, Nginx UI CVE-2026-144962 and Nginx Proxy Manager CVE-2026-142294.
 - Check Debian stable / Ubuntu LTS backport status for the 2026-11-18 fixes.
 
 ## Related Pages
@@ -120,4 +124,4 @@ nginx is one of the two most-deployed HTTP servers and reverse proxies globally,
 - [[linux/index]]
 
 ---
-*Last updated: 2026-11-19 | Sources: github/advisory-database (42 GHSA records listed above), nginx `docs/xml/nginx/changes.xml` on master / stable-1.30 / stable-1.28, F5 knowledge-base articles referenced from each GHSA record, CISA KEV catalog 2026.11.18 (cisagov/kev-data)*
+*Last updated: 2026-12-08 | Sources: github/advisory-database (43 GHSA records listed above), nginx `docs/xml/nginx/changes.xml` on master / stable-1.30 / stable-1.28, F5 knowledge-base articles referenced from each GHSA record, CISA KEV catalog 2026.12.07 (cisagov/kev-data)*
