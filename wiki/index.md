@@ -1,8 +1,8 @@
 # OSS Security KB — Master Index
 
-*326 tracked pages across 9 ecosystems. Last updated: 2026-12-08.*
+*328 tracked pages across 9 ecosystems. Last updated: 2026-12-09.*
 
-## npm (95)
+## npm (97)
 
 - [[npm/axios]] — axios HTTP client · advisory mapped · SSRF / DoS / request-routing / prototype-pollution gadget history plus 2026 supply-chain compromise
 - [[npm/ajv]] — JSON Schema validator · advisory mapped · prototype-pollution and `$data` / pattern ReDoS history across 6.x and 8.x
@@ -52,6 +52,8 @@
 - [[npm/nodemailer]] — email-sending library · advisory mapped · header-injection history through 6.9.9
 - [[npm/sequelize]] — ORM · advisory mapped · SQL-injection and prototype-pollution history through 6.35.0
 - [[npm/mongoose]] — MongoDB ODM · advisory mapped · 17 advisories: prototype-pollution, `$where` injection and 2026 `sanitizeFilter` / `sanitizeProjection` bypasses (Critical CVE-2026-125120) through 9.12.2
+- [[npm/vue-i18n]] — Vue internationalization plugin · advisory mapped · 10 advisories: repeated `escapeParameter` sanitizer XSS bypasses and locale-merge prototype pollution (2026-12-04 batch of 4); fixed only on 11.4.x / 12.0 alphas, 9.x and 10.x left affected
+- [[npm/mongodb]] — official MongoDB Node.js driver · advisory mapped · 4 advisories incl. 2026-12-08 Critical `mongodb+srv` SRV redirect (CVE-2026-126837, fixed only 7.8.0) and High `timeoutMS` cross-user reply leak (fixed 6.22.0 / 7.8.0)
 - [[npm/mysql2]] — MySQL client · advisory mapped · SQL-injection, ASN.1 parsing, and cache-poisoning history through 3.11.0
 - [[npm/pg]] — PostgreSQL client · advisory mapped · SQL-injection (via tagged-template literals) history through 8.11.3
 - [[npm/redis]] — Redis client · advisory mapped · SSRF (RESP3 injection) history through 4.6.12
@@ -59,7 +61,7 @@
 - [[npm/ws]] — WebSocket library · advisory mapped · 8 records: header-parser ReDoS / crash and memory-exhaustion DoS history through CVE-2026-140009 (auto-pong DoS, fixed 5.2.8 / 6.2.7 / 7.5.14 / 8.23.0)
 - [[npm/websocket-driver]] — WebSocket protocol driver (Faye; used by faye-websocket and sockjs) · advisory mapped · 10 remote DoS / message-corruption advisories 2026-07 to 2026-12 (2 Critical), fixed only in 0.8.x (0.8.3); sockjs 0.3.24 pins ^0.7.4
 - [[npm/socket.io]] — real-time WebSocket framework · advisory mapped · credential-fixation, header-injection, and resource-exhaustion history through 4.6.2
-- [[npm/tar]] — tar archive library · advisory mapped · 41 advisories; 2026-12 batch of 20 (19 High) mostly fixed only in breaking 8.0.0, leaving 7.5.24 affected
+- [[npm/tar]] — tar archive library · advisory mapped · 44 advisories; 2026-12 batches of 23 (22 High) mostly fixed only in breaking 8.0.0, leaving 7.5.24 affected by 22
 - [[npm/node-tar]] — (alias for npm/tar) · see [[npm/tar]]
 - [[npm/glob]] — file-globbing library · advisory mapped · CLI command injection (fixed 10.5.0 / 11.1.0) plus 3 library advisories 2026-10 to 2026-12 (AbortSignal bypass, `ignore` bypass / DoS); fixed 14.0.6, no 13.x fix for two
 - [[npm/micromatch]] — glob matching · advisory mapped · ReDoS history through 4.0.8

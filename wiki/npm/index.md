@@ -25,10 +25,11 @@
 - [[npm/helmet]] — security-header middleware · baseline stub · no package-level GHSA / OSV record confirmed in this pass; strong disclosure posture via upstream SECURITY.md
 - [[npm/ws]] — widely used WebSocket library · advisory mapped · repeated header-parser and resource-exhaustion / DoS history, incl. 2026 tiny-fragment and auto-pong memory-exhaustion DoS
 - [[npm/websocket-driver]] — WebSocket protocol driver (Faye; used by faye-websocket and sockjs) · advisory mapped · 10 remote DoS / message-corruption advisories 2026-07 to 2026-12 (2 Critical), fixed only in 0.8.x (0.8.3); sockjs 0.3.24 pins ^0.7.4
-- [[npm/tar]] — archive extraction library · advisory mapped · long-running symlink / hardlink traversal, overwrite, and path-sanitization history; 2026-12 batch of 20 mostly fixed only in breaking 8.0.0
+- [[npm/tar]] — archive extraction library · advisory mapped · long-running symlink / hardlink traversal, overwrite, and path-sanitization history; 2026-12 batches of 23 (incl. 3 DoS published 2026-12-05 / 12-07) mostly fixed only in breaking 8.0.0
 - [[npm/tar-fs]] — tar extraction helper · advisory mapped · recurring archive extraction boundary flaws across hardlinks, symlinks, and path traversal fixes through 3.1.1
 - [[npm/tough-cookie]] — cookie-jar library · advisory mapped · parser ReDoS history plus the 2023 prototype-pollution fix in 4.1.3
 - [[npm/vue]] — core frontend framework package · advisory mapped · currently one published package-level Vue 2 ReDoS record in public sources
+- [[npm/vue-i18n]] — Vue internationalization plugin (intlify) · advisory mapped · 10 advisories: repeated `escapeParameter` sanitizer XSS bypasses and locale-merge prototype pollution (2026-12-04 batch of 4); fixed only on 11.4.x / 12.0 alphas, 9.x and 10.x left affected
 - [[npm/basic-ftp]] — FTP client library · advisory mapped · 2026 5.2.x path-traversal and CRLF command-injection fix chain
 - [[npm/validator]] — string validation / sanitization helper · advisory mapped · legacy XSS-filter lineage plus modern URL / length / regex-boundary fixes
 - [[npm/webpack-dev-server]] — frontend dev server · advisory mapped · repeated origin / cross-origin source-code exposure in HMR and local script-loading paths
@@ -95,3 +96,4 @@
 - [[npm/koa]] — Koa web framework · advisory mapped · ReDoS, redirect-helper XSS, open-redirect, and host-header injection history through 2.16.2 / 3.1.2
 - [[npm/koa-router]] — Koa routing middleware · audit ingested · 2026 v15.4.0 source review, prefix-strip boundary bug filed as koajs/router#232
 - [[npm/mongoose]] — dominant MongoDB ODM for Node.js · advisory mapped · recurring prototype-pollution and inherited-property history, $where operator JS-injection pair (CVE-2024-53900 / CVE-2025-23061), and repeated 2026 `sanitizeFilter` / `sanitizeProjection` bypasses incl. Critical CVE-2026-125120; 17 advisories through 6.13.13 / 7.8.14 / 8.24.10 / 9.12.2
+- [[npm/mongodb]] — official MongoDB Node.js driver (transport under mongoose) · advisory mapped · 4 advisories: 2026-12-08 Critical SRV-record redirect CVE-2026-126837 (fixed only in 7.8.0; 4.x to 6.x unfixed) and High `timeoutMS` reply mix-up CVE-2026-119179 (6.22.0 / 7.8.0), plus 2020 / 2023 history
