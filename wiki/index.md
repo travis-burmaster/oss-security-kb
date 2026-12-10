@@ -1,6 +1,6 @@
 # OSS Security KB — Master Index
 
-*328 tracked pages across 9 ecosystems. Last updated: 2026-12-09.*
+*329 tracked pages across 9 ecosystems. Last updated: 2026-12-10.*
 
 ## npm (97)
 
@@ -163,7 +163,7 @@
 - [[dotnet/Newtonsoft.Json]] — dominant JSON library · advisory mapped · deeply nested JSON DoS fixed in 13.0.1
 - [[dotnet/Npgsql]] — .NET PostgreSQL data provider · advisory mapped · integer overflow enabling wire-protocol SQL injection (CVE-2024-32655 / GHSA-x9vc-6hfv-hg8c High CVSS 9.1, fixed 8.0.3)
 - [[dotnet/SixLabors.ImageSharp]] — .NET image processing library · advisory mapped · 7 GHSA advisories 2024–2025 across PNG/JPEG/TGA/GIF decoders
-- [[dotnet/System.Text.Json]] — built-in .NET JSON stack · advisory mapped · deserialization DoS fixes in 8.0.4 / 8.0.5 and 6.0.10
+- [[dotnet/System.Text.Json]] — built-in .NET JSON stack · advisory mapped · 4 DoS advisories incl. CVE-2026-128145 (High, crafted JSON / CBOR validation CPU exhaustion, 2026-12 .NET security release, fixed 10.0.16 / 11.0.1) plus 2024 fixes in 8.0.4 / 8.0.5 and 6.0.10
 - [[dotnet/RestSharp]] — lightweight .NET HTTP client · advisory mapped · ReDoS in DateTime parsing (CVE-2021-27293) and CRLF header injection (CVE-2024-45302)
 - [[dotnet/System.Security.Cryptography.Xml]] — .NET encrypted XML support · advisory mapped · 5 XML-processing / information-disclosure advisories
 - [[dotnet/YamlDotNet]] — dominant .NET YAML library · advisory mapped · insecure deserialization via YAML type tags (CVE-2018-1000210 High CVSS 9.0, fixed ≥ 5.0.0)
@@ -176,7 +176,7 @@
 - [[dotnet/MailKit]] — cross-platform .NET email client (SMTP/IMAP/POP3/S-MIME) and MimeKit MIME library · advisory mapped · 3 GHSA advisories: transitive DoS (GHSA-gmc6-fwg3-75m5 High, fixed MimeKit 4.7.1), CRLF→SMTP command injection (GHSA-g7hc-96xr-gvvx Moderate CVE-2026-30227, fixed 4.15.1), and STARTTLS response injection (GHSA-9j88-vvj5-vhgr High CVE-2026-41319, fixed 4.16.0); current 4.18.1 unaffected
 - [[dotnet/Idunno.AntiCsrf]] — legacy ASP.NET WebForms anti-CSRF module (CodePlex DLL, not on NuGet) · advisory mapped · unauthenticated ObjectStateFormatter deserialization RCE (CVE-2026-131914 Critical, CISA KEV 2026-11-24); defunct, no fix, remove the module
 
-## Python / PyPI (37)
+## Python / PyPI (38)
 
 - [[python/gpustack]] — GPU cluster manager and model-serving control plane · advisory mapped · 4 advisories 2026: loopback-trust admin bypass CVE-2026-102895 (Critical, exploited, CISA KEV 2026-11-09, fixed 2.2.0), unauthenticated SAML bypass CVE-2026-102894 (Critical), Kubernetes proxy authz gap and worker log exposure; upgrade to 2.2.2+
 - [[python/litellm]] — LLM gateway/proxy package · advisory mapped · 2024-2026 proxy auth-bypass / SSTI / SQLi / MCP command-injection history (4 CVEs on CISA KEV, fixes through 1.100.4) plus March 2026 malicious PyPI release incident
@@ -193,6 +193,7 @@
 - [[python/python-jose]] — JOSE / JWT implementation · advisory mapped · HMAC timing, ECDSA key algorithm-confusion, and compressed-JWE DoS history through 3.4.0
 - [[python/pyjwt]] — JWT implementation · advisory mapped · key-confusion, issuer partial-match, and JOSE `crit` header verification-boundary history through 2.12.0
 - [[python/django]] — dominant Python web framework · advisory mapped · every 2026 security release through 2026-12-02 (5.2.20 / 6.0.11 / 6.1.4; 7 CVEs incl. 2 high) plus SQL-injection, ASGI, upload-limit and cache history
+- [[python/django-cms]] — Django-based CMS · advisory mapped · 21 advisories 2015-2026 (4 High) incl. 11 published 2026-12-08 / 12-09: delegated-admin superuser takeover, plugin copy / paste and page-tree authorization bypasses, editor-to-admin stored XSS; fixed 5.0.13 / 5.1.3 except one multi-site cache leak with no release
 - [[python/pillow]] — Python Imaging Library fork · advisory mapped · dense parser-boundary history across image decoder memory corruption, decompression DoS, and 2026 fixes through 12.2.0
 - [[python/pip]] — Python package installer · advisory mapped · archive-extraction, VCS reference, installer import-order, and legacy transport / temp-dir security history through 26.1
 - [[python/setuptools]] — Python packaging/build backend toolkit · advisory mapped · package-index transport, parsing, command-execution, and download path-traversal history through 78.1.1
