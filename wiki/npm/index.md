@@ -21,7 +21,7 @@
 - [[npm/handlebars]] — widely used templating engine · advisory mapped · long XSS / prototype-pollution / ACE history plus 2026 v4.7.9 fix cluster
 - [[npm/highlight.js]] — syntax highlighter · advisory mapped · prototype pollution plus grammar-driven ReDoS / freeze history fixed through 10.4.1
 - [[npm/prismjs]] — syntax highlighter · advisory mapped · plugin XSS, grammar ReDoS, and DOM-clobbering history fixed through 1.30.0
-- [[npm/protobufjs]] — protobuf serialization library · advisory mapped · prototype-pollution / generated-code injection and parser DoS history through the 7.5.6 / 8.0.2 fix train
+- [[npm/protobufjs]] — protobuf serialization library · advisory mapped · 20 advisories: prototype-pollution / generated-code injection (Critical CVE-2026-41242) and recursion / parser / memory DoS through the 2026-12-09 batch of 3; 7.6.6 / 8.8.0 clear all, no 6.x fixes after 6.11.6
 - [[npm/helmet]] — security-header middleware · baseline stub · no package-level GHSA / OSV record confirmed in this pass; strong disclosure posture via upstream SECURITY.md
 - [[npm/ws]] — widely used WebSocket library · advisory mapped · repeated header-parser and resource-exhaustion / DoS history, incl. 2026 tiny-fragment and auto-pong memory-exhaustion DoS
 - [[npm/websocket-driver]] — WebSocket protocol driver (Faye; used by faye-websocket and sockjs) · advisory mapped · 10 remote DoS / message-corruption advisories 2026-07 to 2026-12 (2 Critical), fixed only in 0.8.x (0.8.3); sockjs 0.3.24 pins ^0.7.4

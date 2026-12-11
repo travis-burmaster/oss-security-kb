@@ -1,6 +1,6 @@
 # OSS Security KB — Master Index
 
-*329 tracked pages across 9 ecosystems. Last updated: 2026-12-10.*
+*330 tracked pages across 9 ecosystems. Last updated: 2026-12-11.*
 
 ## npm (97)
 
@@ -26,7 +26,7 @@
 - [[npm/handlebars]] — templating engine · advisory mapped · long XSS / prototype-pollution / ACE history plus 2026 v4.7.9 fix cluster
 - [[npm/highlight.js]] — syntax highlighter · advisory mapped · prototype pollution plus grammar-driven ReDoS / freeze history fixed through 10.4.1
 - [[npm/prismjs]] — syntax highlighter · advisory mapped · plugin XSS, grammar ReDoS, and DOM-clobbering history fixed through 1.30.0
-- [[npm/protobufjs]] — protobuf serialization library · advisory mapped · prototype-pollution / generated-code injection and parser DoS history through the 7.5.6 / 8.0.2 fix train
+- [[npm/protobufjs]] — protobuf serialization library · advisory mapped · 20 advisories: prototype-pollution / generated-code injection (Critical CVE-2026-41242) and recursion / parser / memory DoS through the 2026-12-09 batch of 3; 7.6.6 / 8.8.0 clear all, no 6.x fixes after 6.11.6
 - [[npm/mdast-util-to-hast]] — Markdown AST→HTML AST transformer · advisory mapped · class-injection / unsanitized class attribute issue fixed in 13.2.1
 - [[npm/merge]] — object merge utility · advisory mapped · prototype-pollution CVEs fixed in 1.2.1 and 2.1.1
 - [[npm/lodash]] — utility library · advisory mapped · prototype-pollution chain across multiple CVEs through 4.17.21
@@ -163,7 +163,7 @@
 - [[dotnet/Newtonsoft.Json]] — dominant JSON library · advisory mapped · deeply nested JSON DoS fixed in 13.0.1
 - [[dotnet/Npgsql]] — .NET PostgreSQL data provider · advisory mapped · integer overflow enabling wire-protocol SQL injection (CVE-2024-32655 / GHSA-x9vc-6hfv-hg8c High CVSS 9.1, fixed 8.0.3)
 - [[dotnet/SixLabors.ImageSharp]] — .NET image processing library · advisory mapped · 7 GHSA advisories 2024–2025 across PNG/JPEG/TGA/GIF decoders
-- [[dotnet/System.Text.Json]] — built-in .NET JSON stack · advisory mapped · 4 DoS advisories incl. CVE-2026-128145 (High, crafted JSON / CBOR validation CPU exhaustion, 2026-12 .NET security release, fixed 10.0.16 / 11.0.1) plus 2024 fixes in 8.0.4 / 8.0.5 and 6.0.10
+- [[dotnet/System.Text.Json]] — built-in .NET JSON stack · advisory mapped · 5 DoS advisories incl. CVE-2026-128145 and CVE-2026-136570 (both High, JSON / CBOR validation CPU exhaustion and property-name cache memory exhaustion, 2026-12 .NET security release, fixed 10.0.16 / 11.0.1) plus 2024 fixes in 8.0.4 / 8.0.5 and 6.0.10
 - [[dotnet/RestSharp]] — lightweight .NET HTTP client · advisory mapped · ReDoS in DateTime parsing (CVE-2021-27293) and CRLF header injection (CVE-2024-45302)
 - [[dotnet/System.Security.Cryptography.Xml]] — .NET encrypted XML support · advisory mapped · 5 XML-processing / information-disclosure advisories
 - [[dotnet/YamlDotNet]] — dominant .NET YAML library · advisory mapped · insecure deserialization via YAML type tags (CVE-2018-1000210 High CVSS 9.0, fixed ≥ 5.0.0)
@@ -332,7 +332,7 @@
 - [[kubernetes/prometheus]] — CNCF-graduated monitoring and alerting platform · advisory mapped · 5 GHSA advisories 2022–2026: auth bypass, XSS cluster, pre-auth remote-read OOM (CVE-2026-42154 High), and Azure credential exposure; fixed through 3.5.3/3.11.3
 - [[kubernetes/istio]] — CNCF-graduated service mesh · advisory mapped · 28 GHSA advisories incl. 2026-12-04 batch of 17 (10 High): ambient mTLS / AuthorizationPolicy bypasses and istiod crash DoS (one unauthenticated); fixed 1.30.9 / 1.31.5 / 1.32.1
 
-## Linux (22)
+## Linux (23)
 
 - [[linux/openssl]] — OpenSSL · advisory mapped · Heartbleed and historical Highs plus 85 advisories 2024-09 to 2026-12 (4 High incl. CVE-2025-15467 CMS stack overflow); 2026-12-01 releases 3.5.10 / 4.0.4 / 4.1.1 fix 16 incl. 3 Moderate 4.x-only ECH / ASN.1 issues
 - [[linux/openssh]] — remote access daemon · advisory mapped · ssh-agent PKCS#11 RCE, regreSSHion SIGALRM race, Terrapin prefix truncation, and VerifyHostKeyDNS MITM history through 9.9p2; 2026 fix train through 10.6p2 (sshhole musl/no-PAM password bypass on CISA KEV, UAF, sftp/scp path traversal, compression and GSSAPI issues)
@@ -346,6 +346,7 @@
 - [[linux/sudo]] — privilege escalation tool · advisory mapped · pwfeedback, Baron Samedit, host-option, and chroot local privilege-escalation history
 - [[linux/cve-2026-31431-copy-fail]] — Linux kernel Copy Fail advisory note · advisory mapped · page-cache write / local privilege escalation discussion from public write-up
 - [[linux/cve-2026-99362-nfs2root]] — Linux kernel nfsd "NFS2ROOT" advisory note · advisory mapped · CVE-2026-99362 NFSv4.1 SEQUENCE reply-cache slab overflow, CNA-rated Critical 9.8 pre-auth over the network; fixed 5.10.275 / 5.15.226 / 6.1.193 / 6.6.163 / 6.12.117 / 6.18.61 / 7.3.2
+- [[linux/cve-2026-52910-bpf-reuseport-uaf]] — Linux kernel BPF reuseport cBPF use-after-free advisory note · advisory mapped · CVE-2026-52910, CNA High 7.8 local privilege escalation, added to CISA KEV 2026-12-09 (due 2026-12-12); fixed 5.10.259 / 5.15.210 / 6.1.176 / 6.6.143 / 6.12.94 / 6.18.36 / 7.0.13 / 7.1
 - [[linux/systemd]] — dominant Linux init system · advisory mapped · 6 advisories: notify-socket DoS, systemd-resolved OOB write (CVE-2017-9445 High AV:N) and UAF (CVE-2022-2526 Critical AV:N), journald stack clash, unit-name stack exhaustion, and udev local root execution (CVE-2026-40225)
 - [[linux/wget]] — GNU Wget CLI download tool · advisory mapped · 6 advisories including CVE-2024-38428 Critical CVSS 9.1 SSRF and CVE-2026-15146 FTP PASV SSRF (2026)
 - [[linux/tar]] — GNU tar archive utility · advisory mapped · 5 advisories: POINTYFEATHER safer_name_suffix bypass (CVE-2016-6321 High), V7 mtime OOB read (CVE-2022-48303), and two-step symlink traversal bypass (CVE-2025-45582)
