@@ -1,7 +1,7 @@
 # protobufjs (npm)
 
 **Registry:** npm  
-**Weekly Downloads:** 62,149,725 (npm downloads API, 2026-05-05 to 2026-05-11)  
+**Weekly Downloads:** 62,149,725 (npm downloads API, 2026-05-05 to 2026-05-11; not refreshed 2026-12-11, api.npmjs.org blocked)  
 **Repository:** https://github.com/protobufjs/protobuf.js  
 **Security Contact:** GitHub private vulnerability reporting / upstream SECURITY.md  
 **Disclosure Policy:** https://github.com/protobufjs/protobuf.js/security/policy  
@@ -12,6 +12,7 @@
 | Date | Auditor | Scope | Methodology | Findings | Source |
 |------|---------|-------|-------------|----------|--------|
 | 2026-05-12 | OpenClaw recurring review | public advisory mapping for the npm `protobufjs` package | public-source curation (OSV.dev package query and individual vulnerability records, GitHub Advisory Database records, public CVE aliases, npm registry/download metadata, upstream SECURITY.md and release notes, local Claude-compatible proxy draft assist) | Added initial page mapping 11 public advisories across prototype pollution / injection, generated-code code injection, parser / recursion / option-path DoS, overlong UTF-8 decoding, and legacy regex DoS. Current npm `latest` was `8.2.0` during review, with maintained 7.x and 8.x release trains visible in upstream releases. | https://osv.dev/list?ecosystem=npm&q=protobufjs |
+| 2026-12-11 | nightly advisory review | GitHub-reviewed advisories naming npm `protobufjs`, 2026-05 to 2026-12-11 | public-source curation (GitHub Advisory Database clone current to 2026-12-11 03:37 UTC, registry.npmjs.org metadata) | 9 advisories added (CVE-2026-45740, -48712, -54269, -54270, -59876, -59877, -137192, -137193, -137194; 1 High, 7 Moderate, 1 Low); 20 mapped in total. npm `latest` 8.8.1, `latest-7` 7.6.6. | [raw/advisory-review-20261211-0459/notes.md](../../raw/advisory-review-20261211-0459/notes.md) |
 | *No public proactive source-code audit on record yet.* | — | — | — | — | — |
 
 ## Known Vulnerabilities
@@ -31,11 +32,22 @@ This table is a package-level public advisory map from OSV.dev / GitHub Advisory
 | CVE-2026-44292 / GHSA-fx83-v9x8-x52w | MEDIUM | protobuf.js: Prototype injection in generated message constructors | 7.5.6, 8.0.2 | https://osv.dev/vulnerability/GHSA-fx83-v9x8-x52w ; https://github.com/advisories/GHSA-fx83-v9x8-x52w ; https://www.cve.org/CVERecord?id=CVE-2026-44292 |
 | CVE-2026-44293 / GHSA-66ff-xgx4-vchm | HIGH | protobuf.js: Code injection through bytes field defaults in generated toObject code | 7.5.6, 8.0.2 | https://osv.dev/vulnerability/GHSA-66ff-xgx4-vchm ; https://github.com/advisories/GHSA-66ff-xgx4-vchm ; https://www.cve.org/CVERecord?id=CVE-2026-44293 |
 | CVE-2026-44294 / GHSA-2pr8-phx7-x9h3 | MEDIUM | protobuf.js: Denial of service from crafted field names in generated code | 7.5.6, 8.0.2 | https://osv.dev/vulnerability/GHSA-2pr8-phx7-x9h3 ; https://github.com/advisories/GHSA-2pr8-phx7-x9h3 ; https://www.cve.org/CVERecord?id=CVE-2026-44294 |
+| CVE-2026-45740 / GHSA-jggg-4jg4-v7c6 | MEDIUM (CVSS 3.1 5.3) | Unbounded recursion when `Root.fromJSON()` / `Namespace.addJSON()` expand deeply nested JSON descriptors; stack exhaustion. Published 2026-05-19. | 7.5.8, 8.2.0 | [GHSA-jggg-4jg4-v7c6](https://github.com/advisories/GHSA-jggg-4jg4-v7c6) |
+| CVE-2026-48712 / GHSA-wcpc-wj8m-hjx6 | HIGH (CVSS 3.1 7.5) | Unbounded recursion converting decoded messages with deeply nested `google.protobuf.Any` values to JSON / plain objects (`toJSON()`, `toObject(..., { json: true })`); crafted binary input crashes the process. Published 2026-06-15. | 7.6.1, 8.4.1 | [GHSA-wcpc-wj8m-hjx6](https://github.com/advisories/GHSA-wcpc-wj8m-hjx6) |
+| CVE-2026-54269 / GHSA-f38q-mgvj-vph7 | MEDIUM (CVSS 3.1 5.3) | Schema-derived names (`hasOwnProperty` fields, `$type` in JSON descriptors, `rpcCall` service methods) shadow runtime helpers, causing exceptions or recursion (DoS) when an attacker controls schemas. Published 2026-06-15. | 7.6.3, 8.6.0 | [GHSA-f38q-mgvj-vph7](https://github.com/advisories/GHSA-f38q-mgvj-vph7) |
+| CVE-2026-54270 / GHSA-94rc-8x27-4472 | MEDIUM (CVSS 3.1 5.3) | Binary decode retains every unknown field in `message.$unknowns` (added in 8.2.0) with no way to discard them, so crafted payloads amplify memory use. 8.5.0 adds decode options; 8.6.2 discards unknown fields by default. 8.x only. Published 2026-06-15. | 8.5.0 | [GHSA-94rc-8x27-4472](https://github.com/advisories/GHSA-94rc-8x27-4472) |
+| CVE-2026-59877 / GHSA-j3f2-48v5-ccww | MEDIUM (CVSS 3.1 5.3) | `.proto` option parser loops forever on an option declaration that ends before `=`, blocking the event loop (`parse`, `Root.load`, `Root.loadSync`). Affects 7.5.0+ and 8.x. Published 2026-07-20. | 7.6.5, 8.6.6 | [GHSA-j3f2-48v5-ccww](https://github.com/advisories/GHSA-j3f2-48v5-ccww) |
+| CVE-2026-59876 / GHSA-jfj6-75fj-8934 | MEDIUM (CVSS 3.1 4.8) | Optional Text Format extension (`protobufjs/ext/textformat`) lets a `__proto__` key in a string-keyed map entry change that map object's prototype (per-object, not global pollution). Affects 8.2.0+. Published 2026-07-20. | 8.6.5 | [GHSA-jfj6-75fj-8934](https://github.com/advisories/GHSA-jfj6-75fj-8934) |
+| CVE-2026-137192 / GHSA-v773-3wx6-qc35 | MEDIUM (CVSS 3.1 5.3) | ProtoJSON and Text Format extensions pass unbounded textual integers to `BigInt`, so oversized values or map keys burn CPU. Affects 8.2.0+. The advisory's workaround text says 8.7.3, which was never published to npm; the affected range and release link give 8.8.0. Published 2026-12-09. | 8.8.0 | [GHSA-v773-3wx6-qc35](https://github.com/advisories/GHSA-v773-3wx6-qc35) |
+| CVE-2026-137193 / GHSA-85hq-9rm8-3w8q | LOW (CVSS 3.1 3.7) | Malformed nested messages, map entries, packed fields, groups or unknown fields can be decoded across field and message boundaries (reflection and generated static code). Security impact needs a second trust boundary, such as a validator that reads the bytes differently. Published 2026-12-09. | 7.6.6, 8.8.0 | [GHSA-85hq-9rm8-3w8q](https://github.com/advisories/GHSA-85hq-9rm8-3w8q) |
+| CVE-2026-137194 / GHSA-vr58-973w-rrxh | MEDIUM (CVSS 4.0, VA:L) | `google.protobuf.Any` `fromObject` wrapper has no recursion limit; a `@type` resolving to `Any` itself re-enters until a stack-overflow `RangeError`. Published 2026-12-09. | 7.6.6, 8.8.0 | [GHSA-vr58-973w-rrxh](https://github.com/advisories/GHSA-vr58-973w-rrxh) |
 
 *Full OSV package listing: https://osv.dev/list?ecosystem=npm&q=protobufjs*
 
 ## Security Posture Notes
 
+- 2026-12-11 update: nine more advisories were published from 2026-05-19 to 2026-12-09, all denial-of-service or input-confusion issues; none is rated Critical. The three published 2026-12-09 (CVE-2026-137192, -137193, -137194) were fixed in 7.6.6 / 8.8.0, released 2026-08-27, so installs current since late August are already clear. Minimum versions that clear all 20 mapped advisories: **7.6.6** on 7.x and **8.8.0** on 8.x (npm `latest` is 8.8.1). The 6.x line (`latest-6` 6.11.6) has no fix for any 2026 advisory after CVE-2026-41242.
+- Three 2026 advisories (CVE-2026-54270, -59876, -137192) affect only 8.2.0+, where unknown-field retention and the optional ProtoJSON / Text Format extensions arrived.
 - `protobufjs` is high-blast-radius infrastructure: npm reported more than 62 million weekly downloads during this review, and it is commonly used transitively for protobuf parsing / serialization in Node.js applications and tooling.
 - Prototype-pollution and prototype-injection boundaries recur across the public record. The 2022 and 2023 advisories cover direct prototype-pollution issues, while the 2026 cluster includes generated-message constructor and code-generation gadget variants that become important when `.proto` definitions or message data can be attacker influenced.
 - Dynamic code-generation paths are a distinct risk theme. Public records include `CVE-2026-41242` arbitrary code execution fixed in `7.5.5` / `8.0.1`, followed by `CVE-2026-44293` code injection through bytes-field defaults fixed in `7.5.6` / `8.0.2`.
@@ -63,4 +75,4 @@ This table is a package-level public advisory map from OSV.dev / GitHub Advisory
 - [[npm/index]]
 
 ---
-*Last updated: 2026-05-12 | Sources: OSV package query and individual vulnerability records for `protobufjs`; GitHub Advisory Database records; public CVE aliases; npm registry and downloads API; upstream SECURITY.md and GitHub releases; local proxy draft assist via the configured Claude-compatible proxy at 127.0.0.1:8319 used only as a drafting aid.*
+*Last updated: 2026-12-11 | Sources: GitHub Advisory Database records for the nine 2026-05 to 2026-12 advisories and registry.npmjs.org version metadata (2026-12-11 pass); OSV package query and individual vulnerability records for `protobufjs`; GitHub Advisory Database records; public CVE aliases; npm registry and downloads API; upstream SECURITY.md and GitHub releases; local proxy draft assist via the configured Claude-compatible proxy at 127.0.0.1:8319 used only as a drafting aid.*
