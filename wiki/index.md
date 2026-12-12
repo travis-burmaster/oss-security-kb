@@ -1,6 +1,6 @@
 # OSS Security KB — Master Index
 
-*330 tracked pages across 9 ecosystems. Last updated: 2026-12-11.*
+*331 tracked pages across 9 ecosystems. Last updated: 2026-12-12.*
 
 ## npm (97)
 
@@ -53,7 +53,7 @@
 - [[npm/sequelize]] — ORM · advisory mapped · SQL-injection and prototype-pollution history through 6.35.0
 - [[npm/mongoose]] — MongoDB ODM · advisory mapped · 17 advisories: prototype-pollution, `$where` injection and 2026 `sanitizeFilter` / `sanitizeProjection` bypasses (Critical CVE-2026-125120) through 9.12.2
 - [[npm/vue-i18n]] — Vue internationalization plugin · advisory mapped · 10 advisories: repeated `escapeParameter` sanitizer XSS bypasses and locale-merge prototype pollution (2026-12-04 batch of 4); fixed only on 11.4.x / 12.0 alphas, 9.x and 10.x left affected
-- [[npm/mongodb]] — official MongoDB Node.js driver · advisory mapped · 4 advisories incl. 2026-12-08 Critical `mongodb+srv` SRV redirect (CVE-2026-126837, fixed only 7.8.0) and High `timeoutMS` cross-user reply leak (fixed 6.22.0 / 7.8.0)
+- [[npm/mongodb]] — official MongoDB Node.js driver · advisory mapped · 5 advisories incl. 2026-12-10 Moderate OIDC `ENVIRONMENT` token leak (CVE-2026-126835, fixed only 7.9.0), 2026-12-08 Critical `mongodb+srv` SRV redirect (CVE-2026-126837, fixed only 7.8.0) and High `timeoutMS` cross-user reply leak (fixed 6.22.0 / 7.8.0)
 - [[npm/mysql2]] — MySQL client · advisory mapped · SQL-injection, ASN.1 parsing, and cache-poisoning history through 3.11.0
 - [[npm/pg]] — PostgreSQL client · advisory mapped · SQL-injection (via tagged-template literals) history through 8.11.3
 - [[npm/redis]] — Redis client · advisory mapped · SSRF (RESP3 injection) history through 4.6.12
@@ -155,7 +155,7 @@
 - [[rust/hickory-dns]] — Hickory DNS (formerly trust-dns) pure-Rust DNS implementation · advisory mapped · 6 advisories 2025–2026: DNSSEC DNSKEY trust-propagation bypass (High, hickory-proto 0.8.0–0.24.2), cache poisoning in deprecated hickory-recursor (High), NSEC3 closest-encloser OOM DoS pair (Moderate), BinEncoder O(n²) CPU exhaustion (Moderate); hickory-proto ~26.4M recent / ~85.7M total downloads; current 0.26.3 unaffected
 - [[rust/pyo3]] — dominant Rust–Python FFI bridge · advisory mapped · RUSTSEC-2026-0013 High type-confusion in abi3 + Python 3.12+ subclassing (fixed 0.28.2) and RUSTSEC-2026-0177 High missing-Sync data-race on PyCFunction closures (fixed 0.29.0); ~266M total / ~10.5M/week downloads; current 0.29.3
 
-## .NET / NuGet (18)
+## .NET / NuGet (19)
 
 - [[dotnet/Azure.Identity]] — Microsoft Azure authentication library · advisory mapped · CLI credential RCE (CVE-2023-36414 High), local credential disclosure (CVE-2024-29992), and TOCTOU EoP (CVE-2024-35255)
 - [[dotnet/Microsoft.Data.SqlClient]] — primary .NET SQL Server driver · advisory mapped · race-condition info-disclosure (CVE-2022-41064) and TLS bypass enabling network MitM (CVE-2024-0056 High)
@@ -163,6 +163,7 @@
 - [[dotnet/Newtonsoft.Json]] — dominant JSON library · advisory mapped · deeply nested JSON DoS fixed in 13.0.1
 - [[dotnet/Npgsql]] — .NET PostgreSQL data provider · advisory mapped · integer overflow enabling wire-protocol SQL injection (CVE-2024-32655 / GHSA-x9vc-6hfv-hg8c High CVSS 9.1, fixed 8.0.3)
 - [[dotnet/SixLabors.ImageSharp]] — .NET image processing library · advisory mapped · 7 GHSA advisories 2024–2025 across PNG/JPEG/TGA/GIF decoders
+- [[dotnet/Microsoft.NETCore.App.Runtime]] — .NET runtime (`Microsoft.NETCore.App.Runtime.*` runtime packs / shared framework) · advisory mapped · 30 advisories in 2026 incl. Critical MsQuic RCE CVE-2026-135352 (2026-12, Windows) and Brotli CVE-2026-111497 (CISA KEV); fixed 10.0.16 / 11.0.1; .NET 8 and 9 EOL 2026-11-10
 - [[dotnet/System.Text.Json]] — built-in .NET JSON stack · advisory mapped · 5 DoS advisories incl. CVE-2026-128145 and CVE-2026-136570 (both High, JSON / CBOR validation CPU exhaustion and property-name cache memory exhaustion, 2026-12 .NET security release, fixed 10.0.16 / 11.0.1) plus 2024 fixes in 8.0.4 / 8.0.5 and 6.0.10
 - [[dotnet/RestSharp]] — lightweight .NET HTTP client · advisory mapped · ReDoS in DateTime parsing (CVE-2021-27293) and CRLF header injection (CVE-2024-45302)
 - [[dotnet/System.Security.Cryptography.Xml]] — .NET encrypted XML support · advisory mapped · 5 XML-processing / information-disclosure advisories
