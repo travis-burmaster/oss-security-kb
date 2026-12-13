@@ -1,6 +1,6 @@
 # OSS Security KB — Master Index
 
-*331 tracked pages across 9 ecosystems. Last updated: 2026-12-12.*
+*332 tracked pages across 9 ecosystems. Last updated: 2026-12-13.*
 
 ## npm (97)
 
@@ -13,7 +13,7 @@
 - [[npm/react-server-dom-webpack]] — React Server Components webpack transport package · advisory mapped · 2025-2026 RSC RCE, source-code exposure, and DoS fix train through 19.0.5 / 19.1.6 / 19.2.5
 - [[npm/zod]] — schema validation library · advisory mapped · 2023 email-validation ReDoS / DoS fixed in 3.22.3
 - [[npm/esbuild]] — JavaScript bundler / dev server · advisory mapped · dev-server CORS exposure fixed in 0.25.0
-- [[npm/vite]] — dominant frontend build tool / dev server · advisory mapped · dense dev-server file-boundary, cross-origin exposure, and XSS history through the 2026 fix train
+- [[npm/vite]] — dominant frontend build tool / dev server · advisory mapped · 31 advisories; CVE-2026-140097 dev-server code injection to RCE (Critical, **CISA KEV 2026-12-11**, fixed 6.4.6 / 7.3.8 / 8.1.7 / 8.2.6 / 8.3.7) plus `server.fs` bypass and bundled `launch-editor` history
 - [[npm/ip]] — IP address helper · advisory mapped · SSRF-relevant private/public classification bypasses including an unresolved incomplete-fix chain through 2.0.1
 - [[npm/cookie-parser]] — Express cookie middleware · baseline stub · no package-level GHSA / OSV record confirmed in this pass, but relevant dependency context via cookie 0.7.x
 - [[npm/cors]] — Express CORS middleware · baseline stub · no package-level GHSA / OSV record confirmed in this pass; main risk boundary is application configuration
@@ -155,7 +155,7 @@
 - [[rust/hickory-dns]] — Hickory DNS (formerly trust-dns) pure-Rust DNS implementation · advisory mapped · 6 advisories 2025–2026: DNSSEC DNSKEY trust-propagation bypass (High, hickory-proto 0.8.0–0.24.2), cache poisoning in deprecated hickory-recursor (High), NSEC3 closest-encloser OOM DoS pair (Moderate), BinEncoder O(n²) CPU exhaustion (Moderate); hickory-proto ~26.4M recent / ~85.7M total downloads; current 0.26.3 unaffected
 - [[rust/pyo3]] — dominant Rust–Python FFI bridge · advisory mapped · RUSTSEC-2026-0013 High type-confusion in abi3 + Python 3.12+ subclassing (fixed 0.28.2) and RUSTSEC-2026-0177 High missing-Sync data-race on PyCFunction closures (fixed 0.29.0); ~266M total / ~10.5M/week downloads; current 0.29.3
 
-## .NET / NuGet (19)
+## .NET / NuGet (20)
 
 - [[dotnet/Azure.Identity]] — Microsoft Azure authentication library · advisory mapped · CLI credential RCE (CVE-2023-36414 High), local credential disclosure (CVE-2024-29992), and TOCTOU EoP (CVE-2024-35255)
 - [[dotnet/Microsoft.Data.SqlClient]] — primary .NET SQL Server driver · advisory mapped · race-condition info-disclosure (CVE-2022-41064) and TLS bypass enabling network MitM (CVE-2024-0056 High)
@@ -164,6 +164,7 @@
 - [[dotnet/Npgsql]] — .NET PostgreSQL data provider · advisory mapped · integer overflow enabling wire-protocol SQL injection (CVE-2024-32655 / GHSA-x9vc-6hfv-hg8c High CVSS 9.1, fixed 8.0.3)
 - [[dotnet/SixLabors.ImageSharp]] — .NET image processing library · advisory mapped · 7 GHSA advisories 2024–2025 across PNG/JPEG/TGA/GIF decoders
 - [[dotnet/Microsoft.NETCore.App.Runtime]] — .NET runtime (`Microsoft.NETCore.App.Runtime.*` runtime packs / shared framework) · advisory mapped · 30 advisories in 2026 incl. Critical MsQuic RCE CVE-2026-135352 (2026-12, Windows) and Brotli CVE-2026-111497 (CISA KEV); fixed 10.0.16 / 11.0.1; .NET 8 and 9 EOL 2026-11-10
+- [[dotnet/Microsoft.AspNetCore.App.Runtime]] — ASP.NET Core shared runtime (`Microsoft.AspNetCore.App.Runtime.*` packs / shared framework) · advisory mapped · 35 advisories in 2026 incl. Critical Kestrel request smuggling CVE-2026-88092 / CVE-2026-70188 (2026-10) and 11 in the 2026-12 release; fixed 10.0.16 / 11.0.1; no KEV entry
 - [[dotnet/System.Text.Json]] — built-in .NET JSON stack · advisory mapped · 5 DoS advisories incl. CVE-2026-128145 and CVE-2026-136570 (both High, JSON / CBOR validation CPU exhaustion and property-name cache memory exhaustion, 2026-12 .NET security release, fixed 10.0.16 / 11.0.1) plus 2024 fixes in 8.0.4 / 8.0.5 and 6.0.10
 - [[dotnet/RestSharp]] — lightweight .NET HTTP client · advisory mapped · ReDoS in DateTime parsing (CVE-2021-27293) and CRLF header injection (CVE-2024-45302)
 - [[dotnet/System.Security.Cryptography.Xml]] — .NET encrypted XML support · advisory mapped · 5 XML-processing / information-disclosure advisories

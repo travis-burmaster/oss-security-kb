@@ -37,7 +37,7 @@
 - [[npm/debug]] — debug logging utility · advisory mapped · supply-chain compromise in 4.4.2 plus older ReDoS history
 - [[npm/esbuild]] — JavaScript bundler / dev server · advisory mapped · dev-server CORS exposure fixed in 0.25.0
 - [[npm/fastify]] — high-performance Node.js web framework · advisory mapped · recurring Content-Type parsing / validation-boundary flaws plus proxy-trust and DoS history
-- [[npm/vite]] — dominant frontend build tool / dev server · advisory mapped · dense dev-server file-boundary, cross-origin exposure, and XSS history through the 2026 fix train
+- [[npm/vite]] — dominant frontend build tool / dev server · advisory mapped · 31 advisories: CVE-2026-140097 (Critical, CISA KEV 2026-12-11, due 2026-12-14) dev-server module-ID code injection leading to file disclosure and RCE, fixed 6.4.6 / 7.3.8 / 8.1.7 / 8.2.6 / 8.3.7 (8.2.5 never reached npm); 2026-06 and 2026-10 fix trains add `server.fs` bypasses and five bundled `launch-editor` advisories (Windows command injection, NTLM leak)
 - [[npm/ejs]] — server-side templating engine · advisory mapped · historical renderFile/input-validation bugs plus later SSTI and prototype-pollution hardening
 - [[npm/elliptic]] — JavaScript elliptic-curve crypto library · advisory mapped · signature malleability, ECDH validation, ECDSA private-key extraction, and one currently unfixed deterministic-`k` advisory
 - [[npm/node-forge]] — JavaScript cryptography / PKI toolkit · advisory mapped · signature-verification, certificate-chain, ASN.1 parser, BigInteger DoS, URL parsing, and prototype-pollution history through 1.4.0
