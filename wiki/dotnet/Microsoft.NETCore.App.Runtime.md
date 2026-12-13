@@ -78,17 +78,17 @@ CVSS base scores above are computed from the vectors in the GHSA records where t
 ## Dependencies of Note
 
 - Bundled Brotli (CVE-2026-111497, KEV) and MsQuic (CVE-2026-62898, CVE-2026-135352, CVE-2026-139922) are the third-party components with advisories this year.
-- The same December batch also names [[dotnet/System.Text.Json]] (CVE-2026-128145, CVE-2026-136570). ASP.NET Core shared-framework advisories (`Microsoft.AspNetCore.App.Runtime.*`, for example CVE-2026-133289 and CVE-2026-136581) are a separate package family and are not mapped here.
+- The same December batch also names [[dotnet/System.Text.Json]] (CVE-2026-128145, CVE-2026-136570). ASP.NET Core shared-framework advisories (`Microsoft.AspNetCore.App.Runtime.*`, for example CVE-2026-133289 and CVE-2026-136581) are a separate package family, mapped on [[dotnet/Microsoft.AspNetCore.App.Runtime]] (added 2026-12-13).
 
 ## Open Questions
 
 - Map 2024 and 2025 runtime advisories. This pass searched 2025 GHSA records for `Microsoft.NETCore.App.Runtime.*` and found none, so older advisories may be filed under other package names (for example `Microsoft.NETCore.App`); check before adding them.
-- Create a page for the ASP.NET Core shared runtime (`Microsoft.AspNetCore.App.Runtime.*`), which has 6 advisories in the 2026-12 batch alone.
 - Does CVE-2026-139922 allow code execution (Microsoft's title) or only denial of service (the MsQuic GHSA title)? Recheck the MSRC and NVD records when reachable.
 
 ## Related Pages
 
 - [[dotnet/System.Text.Json]]
+- [[dotnet/Microsoft.AspNetCore.App.Runtime]]
 - [[dotnet/Microsoft.AspNetCore.Authentication.Negotiate]]
 - [[dotnet/System.Security.Cryptography.Xml]]
 - [[dotnet/index]]
