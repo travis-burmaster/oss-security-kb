@@ -2,7 +2,7 @@
 
 ## Advisory-Mapped / Audited Pages
 - [[npm/merge]] — object merge utility · advisory mapped · two high-severity prototype-pollution advisories (CVE-2018-16469, CVE-2020-28499) fixed in 1.2.1 and 2.1.1
-- [[npm/axios]] — widely used HTTP client · advisory mapped · broad SSRF / DoS / request-routing / prototype-pollution gadget history plus 2026 supply-chain compromise
+- [[npm/axios]] — widely used HTTP client · advisory mapped · 57 advisories: SSRF / NO_PROXY bypasses, proxy credential leaks, prototype-pollution gadget chains and DoS through the 2026-09-30 batch (fixed 1.20.0 / 0.34.0), plus the 2026 supply-chain compromise
 - [[npm/ajv]] — JSON Schema validator · advisory mapped · prototype-pollution and `$data` / pattern ReDoS history across 6.x and 8.x
 - [[npm/async]] — async control-flow utility · advisory mapped · prototype-pollution issue fixed in 2.6.4 and 3.2.2
 - [[npm/graphql]] — GraphQL reference implementation · advisory mapped · 2023 overlapping-fields resource-exhaustion / DoS fixed in 16.8.1
@@ -48,7 +48,7 @@
 - [[npm/got]] — HTTP client · advisory mapped · redirect-to-UNIX-socket boundary flaw fixed in 11.8.5 and 12.1.0
 - [[npm/glob-parent]] — glob utility dependency · advisory mapped · two ReDoS fixes across 5.1.2 and 6.0.1
 - [[npm/glob]] — glob CLI/library package · advisory mapped · CLI `-c` / `--cmd` command-injection flaw fixed in 10.5.0 / 11.1.0, plus 3 library advisories (2026-10 to 2026-12) fixed in 14.0.6
-- [[npm/undici]] — modern HTTP client / fetch foundation · advisory mapped · recurring redirect leakage, CRLF injection, and 2026 WebSocket / DoS cluster
+- [[npm/undici]] — modern HTTP client / fetch foundation · advisory mapped · 56 advisories: redirect leakage, CRLF / cookie injection, TLS validation bypasses through dropped dispatcher options, cache cross-user disclosure and WebSocket / decompression DoS through the 2026-10-27 batch (fixed 8.12.2 / 7.30.1 / 6.29.1; no 5.x fixes)
 - [[npm/jsonwebtoken]] — JWT verification surface · advisory mapped · 9.0.0 security watershed and one rejected CVE to interpret carefully
 - [[npm/js-yaml]] — YAML parser · audit ingested · historical RCE plus 2026 alias-expansion DoS finding
 - [[npm/serialize-javascript]] — serialization helper · advisory mapped · recurring XSS / code-injection boundary bugs plus 2026 CPU-exhaustion DoS
