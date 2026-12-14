@@ -58,6 +58,8 @@ wiki/
   kubernetes/
   linux/
 SCHEMA.md               ← LLM wiki maintenance instructions
+SKILL.md                ← Agent skill instructions for querying and contributing
+llms.txt                ← Machine-readable LLM discovery index (llmstxt.org)
 CONTRIBUTING.md         ← Contributor workflow and evidence standards
 SECURITY.md             ← Security reporting process for this repo
 ```

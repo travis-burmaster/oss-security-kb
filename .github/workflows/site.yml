@@ -24,6 +24,7 @@ jobs:
           python-version: "3.12"
       - run: pip install "mkdocs==1.6.1" "mkdocs-material==9.7.6"
       - run: mkdocs build --site-dir _site
+      - run: cp llms.txt SKILL.md _site/
       - uses: actions/upload-pages-artifact@v3
 
   deploy:

@@ -1,0 +1,48 @@
+# OSS Security Knowledge Base
+
+> A public, LLM-maintained knowledge base tracking proactive security audit coverage and primary-sourced vulnerability history for the most-downloaded open source packages across 9 ecosystems (332 tracked pages as of 2026-12-14). Unlike CVE databases that only record vulnerabilities after discovery, this KB tracks who audited a package, when, with what scope and methodology, and what was or was not found.
+
+Fetch raw Markdown directly from `https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/wiki/<ecosystem>/<package>.md` or browse the rendered site at `https://travis-burmaster.github.io/oss-security-kb/`.
+
+Important caveats for LLM consumers:
+- Check each page's `Current Status` field: `advisory-mapped` and `baseline stub` pages are verifiable lookups from public advisories (OSV, GHSA, RustSec, NVD, upstream release notes); `audit-ingested` pages include human-verified source-code review findings with file/line citations.
+- Never represent `none found` or an empty audit table as proof a package is "secure" or "clean."
+- Always check the page's `Last updated` footer date and cross-check live upstream advisories (OSV / GHSA) for newer disclosures.
+
+## Core Documentation
+
+- [SKILL.md](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/SKILL.md): Agent skill instructions for querying, vetting dependencies, and contributing to this knowledge base
+- [README.md](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/README.md): Project overview, motivation, and relationship to OSV, Snyk, and Socket
+- [METHODOLOGY.md](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/METHODOLOGY.md): Trust model, verification tiers (`advisory-mapped` vs `audit-ingested`), and how to verify claims
+- [SCHEMA.md](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/SCHEMA.md): Canonical package page format, index/log conventions, and ingest/query/lint workflows
+- [CONTRIBUTING.md](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/CONTRIBUTING.md): Evidence standards, tone guidelines, and pull request workflow
+- [SECURITY.md](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/SECURITY.md): Security reporting process for this repository
+
+## Master Index & Logs
+
+- [wiki/index.md](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/wiki/index.md): Master catalog of all 332 tracked packages across 9 ecosystems with one-line security summaries
+- [wiki/log.md](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/wiki/log.md): Append-only chronological log of all ingests, advisory reviews, and audits
+- [wiki/TEMPLATE.md](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/wiki/TEMPLATE.md): Canonical Markdown template for new package pages
+
+## Ecosystems
+
+- [npm (97 pages)](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/wiki/npm/index.md): JavaScript/Node.js packages (`wiki/npm/<package>.md`)
+- [Rust / crates.io (51 pages)](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/wiki/rust/index.md): Rust crates (`wiki/rust/<crate>.md`)
+- [Maven / Java (41 pages)](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/wiki/maven/index.md): JVM artifacts (`wiki/maven/<groupId>/<artifactId>.md` or flat `wiki/maven/<artifact>.md`)
+- [Python / PyPI (38 pages)](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/wiki/python/index.md): Python packages (`wiki/python/<package>.md`)
+- [Go (38 pages)](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/wiki/go/index.md): Go modules (`wiki/go/<import-path>.md`, e.g., `wiki/go/google.golang.org/grpc.md`, or `wiki/go/golang.org-x-<pkg>.md`)
+- [Linux (23 pages)](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/wiki/linux/index.md): Core Linux/system libraries and utilities (`wiki/linux/<package>.md`)
+- [.NET / NuGet (20 pages)](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/wiki/dotnet/index.md): .NET packages (`wiki/dotnet/<package>.md`)
+- [Kubernetes (15 pages)](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/wiki/kubernetes/index.md): Core Kubernetes and CNCF control-plane components (`wiki/kubernetes/<component>.md`)
+- [Homebrew (9 pages)](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/wiki/homebrew/index.md): macOS Homebrew formulae (`wiki/homebrew/<formula>.md`)
+
+## Optional
+
+Representative source-reviewed (`audit-ingested` / full-source audit) pages demonstrating the deepest coverage format:
+
+- [express (npm)](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/wiki/npm/express.md): Full-source audit of Express 5.2.1 core and security-critical dependencies
+- [koa-router (npm)](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/wiki/npm/koa-router.md): Source-reviewed routing middleware (`audit-ingested`)
+- [semver (npm)](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/wiki/npm/semver.md): Source-reviewed semantic version parser (`audit-ingested`)
+- [serde_yaml_ng (rust)](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/wiki/rust/serde_yaml_ng.md): Source-reviewed Rust YAML parser (`audit-ingested`)
+- [kube-apiserver (kubernetes)](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/wiki/kubernetes/kube-apiserver.md): Core Kubernetes API server audit and advisory coverage (`audit-ingested`)
+- [CLAUDE.md](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/CLAUDE.md): Automated advisory-review pass procedures and validated upstream data sources
