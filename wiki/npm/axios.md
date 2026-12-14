@@ -1,7 +1,7 @@
 # axios (npm)
 
 **Registry:** npm
-**Weekly Downloads:** ~98,174,477 (last-week npm downloads API snapshot saved 2026-05-05)
+**Weekly Downloads:** ~98,174,477 (last-week npm downloads API snapshot saved 2026-05-05; not refreshed 2026-12-14 because api.npmjs.org is blocked)
 **Repository:** https://github.com/axios/axios
 **Security Contact:** none listed
 **Disclosure Policy:** none listed
@@ -11,6 +11,7 @@
 
 | Date | Auditor | Scope | Methodology | Findings | Source |
 |------|---------|-------|-------------|----------|--------|
+| 2026-12-14 | Claude Code nightly advisory review | public advisory refresh | public-source curation (GitHub Advisory Database records from a sparse clone current to 2026-12-14 03:37 UTC, npm registry metadata, CISA KEV catalog 2026.12.11) | Added 31 GHSA records published 2026-05-29 to 2026-09-30 (15 High, 15 Moderate, 1 Low); page now maps 57. More prototype-pollution gadgets, NO_PROXY bypasses, proxy credential leaks, HTTP/2 and fetch-adapter control bypasses, and DoS. | `raw/advisory-review-20261214-0459/notes.md` |
 | 2026-05-05 | OpenClaw recurring review | public advisory refresh | public-source curation (OSV.dev package query and vulnerability records, GitHub Advisory Database links, public CVE aliases, npm registry/download metadata, local proxy synthesis used only as a drafting aid) | Refreshed axios to 25 public OSV/GHSA records, adding the May 2026 cluster around prototype-pollution gadgets, proxy bypasses, streamed size-limit bypasses, CRLF/null-byte injection, and form-data recursion DoS. | `raw/advisory-review-20260505-1439/` |
 | 2026-04-12 | OpenClaw recurring review | public advisory refresh | public-source curation (OSV.dev, GitHub Advisory Database, public maintainer postmortem, npm registry metadata) | 12 published records mapped, including 1 malicious publish record and a broader SSRF / DoS / CSRF / ReDoS history | [oss-security-kb](https://github.com/travis-burmaster/oss-security-kb) |
 
@@ -43,6 +44,37 @@
 | GHSA-pmwg-cvhr-8vh7 / CVE-2026-42043 | High | Incomplete `NO_PROXY` fix for CVE-2025-62718 allowed bypass through RFC 1122 loopback subnet forms such as 127.0.0.0/8. | 1.15.1 / 0.31.1 | [GitHub Advisory Database](https://github.com/axios/axios/security/advisories/GHSA-pmwg-cvhr-8vh7) |
 | GHSA-3w6x-2g7m-8v23 / CVE-2026-42044 | Moderate | Prototype-pollution gadget in `parseReviver` could enable invisible JSON response tampering. | 1.15.2 | [GitHub Advisory Database](https://github.com/axios/axios/security/advisories/GHSA-3w6x-2g7m-8v23) |
 | GHSA-q8qp-cvcw-x6jj / CVE-2026-42264 | High | Prototype-pollution read-side gadgets in the HTTP adapter could allow credential injection and request hijacking. | 1.15.2 | [GitHub Advisory Database](https://github.com/axios/axios/security/advisories/GHSA-q8qp-cvcw-x6jj) |
+| GHSA-35jp-ww65-95wh / CVE-2026-44494 | High | Prototype-pollution gadget in `config.proxy` lets polluted properties route requests through an attacker proxy, giving a full man-in-the-middle position. | 1.16.0 | [GHSA](https://github.com/axios/axios/security/advisories/GHSA-35jp-ww65-95wh) (published 2026-05-29) |
+| GHSA-3g43-6gmg-66jw / CVE-2026-44495 | High | Prototype-pollution gadget in config merge enables credential theft and response hijacking. | 1.15.2 / 0.31.1 | [GHSA](https://github.com/axios/axios/security/advisories/GHSA-3g43-6gmg-66jw) (published 2026-05-29) |
+| GHSA-654m-c8p4-x5fp / CVE-2026-44489 | Low | Patch bypass of the 1.15.2 null-prototype fix: polluted properties can still inject a `Proxy-Authorization` header. | 1.16.0 | [GHSA](https://github.com/axios/axios/security/advisories/GHSA-654m-c8p4-x5fp) (published 2026-05-29) |
+| GHSA-898c-q2cr-xwhg / CVE-2026-44490 | Moderate | Read-side prototype-pollution gadgets in axios merge functions allow denial of service and header injection. | 1.16.0 / 0.32.0 | [GHSA](https://github.com/axios/axios/security/advisories/GHSA-898c-q2cr-xwhg) (published 2026-05-29) |
+| GHSA-pjwm-pj3p-43mv / CVE-2026-44492 | High | `shouldBypassProxy` does not recognize IPv4-mapped IPv6 addresses, so `NO_PROXY` can be bypassed (incomplete fix for CVE-2025-62718). | 1.16.0 / 0.32.0 | [GHSA](https://github.com/axios/axios/security/advisories/GHSA-pjwm-pj3p-43mv) (published 2026-05-29) |
+| GHSA-777c-7fjr-54vf / CVE-2026-44488 | High | Allocation of resources without limits or throttling allows denial of service. | 1.16.0 | [GHSA](https://github.com/axios/axios/security/advisories/GHSA-777c-7fjr-54vf) (published 2026-06-04) |
+| GHSA-hfxv-24rg-xrqf / CVE-2026-44496 | High | ReDoS through cookie-name injection. | 1.16.0 / 0.32.0 | [GHSA](https://github.com/axios/axios/security/advisories/GHSA-hfxv-24rg-xrqf) (published 2026-06-04) |
+| GHSA-j5f8-grm9-p9fc / CVE-2026-44486 | High | `Proxy-Authorization` header leaks to the redirect target when the proxy decision is re-evaluated to a direct connection. | 1.16.0 / 0.32.0 | [GHSA](https://github.com/axios/axios/security/advisories/GHSA-j5f8-grm9-p9fc) (published 2026-06-04) |
+| GHSA-p92q-9vqr-4j8v / CVE-2026-44487 | High | Node.js HTTP adapter leaks `Proxy-Authorization` credentials to the origin server across an HTTP-to-HTTPS redirect. | 1.16.0 / 0.32.0 | [GHSA](https://github.com/axios/axios/security/advisories/GHSA-p92q-9vqr-4j8v) (published 2026-06-04) |
+| GHSA-42h9-826w-cgv3 / CVE-2026-67313 | Moderate | Excessive recursion in `formDataToJSON` can cause denial of service. | 1.18.0 / 0.33.0 | [GHSA](https://github.com/axios/axios/security/advisories/GHSA-42h9-826w-cgv3) (published 2026-07-20) |
+| GHSA-7q8q-rj6j-mhjq / CVE-2026-67319 | Moderate | Nested axios option objects can consume polluted prototype values. | 1.18.0 / 0.33.0 | [GHSA](https://github.com/axios/axios/security/advisories/GHSA-7q8q-rj6j-mhjq) (published 2026-07-20) |
+| GHSA-f4gw-2p7v-4548 / CVE-2026-67315 | Moderate | `NO_PROXY` bypass for `0.0.0.0` local addresses. | 1.18.0 / 0.33.0 | [GHSA](https://github.com/axios/axios/security/advisories/GHSA-f4gw-2p7v-4548) (published 2026-07-20) |
+| GHSA-gcfj-64vw-6mp9 / CVE-2026-67320 | High | Node HTTP adapter can use an inherited (prototype) proxy after interceptor config cloning. | 1.18.0 / 0.33.0 | [GHSA](https://github.com/axios/axios/security/advisories/GHSA-gcfj-64vw-6mp9) (published 2026-07-20) |
+| GHSA-hcpx-6fm6-wx23 / CVE-2026-67321 | Moderate | Form serializer `maxDepth` limit bypassed through the `{}` metatoken (denial of service). | 1.18.0 / 0.33.0 | [GHSA](https://github.com/axios/axios/security/advisories/GHSA-hcpx-6fm6-wx23) (published 2026-07-20) |
+| GHSA-jqh4-m9w3-8hp9 / CVE-2026-67317 | Moderate | Fetch adapter `ReadableStream` uploads bypass `maxBodyLength`. | 1.18.0 | [GHSA](https://github.com/axios/axios/security/advisories/GHSA-jqh4-m9w3-8hp9) (published 2026-07-20) |
+| GHSA-mmx7-hfxf-jppx / CVE-2026-67316 | Moderate | Prototype-pollution gadgets can alter request construction. | 1.18.0 / 0.33.0 | [GHSA](https://github.com/axios/axios/security/advisories/GHSA-mmx7-hfxf-jppx) (published 2026-07-20) |
+| GHSA-mwf2-3pr3-8698 / CVE-2026-67318 | Moderate | HTTP/2 streamed uploads bypass `maxBodyLength`. | 1.18.0 | [GHSA](https://github.com/axios/axios/security/advisories/GHSA-mwf2-3pr3-8698) (published 2026-07-20) |
+| GHSA-pmv8-rq9r-6j72 / CVE-2026-67312 | Moderate | Deep `formToJSON` key recursion can cause denial of service. | 1.18.0 / 0.33.0 | [GHSA](https://github.com/axios/axios/security/advisories/GHSA-pmv8-rq9r-6j72) (published 2026-07-20) |
+| GHSA-xj6q-8x83-jv6g / CVE-2026-67314 | Moderate | Polluted `auth` subfields can inject HTTP Basic credentials. | 1.18.0 | [GHSA](https://github.com/axios/axios/security/advisories/GHSA-xj6q-8x83-jv6g) (published 2026-07-20) |
+| GHSA-3pq3-5fj3-cg6v / CVE-2026-101898 | High | HTTP/2 adapter bypasses the configured DNS `lookup` and proxy controls. | 1.20.0 | [GHSA](https://github.com/axios/axios/security/advisories/GHSA-3pq3-5fj3-cg6v) (published 2026-09-30) |
+| GHSA-44g4-m2mj-wpvx / CVE-2026-101899 | Moderate | CIDR-form `NO_PROXY` entries are ignored, so requests to internal IP ranges still go through the proxy. | 1.20.0 | [GHSA](https://github.com/axios/axios/security/advisories/GHSA-44g4-m2mj-wpvx) (published 2026-09-30) |
+| GHSA-4hqw-qxg8-jxx2 / CVE-2026-101900 | Moderate | Fetch adapter header injection through an inherited `FormData` `getHeaders`. | 1.20.0 | [GHSA](https://github.com/axios/axios/security/advisories/GHSA-4hqw-qxg8-jxx2) (published 2026-09-30) |
+| GHSA-542g-h47m-68v8 / CVE-2026-101901 | High | Unhandled `error` event during HTTP/2 `ClientHttp2Session` initialization crashes the process (denial of service). | 1.20.0 | [GHSA](https://github.com/axios/axios/security/advisories/GHSA-542g-h47m-68v8) (published 2026-09-30) |
+| GHSA-9fr6-4gfg-395g / CVE-2026-101902 | Moderate | Prototype-pollution gadget in the default instance: an inherited `Object.prototype.method` overrides the HTTP method. | 1.20.0 / 0.34.0 | [GHSA](https://github.com/axios/axios/security/advisories/GHSA-9fr6-4gfg-395g) (published 2026-09-30) |
+| GHSA-c29m-xwm3-cm6r / CVE-2026-101903 | High | ReDoS in the `fromDataURI` `data:` URL parser freezes the Node event loop. | 1.20.0 | [GHSA](https://github.com/axios/axios/security/advisories/GHSA-c29m-xwm3-cm6r) (published 2026-09-30) |
+| GHSA-j8rh-479h-cp32 / CVE-2026-101904 | Moderate | Header injection through inherited `headers` after a minimal interceptor. | 1.20.0 | [GHSA](https://github.com/axios/axios/security/advisories/GHSA-j8rh-479h-cp32) (published 2026-09-30) |
+| GHSA-m8m8-qj5v-23w3 / CVE-2026-101905 | High | Node HTTP adapter prototype-pollution gadget allows request socket hijack through an inherited `createConnection`. | 1.20.0 | [GHSA](https://github.com/axios/axios/security/advisories/GHSA-m8m8-qj5v-23w3) (published 2026-09-30) |
+| GHSA-mghh-pgcx-3jjj / CVE-2026-101906 | High | Quadratic ReDoS in `shouldBypassProxy` host normalization, reachable through an untrusted redirect `Location`. | 1.20.0 | [GHSA](https://github.com/axios/axios/security/advisories/GHSA-mghh-pgcx-3jjj) (published 2026-09-30) |
+| GHSA-r4gj-5m52-g5wh / CVE-2026-101907 | High | Fetch adapter does not enforce `maxRedirects: 0`, allowing redirect-based SSRF. | 1.20.0 | [GHSA](https://github.com/axios/axios/security/advisories/GHSA-r4gj-5m52-g5wh) (published 2026-09-30) |
+| GHSA-vh66-26gq-q6x8 / CVE-2026-101908 | Moderate | Prototype-pollution gadget in the fetch adapter can alter outbound requests. | 1.20.0 | [GHSA](https://github.com/axios/axios/security/advisories/GHSA-vh66-26gq-q6x8) (published 2026-09-30) |
+| GHSA-x97p-jq2g-jp4f / CVE-2026-101909 | High | Prototype-pollution gadget in `toFormData` options. | 1.20.0 / 0.34.0 | [GHSA](https://github.com/axios/axios/security/advisories/GHSA-x97p-jq2g-jp4f) (published 2026-09-30) |
 
 ## Security Posture Notes
 
@@ -52,7 +84,11 @@
 - The May 2026 advisory cluster also shows that axios can become a gadget surface when applications have prototype pollution elsewhere: several records describe polluted properties influencing headers, credentials, XSRF-token behavior, JSON response parsing, or status validation.
 - Public remediation guidance around the malicious publish is unusually strong: GitHub's advisory says affected machines should be considered fully compromised and secrets should be rotated from a different machine; the maintainer postmortem additionally points defenders at `sfrclak.com` and `142.11.206.73` as indicators mentioned during response.
 - Axios's blast radius is unusually large because the package remains one of npm's most widely downloaded HTTP clients (~97.7M weekly downloads in this pass), so even narrowly scoped request-handling flaws can have broad downstream impact.
-- npm registry metadata in this review showed `latest=1.16.0`, which is newer than the currently published fixed versions captured here.
+- **2026-12-14 refresh.** GitHub published 31 more axios advisories on 2026-05-29, 06-04, 07-20 and 09-30. Their fixes shipped in 1.15.2 / 0.31.1 (one record), 1.16.0 / 0.32.0 (2026-05-02 / 05-04), 1.18.0 / 0.33.0 (2026-06-14) and 1.20.0 / 0.34.0 (2026-08-26 / 09-16). 15 are High, 15 Moderate, 1 Low. None is Critical and none is on CISA KEV (catalog 2026.12.11).
+- The 2026 pattern did not stop after May. 11 of the 31 are described by GHSA as prototype-pollution gadgets (in `config.proxy`, config merge, merge functions, nested options, request construction, `auth`, the default instance's `method`, `createConnection`, the fetch adapter and `toFormData`), and three more involve inherited `proxy`, `headers` or `FormData.getHeaders` properties. GHSA-654m-c8p4-x5fp is a patch bypass of the 1.15.2 null-prototype fix. These only matter when the application already has a prototype-pollution bug, but several give credential theft, proxy MITM or socket hijack when it does.
+- `NO_PROXY` handling needed four more fixes after CVE-2025-62718 and CVE-2026-42043: IPv4-mapped IPv6 (1.16.0), `0.0.0.0` (1.18.0), CIDR entries ignored (1.20.0) and an O(N²) ReDoS in host normalization (1.20.0). Two 1.16.0 fixes stop `Proxy-Authorization` leaking to redirect targets.
+- Newer adapters added new bypasses: the HTTP/2 adapter skipped the configured DNS `lookup` and proxy (CVE-2026-101898) and could crash on an unhandled session `error` (CVE-2026-101901); the fetch adapter ignored `maxRedirects: 0` (redirect SSRF, CVE-2026-101907) and `maxBodyLength` for `ReadableStream` uploads.
+- **Minimum safe versions for the 57 mapped advisories:** 1.20.0 on 1.x and 0.34.0 on 0.x. npm registry metadata on 2026-12-14 shows `latest` 1.22.0 (2026-12-02) and `v0x` 0.36.0. No GitHub-reviewed advisory names a version above 1.20.0 / 0.34.0 as of this pass.
 
 ## Dependencies of Note
 
@@ -73,4 +109,4 @@
 - [[python/urllib3]]
 
 ---
-*Last updated: 2026-05-05 | Sources: 7 (OSV.dev package query and vulnerability records for npm/axios, GitHub Advisory Database entries linked from OSV, public CVE/NVD aliases referenced by OSV/GHSA records, axios maintainer postmortem issue on the March 2026 compromise, npm registry metadata, npm downloads API, local Claude-compatible proxy synthesis saved under `raw/advisory-review-20260505-1439/` and used only as a drafting aid)*
+*Last updated: 2026-12-14 | Sources: 9 (GitHub Advisory Database sparse clone 2026-12-14 for the 31 records added that day, CISA KEV catalog 2026.12.11, OSV.dev package query and vulnerability records for npm/axios, GitHub Advisory Database entries linked from OSV, public CVE/NVD aliases referenced by OSV/GHSA records, axios maintainer postmortem issue on the March 2026 compromise, npm registry metadata, npm downloads API, local Claude-compatible proxy synthesis saved under `raw/advisory-review-20260505-1439/` and used only as a drafting aid)*
