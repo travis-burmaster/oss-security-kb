@@ -1,6 +1,6 @@
 # OSS Security Knowledge Base
 
-> A public, LLM-maintained knowledge base tracking proactive security audit coverage and primary-sourced vulnerability history for the most-downloaded open source packages across 9 ecosystems (332 tracked pages as of 2026-12-14). Unlike CVE databases that only record vulnerabilities after discovery, this KB tracks who audited a package, when, with what scope and methodology, and what was or was not found.
+> A public, LLM-maintained knowledge base tracking proactive security audit coverage and primary-sourced vulnerability history for the most-downloaded open source packages across 9 ecosystems (334 tracked pages as of 2026-12-15). Unlike CVE databases that only record vulnerabilities after discovery, this KB tracks who audited a package, when, with what scope and methodology, and what was or was not found.
 
 Fetch raw Markdown directly from `https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/wiki/<ecosystem>/<package>.md` or browse the rendered site at `https://travis-burmaster.github.io/oss-security-kb/`.
 
@@ -20,7 +20,7 @@ Important caveats for LLM consumers:
 
 ## Master Index & Logs
 
-- [wiki/index.md](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/wiki/index.md): Master catalog of all 332 tracked packages across 9 ecosystems with one-line security summaries
+- [wiki/index.md](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/wiki/index.md): Master catalog of all 334 tracked packages across 9 ecosystems with one-line security summaries
 - [wiki/log.md](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/wiki/log.md): Append-only chronological log of all ingests, advisory reviews, and audits
 - [wiki/TEMPLATE.md](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/wiki/TEMPLATE.md): Canonical Markdown template for new package pages
 
@@ -32,7 +32,7 @@ Important caveats for LLM consumers:
 - [Python / PyPI (38 pages)](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/wiki/python/index.md): Python packages (`wiki/python/<package>.md`)
 - [Go (38 pages)](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/wiki/go/index.md): Go modules (`wiki/go/<import-path>.md`, e.g., `wiki/go/google.golang.org/grpc.md`, or `wiki/go/golang.org-x-<pkg>.md`)
 - [Linux (23 pages)](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/wiki/linux/index.md): Core Linux/system libraries and utilities (`wiki/linux/<package>.md`)
-- [.NET / NuGet (20 pages)](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/wiki/dotnet/index.md): .NET packages (`wiki/dotnet/<package>.md`)
+- [.NET / NuGet (22 pages)](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/wiki/dotnet/index.md): .NET packages (`wiki/dotnet/<package>.md`)
 - [Kubernetes (15 pages)](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/wiki/kubernetes/index.md): Core Kubernetes and CNCF control-plane components (`wiki/kubernetes/<component>.md`)
 - [Homebrew (9 pages)](https://raw.githubusercontent.com/travis-burmaster/oss-security-kb/main/wiki/homebrew/index.md): macOS Homebrew formulae (`wiki/homebrew/<formula>.md`)
 

@@ -85,7 +85,7 @@ CVSS 3.1 base scores were computed from the vectors in the GHSA records and matc
 - **Kestrel request smuggling (October) is the highest-rated issue.** CVE-2026-88092 (HTTP/1 aborted-connection reparse) and CVE-2026-70188 (HTTP/2 trailer / HPACK newline handling) are both Critical and unauthenticated. Kestrel deployments behind a reverse proxy that reuses upstream connections are the main exposure. Fixed in 8.0.32 / 9.0.21 / 10.0.13.
 - **SignalR and Blazor Server are recurring surfaces.** Nine of the 35 advisories involve SignalR or Blazor Server circuits, and four more involve other Blazor features (static SSR validation, output caching, `AuthorizeRouteView`), including CVE-2026-114146 (identity binding, Hub invocations as the victim) and CVE-2026-133297 (cross-circuit data disclosure). See [[dotnet/Microsoft.AspNetCore.SignalR]] for the client-package view.
 - **Denial of service dominates.** 24 of 35 advisories are availability-only, most of them unauthenticated (multipart, form, header, validation and localization paths).
-- **No CISA KEV entry.** None of the 35 CVEs is in the KEV catalog (2026.12.11). The KEV entry CVE-2026-142748 (added 2026-12-09) is the Windows-only .NET Framework ASP.NET, not ASP.NET Core.
+- **No CISA KEV entry.** None of the 35 CVEs is in the KEV catalog (2026.12.11). The December 2026 KEV entries `CVE-2026-142748` (added 2026-12-09, classic Windows .NET Framework ASP.NET — see [[dotnet/Microsoft.NET.Framework]]) and `CVE-2026-105519` (added 2026-12-10, IIS with ASP.NET Forms auth — see [[dotnet/Microsoft.IIS]]) do not affect ASP.NET Core.
 - GitHub published 15 duplicate records (for example GHSA-2c5q-xccf-xpv8, GHSA-8pv9-hr23-qgx9, GHSA-95x6-7hq8-2c37) and withdrew them. They are excluded.
 - Self-contained applications and container images that bundle the shared framework must be rebuilt and redeployed; framework-dependent applications pick up the fix when the host's shared runtime is updated.
 
@@ -110,6 +110,8 @@ CVSS 3.1 base scores were computed from the vectors in the GHSA records and matc
 ## Related Pages
 
 - [[dotnet/Microsoft.NETCore.App.Runtime]]
+- [[dotnet/Microsoft.NET.Framework]]
+- [[dotnet/Microsoft.IIS]]
 - [[dotnet/Microsoft.AspNetCore.SignalR]]
 - [[dotnet/Microsoft.AspNetCore.Authentication.Negotiate]]
 - [[dotnet/System.Text.Json]]

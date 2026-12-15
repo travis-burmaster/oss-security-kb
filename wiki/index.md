@@ -1,6 +1,6 @@
 # OSS Security KB — Master Index
 
-*332 tracked pages across 9 ecosystems. Last updated: 2026-12-15.*
+*334 tracked pages across 9 ecosystems. Last updated: 2026-12-15.*
 
 ## npm (97)
 
@@ -155,7 +155,7 @@
 - [[rust/hickory-dns]] — Hickory DNS (formerly trust-dns) pure-Rust DNS implementation · advisory mapped · 6 advisories 2025–2026: DNSSEC DNSKEY trust-propagation bypass (High, hickory-proto 0.8.0–0.24.2), cache poisoning in deprecated hickory-recursor (High), NSEC3 closest-encloser OOM DoS pair (Moderate), BinEncoder O(n²) CPU exhaustion (Moderate); hickory-proto ~26.4M recent / ~85.7M total downloads; current 0.26.3 unaffected
 - [[rust/pyo3]] — dominant Rust–Python FFI bridge · advisory mapped · RUSTSEC-2026-0013 High type-confusion in abi3 + Python 3.12+ subclassing (fixed 0.28.2) and RUSTSEC-2026-0177 High missing-Sync data-race on PyCFunction closures (fixed 0.29.0); ~266M total / ~10.5M/week downloads; current 0.29.3
 
-## .NET / NuGet (20)
+## .NET / NuGet (22)
 
 - [[dotnet/Azure.Identity]] — Microsoft Azure authentication library · advisory mapped · CLI credential RCE (CVE-2023-36414 High), local credential disclosure (CVE-2024-29992), and TOCTOU EoP (CVE-2024-35255)
 - [[dotnet/Microsoft.Data.SqlClient]] — primary .NET SQL Server driver · advisory mapped · race-condition info-disclosure (CVE-2022-41064) and TLS bypass enabling network MitM (CVE-2024-0056 High)
@@ -177,6 +177,8 @@
 - [[dotnet/Microsoft.AspNetCore.SignalR]] — ASP.NET Core real-time communication library · advisory mapped · 6 advisories 2019–2026: recurring DoS cluster, MessagePack stack overflow (CVE-2026-45591), and Redis backplane info-disclosure (CVE-2023-35391)
 - [[dotnet/MailKit]] — cross-platform .NET email client (SMTP/IMAP/POP3/S-MIME) and MimeKit MIME library · advisory mapped · 3 GHSA advisories: transitive DoS (GHSA-gmc6-fwg3-75m5 High, fixed MimeKit 4.7.1), CRLF→SMTP command injection (GHSA-g7hc-96xr-gvvx Moderate CVE-2026-30227, fixed 4.15.1), and STARTTLS response injection (GHSA-9j88-vvj5-vhgr High CVE-2026-41319, fixed 4.16.0); current 4.18.1 unaffected
 - [[dotnet/Idunno.AntiCsrf]] — legacy ASP.NET WebForms anti-CSRF module (CodePlex DLL, not on NuGet) · advisory mapped · unauthenticated ObjectStateFormatter deserialization RCE (CVE-2026-131914 Critical, CISA KEV 2026-11-24); defunct, no fix, remove the module
+- [[dotnet/Microsoft.NET.Framework]] — Microsoft .NET Framework (classic Windows ASP.NET, 3.5 / 4.6.2–4.8.1) · advisory mapped · CVE-2026-142748 ("NemesIIS") Critical CWE-94 RCE in ASP.NET dynamic compilation (**CISA KEV 2026-12-09**, ransomware: Known, BOD 26-04); fixed in Dec 2026 updates (reboot required)
+- [[dotnet/Microsoft.IIS]] — Microsoft Internet Information Services (Windows IIS) · advisory mapped · CVE-2026-105519 High CWE-41 path-equivalence RCE with ASP.NET Forms auth (**CISA KEV 2026-12-10**, BOD 26-04); fixed in 2026-12-10 out-of-band updates (reboot required)
 
 ## Python / PyPI (38)
 
