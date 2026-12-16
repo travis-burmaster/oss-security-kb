@@ -1,6 +1,6 @@
 # OSS Security KB — Master Index
 
-*334 tracked pages across 9 ecosystems. Last updated: 2026-12-15.*
+*334 tracked pages across 9 ecosystems. Last updated: 2026-12-16.*
 
 ## npm (97)
 
@@ -67,7 +67,7 @@
 - [[npm/micromatch]] — glob matching · advisory mapped · ReDoS history through 4.0.8
 - [[npm/minimatch]] — glob matching · advisory mapped · 10 advisories: ReDoS history plus 5 records 2026-10 to 2026-12 (11.x regressions, `escape()` flaw, cache poisoning); all fixed only in 11.0.10+
 - [[npm/ansi-regex]] — ANSI escape code matching · advisory mapped · ReDoS history through 6.0.1 / 5.0.1
-- [[npm/semver]] — semantic version parsing · advisory mapped · ReDoS history through 7.5.2
+- [[npm/semver]] — semantic version parsing · audit ingested · 3 ReDoS advisories incl. CVE-2026-137201 range-parsing ReDoS (2026-12-15, fixed 7.8.6 / 6.3.2 / 5.7.3)
 - [[npm/tough-cookie]] — cookie parsing · advisory mapped · prototype-pollution history through 4.1.3
 - [[npm/qs]] — query-string parsing · advisory mapped · prototype-pollution history through 6.10.3
 - [[npm/path-to-regexp]] — URL routing · advisory mapped · ReDoS history through 0.1.12 / 1.9.0
@@ -86,7 +86,7 @@
 - [[npm/follow-redirects]] — redirect-following HTTP · advisory mapped · open-redirect and credential-leak history through 1.15.6
 - [[npm/pac-resolver]] — PAC file resolver · advisory mapped · SSRF and RCE history through 7.0.1
 - [[npm/webpack]] — module bundler · advisory mapped · prototype-pollution and source-code disclosure history through 5.88.0
-- [[npm/next]] — Next.js framework · advisory mapped · SSRF, open-redirect, and header-injection history through 15.2.3
+- [[npm/next]] — Next.js framework · advisory mapped · 84 advisories incl. 5 Critical 2026 RCEs (Image Optimization AVIF / SVG, Windows hosts, next/og, use cache), middleware bypasses, SSRF and cache poisoning; fix floor 15.5.29 / 16.4.5, no 13.x / 14.x backports
 - [[npm/nuxt]] — Nuxt.js framework · advisory mapped · SSRF and open-redirect history through 3.11.1
 - [[npm/gatsby]] — Gatsby framework · advisory mapped · SSRF and path-traversal history
 - [[npm/strapi]] — headless CMS · advisory mapped · SQL-injection, SSRF, and auth-bypass history through 4.22.0

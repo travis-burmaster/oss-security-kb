@@ -69,14 +69,14 @@
 - [[npm/uuid]] — foundational UUID generation utility · advisory mapped · 2026 caller-supplied buffer bounds-checking flaw fixed in 14.0.0
 - [[npm/pug]] — templating engine · advisory mapped · compiler-option code-execution fixes in 3.0.1 and 3.0.3
 - [[npm/pac-resolver]] — PAC file parser / executor · advisory mapped · pre-5.0.0 code-injection history tied to unsafe PAC handling and the `degenerator` sandbox boundary
-- [[npm/next]] — Next.js framework · advisory mapped · 42 public OSV/GHSA records through 2026 covering middleware auth bypasses, Server Actions / RSC issues, image optimizer DoS, cache poisoning, SSRF, request smuggling, and RCE
+- [[npm/next]] — Next.js framework · advisory mapped · 84 advisories incl. 5 Critical 2026 RCEs (Image Optimization AVIF / SVG, Windows hosts, next/og, use cache), middleware bypasses, SSRF and cache poisoning; fix floor 15.5.29 / 16.4.5, no 13.x / 14.x backports
 - [[npm/next-intl]] — i18n / routing middleware package · advisory mapped · 2026 open redirect fix in 4.9.1
 - [[npm/passport]] — authentication middleware foundation · advisory mapped · pre-0.6.0 session-fixation issue in login/logout session handling
 - [[npm/path-parse]] — path parsing ponyfill · advisory mapped · pre-1.0.7 ReDoS fixed in 1.0.7
 - [[npm/path-to-regexp]] — routing parser · advisory mapped · legacy and modern ReDoS / route-expansion hardening history
 - [[npm/postcss]] — CSS parser / transform foundation · advisory mapped · source-map ReDoS pair plus 2023 carriage-return parsing integrity bug
 - [[npm/qs]] — query-string parser · advisory mapped · prototype-pollution and parser-limit bypass history
-- [[npm/semver]] — version parsing infrastructure · audit ingested · ReDoS hardening reviewed
+- [[npm/semver]] — version parsing infrastructure · audit ingested · ReDoS hardening reviewed; CVE-2026-137201 range-parsing ReDoS added 2026-12-16 (fixed 7.8.6 / 6.3.2 / 5.7.3)
 - [[npm/dompurify]] — HTML sanitizer · advisory mapped · dense mutation-XSS / configuration-bypass history plus recent 3.3.2 and 3.4.0 hardening releases
 - [[npm/sanitize-html]] — HTML sanitizer · advisory mapped · repeated XSS / sanitization-bypass, input-validation, ReDoS, and information-exposure fixes through 2.17.3
 - [[npm/shell-quote]] — shell-escaping helper · advisory mapped · two published command-injection fixes with the later regex hardening in 1.7.3
