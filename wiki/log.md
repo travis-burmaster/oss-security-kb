@@ -395,3 +395,102 @@ Ran a public-information-only advisory-review pass targeting the Rust/crates.io 
 Rust index updated from 42 to 43 pages; Maven index updated from 35 to 36 pages; master index updated from 295 to 297 pages.
 
 ## [2026-09-22] advisory-review | logback-classic (Maven, new), okhttp (Maven, new)
+
+## ARTEX Intel Run — 2026-12-17 17:27 UTC
+
+- [CVE-2025-29927] Vercel/Next.js (unknown) CVSS=0.0 score=100 🤖 — "Vercel Next.js contains an improper authorization vulnerability that could allo
+- [CVE-2026-111793] Openwave Messaging Limited/Webtop Media Transcoder (unknown) CVSS=0.0 score=100 🤖 — Openwave Messaging Limited Webtop Media Transcoder contains an incorrect resourc
+- [CVE-2026-123158] OpenBSD/OpenSSH (unknown) CVSS=0.0 score=100 🤖 — OpenBSD OpenSSH on Linux contains an unexpected status code or return value vuln
+- [CVE-2026-96951] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows Shell contains a command injection vulnerability that allows a
+- [CVE-2026-5430] WSO2/Multiple Products (unknown) CVSS=0.0 score=100 🤖 — WSO2 API Control Plane, API Manager, Traffic Manager & Universal Gateway contain
+- [CVE-2026-85706] GitLab/Community Edition and Enterprise Edition (unknown) CVSS=0.0 score=100 🤖 — GitLab Community Edition and Enterprise Edition contains a path traversal vulner
+- [CVE-2026-48710] Kludex/Starlette (unknown) CVSS=0.0 score=100 🤖 — Kludex Starlette contains a HTTP request/response smuggling vulnerability that c
+- [CVE-2026-60004] Gitea/Gitea (unknown) CVSS=0.0 score=100 🤖 — Gitea contains a code injection vulnerability that allows an attacker with repos
+- [CVE-2026-48172] LiteSpeed/cPanel Plugin (unknown) CVSS=0.0 score=100 🤖 — LiteSpeed cPanel Plugin contains privilege escalation vulnerability that is expo
+- [CVE-2025-60710] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows contains a link following vulnerability that allows for privil
+- [CVE-2021-22175] GitLab/GitLab (unknown) CVSS=0.0 score=100 🤖 — GitLab contains a server-side request forgery (SSRF) vulnerability when requests
+- [CVE-2008-0015] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows Video ActiveX Control contains a remote code execution vulnera
+- [CVE-2025-59287] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows Server Update Service (WSUS) contains a deserialization of unt
+- [CVE-2025-33073] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows SMB Client contains an improper access control vulnerability t
+- [CVE-2025-24990] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows Agere Modem Driver contains an untrusted pointer dereference v
+- [CVE-2021-43226] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows Common Log File System Driver contains a privilege escalation 
+- [CVE-2013-3918] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows contains an out-of-bounds write vulnerability in the Informati
+- [CVE-2025-20337] Cisco/Identity Services Engine (unknown) CVSS=0.0 score=100 🤖 — Cisco Identity Services Engine contains an injection vulnerability in a specific
+- [CVE-2025-20281] Cisco/Identity Services Engine (unknown) CVSS=0.0 score=100 🤖 — Cisco Identity Services Engine contains an injection vulnerability in a specific
+- [CVE-2018-8639] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows Win32k contains an improper resource shutdown or release vulne
+- [CVE-2025-21418] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows Ancillary Function Driver for WinSock contains a heap-based bu
+- [CVE-2025-21391] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows Storage contains a link following vulnerability that could all
+- [CVE-2024-49039] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows Task Scheduler contains a privilege escalation vulnerability t
+- [CVE-2024-30088] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows Kernel contains a time-of-check to time-of-use (TOCTOU) race c
+- [CVE-2024-43572] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows Management Console contains unspecified vulnerability that all
+- [CVE-2024-38107] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows Power Dependency Coordinator contains an unspecified vulnerabi
+- [CVE-2024-38106] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows Kernel contains an unspecified vulnerability that allows for p
+- [CVE-2024-38193] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows Ancillary Function Driver for WinSock contains an unspecified 
+- [CVE-2024-38178] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows Scripting Engine contains a memory corruption vulnerability th
+- [CVE-2018-0824] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft COM for Windows contains a deserialization of untrusted data vulnerabi
+
+## ARTEX Intel Run — 2026-12-17 17:29 UTC
+
+- [CVE-2025-29927] Vercel/Next.js (unknown) CVSS=0.0 score=100 🤖 — "Vercel Next.js contains an improper authorization vulnerability that could allo
+- [CVE-2026-111793] Openwave Messaging Limited/Webtop Media Transcoder (unknown) CVSS=0.0 score=100 🤖 — Openwave Messaging Limited Webtop Media Transcoder contains an incorrect resourc
+- [CVE-2026-123158] OpenBSD/OpenSSH (unknown) CVSS=0.0 score=100 🤖 — OpenBSD OpenSSH on Linux contains an unexpected status code or return value vuln
+- [CVE-2026-96951] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows Shell contains a command injection vulnerability that allows a
+- [CVE-2026-5430] WSO2/Multiple Products (unknown) CVSS=0.0 score=100 🤖 — WSO2 API Control Plane, API Manager, Traffic Manager & Universal Gateway contain
+- [CVE-2026-85706] GitLab/Community Edition and Enterprise Edition (unknown) CVSS=0.0 score=100 🤖 — GitLab Community Edition and Enterprise Edition contains a path traversal vulner
+- [CVE-2026-48710] Kludex/Starlette (unknown) CVSS=0.0 score=100 🤖 — Kludex Starlette contains a HTTP request/response smuggling vulnerability that c
+- [CVE-2026-60004] Gitea/Gitea (unknown) CVSS=0.0 score=100 🤖 — Gitea contains a code injection vulnerability that allows an attacker with repos
+- [CVE-2026-48172] LiteSpeed/cPanel Plugin (unknown) CVSS=0.0 score=100 🤖 — LiteSpeed cPanel Plugin contains privilege escalation vulnerability that is expo
+- [CVE-2025-60710] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows contains a link following vulnerability that allows for privil
+- [CVE-2021-22175] GitLab/GitLab (unknown) CVSS=0.0 score=100 🤖 — GitLab contains a server-side request forgery (SSRF) vulnerability when requests
+- [CVE-2008-0015] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows Video ActiveX Control contains a remote code execution vulnera
+- [CVE-2025-59287] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows Server Update Service (WSUS) contains a deserialization of unt
+- [CVE-2025-33073] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows SMB Client contains an improper access control vulnerability t
+- [CVE-2025-24990] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows Agere Modem Driver contains an untrusted pointer dereference v
+- [CVE-2021-43226] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows Common Log File System Driver contains a privilege escalation 
+- [CVE-2013-3918] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows contains an out-of-bounds write vulnerability in the Informati
+- [CVE-2025-20337] Cisco/Identity Services Engine (unknown) CVSS=0.0 score=100 🤖 — Cisco Identity Services Engine contains an injection vulnerability in a specific
+- [CVE-2025-20281] Cisco/Identity Services Engine (unknown) CVSS=0.0 score=100 🤖 — Cisco Identity Services Engine contains an injection vulnerability in a specific
+- [CVE-2018-8639] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows Win32k contains an improper resource shutdown or release vulne
+- [CVE-2025-21418] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows Ancillary Function Driver for WinSock contains a heap-based bu
+- [CVE-2025-21391] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows Storage contains a link following vulnerability that could all
+- [CVE-2024-49039] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows Task Scheduler contains a privilege escalation vulnerability t
+- [CVE-2024-30088] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows Kernel contains a time-of-check to time-of-use (TOCTOU) race c
+- [CVE-2024-43572] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows Management Console contains unspecified vulnerability that all
+- [CVE-2024-38107] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows Power Dependency Coordinator contains an unspecified vulnerabi
+- [CVE-2024-38106] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows Kernel contains an unspecified vulnerability that allows for p
+- [CVE-2024-38193] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows Ancillary Function Driver for WinSock contains an unspecified 
+- [CVE-2024-38178] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows Scripting Engine contains a memory corruption vulnerability th
+- [CVE-2018-0824] Microsoft/Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft COM for Windows contains a deserialization of untrusted data vulnerabi
+
+## ARTEX Intel Run — 2026-12-17 17:33 UTC
+
+- [CVE-2025-29927] next.js (npm) CVSS=0.0 score=100 🤖 — "Vercel Next.js contains an improper authorization vulnerability that could allo
+- [CVE-2025-4123] gin (Go) CVSS=0.0 score=100 🤖 — Grafana contains a cross-site scripting involving client-side path traversal and
+- [CVE-2026-142383] requests (PyPI) CVSS=0.0 score=100 🤖 — Fortinet FortiWeb contains a path traversal vulnerability in the GUI that may al
+- [CVE-2026-90817] requests (PyPI) CVSS=0.0 score=100 🤖 — Vanderbilt University Research Electronic Data Capture (REDCap) contains a code 
+- [CVE-2026-115731] requests (PyPI) CVSS=0.0 score=100 🤖 — Perforce Puppet Enterprise contains a deserialization of untrusted data vulnerab
+- [CVE-2026-111793] gin (Go) CVSS=0.0 score=100 🤖 — Openwave Messaging Limited Webtop Media Transcoder contains an incorrect resourc
+- [CVE-2026-123158] openssh (Linux) CVSS=0.0 score=100 🤖 — OpenBSD OpenSSH on Linux contains an unexpected status code or return value vuln
+- [CVE-2026-96951] Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows Shell contains a command injection vulnerability that allows a
+- [CVE-2026-104286] requests (PyPI) CVSS=0.0 score=100 🤖 — Fortinet FortiMail contains a path traversal and an improper neutralization of N
+- [CVE-2026-87886] gin (Go) CVSS=0.0 score=100 🤖 — Acronis Backup plugin for cPanel & WHM and extension for Plesk contains an incor
+- [CVE-2026-85706] git (Linux) CVSS=0.0 score=100 🤖 — GitLab Community Edition and Enterprise Edition contains a path traversal vulner
+- [CVE-2026-75650] gin (Go) CVSS=0.0 score=100 🤖 — Adobe Commerce and Magento Open Source contain an improper neutralization of spe
+- [CVE-2026-48710] Starlette (unknown) CVSS=0.0 score=100 🤖 — Kludex Starlette contains a HTTP request/response smuggling vulnerability that c
+- [CVE-2019-1068] gin (Go) CVSS=0.0 score=100 🤖 — Microsoft SQL Server contains a remote code execution vulnerability that could a
+- [CVE-2026-60004] git (Linux) CVSS=0.0 score=100 🤖 — Gitea contains a code injection vulnerability that allows an attacker with repos
+- [CVE-2026-73570] requests (PyPI) CVSS=0.0 score=100 🤖 — Zimbra Collaboration Suite (ZCS) contains an OS command injection vulnerability 
+- [CVE-2026-60137] gin (Go) CVSS=0.0 score=100 🤖 — WordPress Core contains a SQL injection vulnerability when a plugin or theme pas
+- [CVE-2026-25089] requests (PyPI) CVSS=0.0 score=100 🤖 — Fortinet FortiSandbox, FortiSandbox Cloud, and FortiSandbox PaaS contain an OS c
+- [CVE-2026-39808] requests (PyPI) CVSS=0.0 score=100 🤖 — Fortinet FortiSandbox contains an OS command injection vulnerability that could 
+- [CVE-2026-48558] gin (Go) CVSS=0.0 score=100 🤖 — SimpleHelp contains an authentication bypass vulnerability in the OIDC authentic
+- [CVE-2026-28318] requests (PyPI) CVSS=0.0 score=100 🤖 — SolarWinds Serv-U contains an uncontrolled resource consumption vulnerability th
+- [CVE-2026-48172] gin (Go) CVSS=0.0 score=100 🤖 — LiteSpeed cPanel Plugin contains privilege escalation vulnerability that is expo
+- [CVE-2026-9082] requests (PyPI) CVSS=0.0 score=100 🤖 — Drupal Core contains a SQL injection vulnerability that could allow for privileg
+- [CVE-2026-41940] gin (Go) CVSS=0.0 score=100 🤖 — WebPros cPanel & WHM (WebHost Manager) and WP2 (WordPress Squared) contain an au
+- [CVE-2025-2749] gin (Go) CVSS=0.0 score=100 🤖 — Kentico Xperience contains a path traversal vulnerability that could allow an au
+- [CVE-2025-60710] Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows contains a link following vulnerability that allows for privil
+- [CVE-2026-21643] requests (PyPI) CVSS=0.0 score=100 🤖 — Fortinet FortiClient EMS contains a SQL injection vulnerability that may allow a
+- [CVE-2025-68613] express (npm) CVSS=0.0 score=100 🤖 — n8n contains an improper control of dynamically managed code resources vulnerabi
+- [CVE-2021-22054] requests (PyPI) CVSS=0.0 score=100 🤖 — Omnissa Workspace One UEM formerly known as VMware Workspace One UEM contains a 
+- [CVE-2026-20127] requests (PyPI) CVSS=0.0 score=100 🤖 — Cisco Catalyst SD-WAN Controller, formerly SD-WAN vSmart, and Cisco Catalyst SD-

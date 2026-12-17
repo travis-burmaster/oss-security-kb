@@ -83,3 +83,115 @@ Git is developed by an open community coordinated through the git-security@googl
 
 ---
 *Last updated: 2026-11-29 | Sources: git/git `Documentation/RelNotes` (2.39.4 to 2.56.1), 26 CVE records from CVEProject/cvelistV5, git/git, j6t/gitk and j6t/git-gui GitHub advisories, 5 unreviewed GHSA records (github/advisory-database), CISA KEV catalog 2026.11.27; earlier rows: trickest/cve, git-for-windows/build-extra ReleaseNotes, opencve-kb*
+
+---
+
+## CVE-2026-85706 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** git | **Ecosystem:** Linux
+
+GitLab Community Edition and Enterprise Edition contains a path traversal vulnerability that allows an unauthenticated user to read arbitrary files due to an improper path confinement and missing authentication enforcement in the repository commits API. — Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.
+
+**ARTEX relevance score:** 100/100
+**Reasons:** High-priority package: git, ARTEX-relevant type: PATH_TRAVERSAL, CISA KEV — actively exploited in the wild
+
+**References:** 
+
+**Patch status:** None
+
+---
+
+## CVE-2026-60004 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** git | **Ecosystem:** Linux
+
+Gitea contains a code injection vulnerability that allows an attacker with repository write access to send a malicious patch to the diffpatch API endpoint to plant an executable Git hook and run shell commands as the Gitea service account. — Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.
+
+**ARTEX relevance score:** 100/100
+**Reasons:** High-priority package: git, ARTEX-relevant type: CODE_INJECTION, CISA KEV — actively exploited in the wild
+
+**References:** 
+
+**Patch status:** None
+
+---
+
+## CVE-2021-22205 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** git | **Ecosystem:** Linux
+
+GitHub Community and Enterprise Editions that utilize the ability to upload images through GitLab Workhorse are vulnerable to remote code execution. Workhorse passes image file extensions through ExifTool, which improperly validates the image files. — Apply updates per vendor instructions.
+
+**ARTEX relevance score:** 100/100
+**Reasons:** High-priority package: git, ARTEX-relevant type: REMOTE_CODE_EXECUTION, CISA KEV — actively exploited in the wild
+
+**References:** 
+
+**Patch status:** None
+
+---
+
+## CVE-2025-32975 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** git | **Ecosystem:** Linux
+
+Quest KACE Systems Management Appliance (SMA) contains an improper authentication vulnerability that could allow attackers to impersonate legitimate users without valid credentials. — Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.
+
+**ARTEX relevance score:** 95/100
+**Reasons:** High-priority package: git, CISA KEV — actively exploited in the wild, Credential/secret exposure
+
+**References:** 
+
+**Patch status:** None
+
+---
+
+## CVE-2025-30154 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** git | **Ecosystem:** Linux
+
+reviewdog action-setup GitHub Action contains an embedded malicious code vulnerability that dumps exposed secrets to Github Actions Workflow Logs. — Apply mitigations as set forth in the CISA instructions linked below. Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.
+
+**ARTEX relevance score:** 95/100
+**Reasons:** High-priority package: git, CISA KEV — actively exploited in the wild, Credential/secret exposure
+
+**References:** 
+
+**Patch status:** None
+
+---
+
+## CVE-2025-30066 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** git | **Ecosystem:** Linux
+
+tj-actions/changed-files GitHub Action contains an embedded malicious code vulnerability that allows a remote attacker to discover secrets by reading Github Actions Workflow Logs. These secrets may include, but are not limited to, valid AWS access keys, GitHub personal access tokens (PATs), npm tokens, and private RSA keys. — Apply mitigations as set forth in the CISA instructions linked below. Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.
+
+**ARTEX relevance score:** 95/100
+**Reasons:** High-priority package: git, CISA KEV — actively exploited in the wild, Credential/secret exposure
+
+**References:** 
+
+**Patch status:** None
+
+---
+
+## CVE-2025-48384 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** git | **Ecosystem:** Linux
+
+Git contains a link following vulnerability that stems from Git’s inconsistent handling of carriage return characters in configuration files. — Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.
+
+**ARTEX relevance score:** 80/100
+**Reasons:** High-priority package: git, CISA KEV — actively exploited in the wild
+
+**References:** 
+
+**Patch status:** None
+
+---
+
+## CVE-2023-7028 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** git | **Ecosystem:** Linux
+
+GitLab Community and Enterprise Editions contain an improper access control vulnerability. This allows an attacker to trigger password reset emails to be sent to an unverified email address to ultimately facilitate an account takeover. — Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.
+
+**ARTEX relevance score:** 80/100
+**Reasons:** High-priority package: git, CISA KEV — actively exploited in the wild
+
+**References:** 
+
+**Patch status:** None

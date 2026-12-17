@@ -167,3 +167,17 @@ OpenSSL released 3.5.10, 4.0.4 and 4.1.1 on 2026-12-01 (`CHANGES.md` dates and `
 
 ---
 *Last updated: 2026-12-02 | Sources: 8 earlier (GHSA-x3mh-jvjw-3xwx, GHSA-8rwr-x37p-mx23, GHSA-h8jm-2x53-xhp5, GHSA-r7jw-wp68-3xch, GHSA-9v9h-cgj8-h64p, GHSA-4fc7-mvrr-wv2c via github/advisory-database; openssl-library.org advisory references for CVE-2014-0160 / CVE-2023-0286 / CVE-2026-31790 / CVE-2026-28386) plus, for the 2024-09 to 2026-11 tables, OpenSSL advisories 20240627 to 20261201 via CVEProject/cvelistV5 CNA records, openssl/openssl `CHANGES.md` on branches 3.0 to 3.6, 4.0 and 4.1 plus release tags, and 85 GitHub Advisory Database records; CISA KEV catalog 2026.11.30*
+
+---
+
+## CVE-2014-0160 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** openssl | **Ecosystem:** Linux
+
+The TLS and DTLS implementations in OpenSSL do not properly handle Heartbeat Extension packets, which allows remote attackers to obtain sensitive information. — Apply updates per vendor instructions.
+
+**ARTEX relevance score:** 80/100
+**Reasons:** High-priority package: openssl, CISA KEV — actively exploited in the wild
+
+**References:** 
+
+**Patch status:** None

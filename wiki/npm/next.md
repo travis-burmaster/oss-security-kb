@@ -163,3 +163,17 @@ The table below is a package-level advisory map from the public OSV.dev query fo
 
 ---
 *Last updated: 2026-12-17 | Sources: 10 (CISA KEV catalog 2026.12.16 entry for CVE-2025-29927; GitHub Advisory Database records for 42 advisories published 2026-05-11 to 2026-11-19, CISA KEV catalog 2026.12.11, OSV.dev package query for npm/next, OSV vulnerability records for the 42 listed GHSA entries, GitHub Advisory Database public advisory records, public CVE aliases referenced by those records, npm registry metadata, npm downloads API, local Claude-compatible proxy synthesis saved under `raw/advisory-review-20260504-2239/` and used only as a drafting aid)*
+
+---
+
+## CVE-2025-29927 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** next.js | **Ecosystem:** npm
+
+"Vercel Next.js contains an improper authorization vulnerability that could allow an attacker to bypass authorization checks when an application relies on Next.js middleware to enforce them. This could allow unauthorized access to protected application resources. — Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.
+
+**ARTEX relevance score:** 100/100
+**Reasons:** High-priority package: next.js, ARTEX-relevant type: RCE, CISA KEV — actively exploited in the wild, Credential/secret exposure
+
+**References:** 
+
+**Patch status:** None

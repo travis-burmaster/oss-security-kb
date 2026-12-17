@@ -50,3 +50,31 @@
 
 ---
 *Last updated: 2026-05-08 | Sources: 9 (upstream Sudo advisory index and release notes, four upstream Sudo advisories, OSV.dev records, GitHub Advisory Database, and public CVE/NVD records)*
+
+---
+
+## CVE-2021-3156 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** sudo | **Ecosystem:** Linux
+
+Sudo contains an off-by-one error that can result in a heap-based buffer overflow, which allows for privilege escalation. — Apply updates per vendor instructions.
+
+**ARTEX relevance score:** 100/100
+**Reasons:** High-priority package: sudo, ARTEX-relevant type: PRIVILEGE_ESCALATION, CISA KEV — actively exploited in the wild
+
+**References:** 
+
+**Patch status:** None
+
+---
+
+## CVE-2025-32463 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** sudo | **Ecosystem:** Linux
+
+Sudo contains an inclusion of functionality from untrusted control sphere vulnerability. This vulnerability could allow local attacker to leverage sudo’s -R (--chroot) option to run arbitrary commands as root, even if they are not listed in the sudoers file. — Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.
+
+**ARTEX relevance score:** 80/100
+**Reasons:** High-priority package: sudo, CISA KEV — actively exploited in the wild
+
+**References:** 
+
+**Patch status:** None

@@ -61,3 +61,31 @@
 
 ---
 *Last updated: 2026-05-06 | Sources: 6 (OSV.dev package query for `org.apache.logging.log4j:log4j-core`, GitHub Advisory Database / public GHSA pages, public CVE/NVD aliases, Apache Logging security page, Apache Log4j release notes, Maven Central metadata, plus a successful local proxy drafting pass used only as a synthesis aid)*
+
+---
+
+## CVE-2021-45046 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** log4j | **Ecosystem:** Maven
+
+Apache Log4j2 contains a deserialization of untrusted data vulnerability due to the incomplete fix of CVE-2021-44228, where the Thread Context Lookup Pattern is vulnerable to remote code execution in certain non-default configurations. — Apply updates per vendor instructions.
+
+**ARTEX relevance score:** 70/100
+**Reasons:** ARTEX-relevant type: DESERIALIZATION, CISA KEV — actively exploited in the wild
+
+**References:** 
+
+**Patch status:** None
+
+---
+
+## CVE-2021-44228 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** log4j | **Ecosystem:** Maven
+
+Apache Log4j2 contains a vulnerability where JNDI features do not protect against attacker-controlled JNDI-related endpoints, allowing for remote code execution. — For all affected software assets for which updates exist, the only acceptable remediation actions are: 1) Apply updates; OR 2) remove affected assets from agency networks. Temporary mitigations using one of the measures provided at https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures are only acceptable until updates are available.
+
+**ARTEX relevance score:** 70/100
+**Reasons:** ARTEX-relevant type: REMOTE_CODE_EXECUTION, CISA KEV — actively exploited in the wild
+
+**References:** 
+
+**Patch status:** None

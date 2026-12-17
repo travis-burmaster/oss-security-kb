@@ -55,3 +55,87 @@ The table below is a package-level public advisory map from OSV.dev for `org.spr
 
 ---
 *Last updated: 2026-05-11 | Sources: 5 (OSV.dev package query and individual vulnerability records, GitHub Advisory Database public aliases, Spring security advisory links surfaced by OSV, public CVE/NVD records, Maven Central metadata, plus a successful local proxy drafting pass used only as a synthesis aid)*
+
+---
+
+## CVE-2025-48927 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** spring | **Ecosystem:** Maven
+
+TeleMessage TM SGNL contains an initialization of a resource with an insecure default vulnerability. This vulnerability relies on how the Spring Boot Actuator is configured with an exposed heap dump endpoint at a /heapdump URI. — Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.
+
+**ARTEX relevance score:** 85/100
+**Reasons:** ARTEX-relevant type: RCE, CISA KEV — actively exploited in the wild, Credential/secret exposure
+
+**References:** 
+
+**Patch status:** None
+
+---
+
+## CVE-2022-22947 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** spring | **Ecosystem:** Maven
+
+Spring Cloud Gateway applications are vulnerable to a code injection attack when the Gateway Actuator endpoint is enabled, exposed and unsecured. — Apply updates per vendor instructions.
+
+**ARTEX relevance score:** 85/100
+**Reasons:** ARTEX-relevant type: CODE_INJECTION, CISA KEV — actively exploited in the wild, Credential/secret exposure
+
+**References:** 
+
+**Patch status:** None
+
+---
+
+## CVE-2022-22965 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** spring | **Ecosystem:** Maven
+
+Spring MVC or Spring WebFlux application running on JDK 9+ may be vulnerable to remote code execution (RCE) via data binding. — Apply updates per vendor instructions.
+
+**ARTEX relevance score:** 70/100
+**Reasons:** ARTEX-relevant type: REMOTE_CODE_EXECUTION, CISA KEV — actively exploited in the wild
+
+**References:** 
+
+**Patch status:** None
+
+---
+
+## CVE-2020-5410 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** spring | **Ecosystem:** Maven
+
+Spring, by VMware Tanzu, Cloud Config contains a path traversal vulnerability that allows applications to serve arbitrary configuration files. — Apply updates per vendor instructions.
+
+**ARTEX relevance score:** 70/100
+**Reasons:** ARTEX-relevant type: PATH_TRAVERSAL, CISA KEV — actively exploited in the wild
+
+**References:** 
+
+**Patch status:** None
+
+---
+
+## CVE-2018-1273 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** spring | **Ecosystem:** Maven
+
+Spring Data Commons contains a property binder vulnerability which can allow an attacker to perform remote code execution. — Apply updates per vendor instructions.
+
+**ARTEX relevance score:** 70/100
+**Reasons:** ARTEX-relevant type: REMOTE_CODE_EXECUTION, CISA KEV — actively exploited in the wild
+
+**References:** 
+
+**Patch status:** None
+
+---
+
+## CVE-2022-43769 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** spring | **Ecosystem:** Maven
+
+Hitachi Vantara Pentaho BA Server contains a special element injection vulnerability that allows an attacker to inject Spring templates into properties files, allowing for arbitrary command execution. — Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.
+
+**ARTEX relevance score:** 50/100
+**Reasons:** CISA KEV — actively exploited in the wild
+
+**References:** 
+
+**Patch status:** None
