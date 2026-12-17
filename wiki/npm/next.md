@@ -84,7 +84,7 @@ The table below is a package-level advisory map from the public OSV.dev query fo
 | 2025-05-28 | GHSA-3h52-269p-cp9r / CVE-2025-48068 | Information exposure in Next.js dev server due to lack of origin verification | 14.2.30, 15.2.2 | https://github.com/advisories/GHSA-3h52-269p-cp9r |
 | 2025-05-15 | GHSA-qpjv-v59x-3qc4 / CVE-2025-32421 | Next.js Race Condition to Cache Poisoning | 14.2.24, 15.1.6 | https://github.com/advisories/GHSA-qpjv-v59x-3qc4 |
 | 2025-04-02 | GHSA-223j-4rm8-mrmf / CVE-2025-30218 | Next.js may leak x-middleware-subrequest-id to external hosts | 12.3.6, 13.5.10, 14.2.26, 15.2.4 | https://github.com/advisories/GHSA-223j-4rm8-mrmf |
-| 2025-03-21 | GHSA-f82v-jwr5-mffw / CVE-2025-29927 | Authorization Bypass in Next.js Middleware | 12.3.5, 13.5.9, 14.2.25, 15.2.3 | https://github.com/advisories/GHSA-f82v-jwr5-mffw |
+| 2025-03-21 | GHSA-f82v-jwr5-mffw / CVE-2025-29927 | Authorization Bypass in Next.js Middleware; **CISA KEV (added 2026-12-16, due 2026-12-19, forensic triage required)** | 12.3.5, 13.5.9, 14.2.25, 15.2.3 | https://github.com/advisories/GHSA-f82v-jwr5-mffw |
 | 2025-01-03 | GHSA-7m27-7ghc-44w9 / CVE-2024-56332 | Next.js Allows a Denial of Service (DoS) with Server Actions | 13.5.8, 14.2.21, 15.1.2 | https://github.com/advisories/GHSA-7m27-7ghc-44w9 |
 | 2024-12-17 | GHSA-7gfc-8cq8-jh5f / CVE-2024-51479 | Next.js authorization bypass vulnerability | 14.2.15 | https://github.com/advisories/GHSA-7gfc-8cq8-jh5f |
 | 2024-10-14 | GHSA-g77x-44xx-532m / CVE-2024-47831 | Denial of Service condition in Next.js image optimization | 14.2.7 | https://github.com/advisories/GHSA-g77x-44xx-532m |
@@ -110,7 +110,8 @@ The table below is a package-level advisory map from the public OSV.dev query fo
 
 ## Security Posture Notes
 
-- **2026-12-16 update:** 42 GitHub-reviewed advisories were published for `next` between 2026-05-11 and 2026-11-19 (5 Critical, 13 High, 21 Moderate, 3 Low). None has a CISA KEV entry as of catalog 2026.12.11.
+- **2026-12-16 update:** 42 GitHub-reviewed advisories were published for `next` between 2026-05-11 and 2026-11-19 (5 Critical, 13 High, 21 Moderate, 3 Low). None of those 42 has a CISA KEV entry as of catalog 2026.12.16.
+- **2026-12-17 update (CISA KEV):** CISA added the March 2025 middleware authorization bypass CVE-2025-29927 (GHSA-f82v-jwr5-mffw, CWE-285) to the KEV catalog on 2026-12-16, due 2026-12-19, with forensic triage required. It is the first Next.js entry in KEV. Applications that enforce authorization only in middleware and run anything older than 12.3.5 / 13.5.9 / 14.2.25 / 15.2.3 are the exposed population; every currently maintained line (15.5.29+, 16.4.5+) is far past those fixes.
 - **Five Critical remote code execution advisories** (fixes only on 15.5.x and 16.x):
   - GHSA-2xp9-vwfh-vxw4 (2026-09-08, no CVE): the `libheif` library used by `sharp` for Image Optimization can lead to RCE when AVIF files are optimized; fixed 15.5.24 / 16.3.3, which disable AVIF optimization until the upstream fix propagates.
   - GHSA-p293-qw3h-jr36 / CVE-2026-75604 (2026-09-08): unauthenticated RCE on Windows-hosted servers using Pages or App Router without Cache Components (CWE-22); no workaround; fixed 15.5.24 / 16.3.3.
@@ -161,4 +162,4 @@ The table below is a package-level advisory map from the public OSV.dev query fo
 - [[npm/index]]
 
 ---
-*Last updated: 2026-12-16 | Sources: 9 (GitHub Advisory Database records for 42 advisories published 2026-05-11 to 2026-11-19, CISA KEV catalog 2026.12.11, OSV.dev package query for npm/next, OSV vulnerability records for the 42 listed GHSA entries, GitHub Advisory Database public advisory records, public CVE aliases referenced by those records, npm registry metadata, npm downloads API, local Claude-compatible proxy synthesis saved under `raw/advisory-review-20260504-2239/` and used only as a drafting aid)*
+*Last updated: 2026-12-17 | Sources: 10 (CISA KEV catalog 2026.12.16 entry for CVE-2025-29927; GitHub Advisory Database records for 42 advisories published 2026-05-11 to 2026-11-19, CISA KEV catalog 2026.12.11, OSV.dev package query for npm/next, OSV vulnerability records for the 42 listed GHSA entries, GitHub Advisory Database public advisory records, public CVE aliases referenced by those records, npm registry metadata, npm downloads API, local Claude-compatible proxy synthesis saved under `raw/advisory-review-20260504-2239/` and used only as a drafting aid)*

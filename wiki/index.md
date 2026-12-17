@@ -1,6 +1,6 @@
 # OSS Security KB — Master Index
 
-*334 tracked pages across 9 ecosystems. Last updated: 2026-12-16.*
+*335 tracked pages across 9 ecosystems. Last updated: 2026-12-17.*
 
 ## npm (97)
 
@@ -86,7 +86,7 @@
 - [[npm/follow-redirects]] — redirect-following HTTP · advisory mapped · open-redirect and credential-leak history through 1.15.6
 - [[npm/pac-resolver]] — PAC file resolver · advisory mapped · SSRF and RCE history through 7.0.1
 - [[npm/webpack]] — module bundler · advisory mapped · prototype-pollution and source-code disclosure history through 5.88.0
-- [[npm/next]] — Next.js framework · advisory mapped · 84 advisories incl. 5 Critical 2026 RCEs (Image Optimization AVIF / SVG, Windows hosts, next/og, use cache), middleware bypasses, SSRF and cache poisoning; fix floor 15.5.29 / 16.4.5, no 13.x / 14.x backports
+- [[npm/next]] — Next.js framework · advisory mapped · 84 advisories incl. 5 Critical 2026 RCEs (Image Optimization AVIF / SVG, Windows hosts, next/og, use cache), middleware bypasses, SSRF and cache poisoning; fix floor 15.5.29 / 16.4.5, no 13.x / 14.x backports; CVE-2025-29927 middleware bypass on **CISA KEV 2026-12-16**
 - [[npm/nuxt]] — Nuxt.js framework · advisory mapped · SSRF and open-redirect history through 3.11.1
 - [[npm/gatsby]] — Gatsby framework · advisory mapped · SSRF and path-traversal history
 - [[npm/strapi]] — headless CMS · advisory mapped · SQL-injection, SSRF, and auth-bypass history through 4.22.0
@@ -221,7 +221,7 @@
 - [[python/twisted]] — event-driven networking framework · advisory mapped · HTTP parser/request-smuggling, TLS validation, redirect/header exposure, and SSH/DNS/HTTP2 DoS history through CVE-2026-42304
 - [[python/tornado]] — Python web framework and async networking library · advisory mapped · HTTP request-smuggling, cookie / multipart DoS, CRLF / cookie-attribute injection, and legacy XSRF side-channel history through 6.5.5
 
-## Go (38)
+## Go (39)
 
 - [[go/golang.org-x-net]] — foundational Go networking module · advisory mapped · HTTP/2 DoS / request-smuggling, HTML rendering / parser, and proxy-boundary history through 2025
 - [[go/golang.org-x-crypto]] — foundational Go crypto module · advisory mapped · repeated SSH boundary flaws plus cryptobyte, autocert, and openpgp security history
@@ -253,6 +253,7 @@
 - [[go/go.etcd.io/etcd-v3]] — distributed key-value store (Kubernetes backing store) · advisory mapped · 18 advisories spanning CSRF, RBAC bypass, WAL DoS, gateway TLS/auth, credential logging, debug-endpoint RCE, and 2026 gRPC auth-bypass cluster
 - [[go/k8s.io/client-go]] — Kubernetes official Go client library · advisory mapped · 3 advisories 2019–2020: bearer-token credential logging and world-writable kubectl cache directory
 - [[go/github.com/hashicorp/vault]] — HashiCorp Vault secrets management platform · advisory mapped · 6 of 61 reviewed advisories 2023–2026: root-namespace privilege escalation, TLS cert auth bypass, PKI/ACME SSRF, and Shamir cache-timing side-channel
+- [[go/github.com/grafana/grafana]] — Grafana observability and dashboard server · advisory mapped (partial) · 3 CISA KEV entries incl. CVE-2025-4123 XSS / open redirect / SSRF (**KEV 2026-12-16**), plus 10 GitHub-reviewed 2026 records; CHANGELOG names 56 CVE-2026 IDs, most unmapped
 - [[go/github.com/hashicorp/go-getter]] — HashiCorp file-download library (Terraform/Nomad/OpenTofu) · advisory mapped · 10 GHSA advisories 2022–2026: credential logging, command injection, path traversal/symlink, decompression bomb, git argument injection, and git config code execution
 - [[go/github.com/go-git/go-git]] — pure-Go Git implementation · advisory mapped · 6 advisories 2023–2026: path traversal RCE (CVE-2023-49569 Critical), argument injection RCE (CVE-2025-21613 Critical), commit signature bypass, and DoS cluster
 - [[go/github.com/moby/moby]] — Moby / Docker Engine container runtime · advisory mapped · 21 advisories 2021–2026 including Swarm encrypted overlay cluster, AuthZ plugin bypass regression (CVE-2024-41110 Critical CVSS 9.9), and 2026 docker-cp race-condition cluster
@@ -327,7 +328,7 @@
 - [[kubernetes/helm]] — CNCF-graduated Kubernetes package manager · advisory mapped · 27 GHSA advisories spanning path traversal, injection, OOM, and plugin signing bypass through CVE-2026-35204
 - [[kubernetes/ingress-nginx]] — NGINX ingress controller · advisory mapped · IngressNightmare Critical CVSS 9.8 unauthenticated RCE (CVE-2025-1974) plus 11 earlier annotation/path advisories through 1.12.1
 - [[kubernetes/cert-manager]] — CNCF certificate management operator · advisory mapped · PEM parsing CPU DoS (CVE-2024-12401) and DNS response controller panic DoS (CVE-2026-25518)
-- [[kubernetes/argo-cd]] — GitOps continuous delivery · advisory mapped · 56 GHSA advisories 2018–2026 including Critical privilege escalation and JWT auth bypass history through v3.4.2
+- [[kubernetes/argo-cd]] — GitOps continuous delivery · advisory mapped · 58 GHSA advisories 2018–2026 incl. Critical AppProject bypass via delete hooks (CVE-2026-77459) and repo-server command injection (CVE-2026-55797), no v2 fixes; CVE-2024-37152 on **CISA KEV 2026-12-16**
 - [[kubernetes/coredns]] — CNCF-graduated default Kubernetes DNS server · advisory mapped · 15 GHSA advisories 2019–2026 including April 2026 TSIG auth bypass and ACL bypass cluster through 1.14.3
 - [[kubernetes/containerd]] — OCI/CRI container runtime (Docker/Kubernetes substrate) · advisory mapped · 21 GHSA advisories spanning CRI boundary failures and 2026 checkpoint/restore exploitation cluster through CVE-2026-53492
 - [[kubernetes/runc]] — OCI low-level container execution runtime · advisory mapped · CVE-2019-5736 container escape, TOCTOU races, AppArmor/SELinux bypass, and CVE-2024-21626 fd-leak breakout through 1.1.12
@@ -355,7 +356,7 @@
 - [[linux/wget]] — GNU Wget CLI download tool · advisory mapped · 6 advisories including CVE-2024-38428 Critical CVSS 9.1 SSRF and CVE-2026-15146 FTP PASV SSRF (2026)
 - [[linux/tar]] — GNU tar archive utility · advisory mapped · 5 advisories: POINTYFEATHER safer_name_suffix bypass (CVE-2016-6321 High), V7 mtime OOB read (CVE-2022-48303), and two-step symlink traversal bypass (CVE-2025-45582)
 - [[linux/vim]] — vi-improved text editor · advisory mapped · 12 of 174+ GHSA advisories across heap buffer overflow, use-after-free, integer overflow, and modeline code-execution classes
-- [[linux/apache2]] — Apache HTTP Server · advisory mapped · 64 CVEs fixed 2.4.61 through 2.4.71 incl. 2026-11 mod_http2 RCE (CVE-2026-119618), plus 11 earlier Critical/High CVEs incl. five CISA KEV
+- [[linux/apache2]] — Apache HTTP Server · advisory mapped · 78 CVEs fixed 2.4.61 through 2.4.72 incl. the 14-CVE 2.4.72 release (2026-12-09; mod_http2 RCE CVE-2026-137827, Apache critical) and 2026-11 mod_http2 RCE (CVE-2026-119618), plus 11 earlier Critical/High CVEs incl. six CISA KEV (CVE-2024-38474 added 2026-12-16)
 - [[linux/zlib]] — foundational compression C library · advisory mapped · CVE-2018-25032 (High: deflate memory corruption), CVE-2022-37434 (Critical CVSS 9.8: inflate heap overflow), CVE-2023-45853 (Critical CVSS 9.8: MiniZip integer overflow)
 - [[linux/rsync]] — foundational file-synchronization tool · advisory mapped · Jan 2025 Google-disclosed 6-CVE cluster including CVE-2024-12084 (Critical CVSS 9.8: heap overflow); all fixed rsync 3.4.0
 - [[linux/bind9]] — BIND 9 DNS server · advisory mapped · 8 confirmed 2026 GHSA advisories including CVE-2026-5946 assertion-failure DoS (CVSS 9.1) and DNSSEC CPU exhaustion (CVE-2026-11605)

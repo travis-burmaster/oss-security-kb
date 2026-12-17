@@ -45,12 +45,14 @@
 | CVE-2024-21662 / GHSA-2vgg-9h6w-m454 | Moderate (CVSS 5.3) | Brute-force protection bypass via 1000-entry cache overflow across many usernames, evicting admin entries | v2.8.13, v2.9.9, v2.10.4 | [GHSA-2vgg-9h6w-m454](https://github.com/advisories/GHSA-2vgg-9h6w-m454) |
 | CVE-2024-22424 / GHSA-92mw-q256-5vwg | High (CVSS 8.8) | CSRF: CORS bypass via non-sensitive content-type (`text/plain`) enables API manipulation without authentication from same parent domain | v2.7.16, v2.8.8, v2.9.4, v2.10-rc2 | [GHSA-92mw-q256-5vwg](https://github.com/advisories/GHSA-92mw-q256-5vwg) |
 | CVE-2024-36106 / GHSA-3cqf-953p-h5cp | Moderate (CVSS 5.7) | Cluster name enumeration via inconsistent error messages (distinct response for existing vs. nonexistent clusters) | v2.9.17, v2.10.12, v2.11.3 | [GHSA-3cqf-953p-h5cp](https://github.com/advisories/GHSA-3cqf-953p-h5cp) |
-| CVE-2024-37152 / GHSA-87p9-x75h-p4j2 | Moderate (CVSS 4.3) | Unauthenticated access to `/api/v1/settings` exposes sensitive deployment configuration | v2.9.17, v2.10.12, v2.11.3 | [GHSA-87p9-x75h-p4j2](https://github.com/advisories/GHSA-87p9-x75h-p4j2) |
+| CVE-2024-37152 / GHSA-87p9-x75h-p4j2 | Moderate (CVSS 5.3) | Unauthenticated access to `/api/v1/settings` exposes sensitive deployment configuration (only `passwordPattern` is exposed, per GHSA and CISA); **CISA KEV (added 2026-12-16, due 2026-12-19)** | v2.9.17, v2.10.12, v2.11.3 | [GHSA-87p9-x75h-p4j2](https://github.com/advisories/GHSA-87p9-x75h-p4j2) |
 | CVE-2025-23216 / GHSA-47g2-qmh2-749v | Moderate (CVSS 7.1) | Secret values not scrubbed from patch error messages and diff views — secrets visible to all read-access users when invalid Secret is synced | v2.11.13, v2.12.10, v2.13.4 | [GHSA-47g2-qmh2-749v](https://github.com/advisories/GHSA-47g2-qmh2-749v) |
 | CVE-2025-59537 / GHSA-wp4p-9pxh-cgx2 | High (CVSS 9.0) | Unauthenticated DoS: malformed Gogs webhook payload with missing repository data triggers nil-pointer deref in `affectedRevisionInfo`; crashes server | v2.14.20, v3.0.19, v3.1.8, v3.2.0-rc2 | [GHSA-wp4p-9pxh-cgx2](https://github.com/advisories/GHSA-wp4p-9pxh-cgx2) |
 | CVE-2026-42880 / GHSA-3v3m-wc6v-x4x3 | Critical (CVSS 9.1) | ServerSideDiff endpoint returns unmasked Kubernetes Secret values (SA tokens, TLS certs, DB creds) to any user with basic read access via `IncludeMutationWebhook=true` | v3.2.11, v3.3.9 | [GHSA-3v3m-wc6v-x4x3](https://github.com/advisories/GHSA-3v3m-wc6v-x4x3) |
 | CVE-2026-45737 / GHSA-rg3g-4rw9-gqrp | Moderate | ServerSideDiff secret extraction via `last-applied-configuration` annotation (incomplete fix for CVE-2026-42880) | v3.2.12, v3.3.10, v3.4.2 | [GHSA-rg3g-4rw9-gqrp](https://github.com/advisories/GHSA-rg3g-4rw9-gqrp) |
 | CVE-2026-45738 / GHSA-h98r-wv3h-fr38 | High (CVSS 7.1) | Stored XSS via `javascript:` URI in application link annotation — developer-to-admin privilege escalation via session hijacking | v3.2.12, v3.3.10, v3.4.2 | [GHSA-h98r-wv3h-fr38](https://github.com/advisories/GHSA-h98r-wv3h-fr38) |
+| CVE-2026-55797 / GHSA-j6cw-g6p4-7hch | High (CVSS 8.8) | repo-server command injection: the host and port of an SSH Git repository's SOCKS5 proxy URL are copied into an SSH `ProxyCommand`, so shell metacharacters run commands in the repo-server; affects v2.11.0 onward (introduced with SOCKS5 support for SSH URLs) | v3.3.15, v3.4.10, v3.5.4, v3.6.0-rc2; **no v2 fix** (v2 last affected 2.14.21) | [GHSA-j6cw-g6p4-7hch](https://github.com/advisories/GHSA-j6cw-g6p4-7hch) |
+| CVE-2026-77459 / GHSA-fmxq-cgp8-87wp | Critical (CVSS 9.9) | AppProject destination-namespace, destination-server and resource allow / deny restrictions are skipped for PreDelete / PostDelete hooks, which the application-controller creates with its own credentials when the Application is deleted; affects v2.10.0 onward | v3.3.15, v3.4.10, v3.5.4, v3.6.0-rc2; **no v2 fix** (v2 last affected 2.14.21) | [GHSA-fmxq-cgp8-87wp](https://github.com/advisories/GHSA-fmxq-cgp8-87wp) |
 
 *OSV link: https://osv.dev/list?ecosystem=Go&q=argoproj%2Fargo-cd* (note: OSV.dev API blocked in this environment; cross-reference github/advisory-database directly)
 
@@ -70,6 +72,8 @@ Argo CD is a CNCF Graduated project (graduated 2022). It is the dominant GitOps 
 
 **25 additional GHSA advisories (not individually mapped in this pass):** The full 56-entry advisory set includes additional XSS, information disclosure, DoS, and permission-boundary issues from 2021–2025 spanning GHSA-6w87-g839-9wv7, GHSA-xcqr-9h24-vrgw, GHSA-h8jc-jmrf-9h8f (2021), GHSA-h6h5-6fmq-rh28, GHSA-r9cr-hvjj-496v, GHSA-96jv-vj39-x4j6, GHSA-jhqp-vf4w-rpwq (2022), GHSA-jwv5-8mqv-g387, GHSA-g623-jcgg-mhmm, GHSA-6v85-wr92-q4p7, GHSA-jhwx-mhww-rgc3, GHSA-9m6p-x4h2-6frq, GHSA-2gvw-w6fj-7m3c, GHSA-9766-5277-j5hr (2024), GHSA-jmvp-698c-4x3w, GHSA-v8wx-v5jq-qhhw (2024), GHSA-gppm-hq3p-h4rp (2024-11), GHSA-58fx-7v9q-3g56, GHSA-274v-mgcv-cm8j, GHSA-2hj5-g64g-fp6p (2025), GHSA-gpx4-37g2-c8pv, GHSA-f9gq-prrc-hrhc, GHSA-786q-9hcg-v9ff, GHSA-g88p-r42r-ppp9 (2025). See the [full advisory list](https://github.com/argoproj/argo-cd/security/advisories) for details.
 
+**2026-12-17 update:** CISA added CVE-2024-37152 (unauthenticated `/api/v1/settings` access, Moderate CVSS 5.3 per the GHSA vector, fixed v2.9.17 / v2.10.12 / v2.11.3 in June 2024) to the KEV catalog on 2026-12-16, due 2026-12-19. CISA's description says the response hides other settings but exposes `passwordPattern`, so the direct impact is small; the KEV listing signals that internet-facing Argo CD API servers are being probed. Two later GHSA records (October 2026) were not on this page: CVE-2026-55797 (High, repo-server command injection through an SSH repository SOCKS5 proxy URL) and CVE-2026-77459 (Critical 9.9, AppProject restrictions bypassed by PreDelete / PostDelete hooks). Both are fixed only on v3 (3.3.15 / 3.4.10 / 3.5.4); the GHSA records list v2 as affected through 2.14.21 with no fix, so v2 users should move to v3. These are the newest GitHub-reviewed Argo CD records in the advisory database as of 2026-12-17 03:39 UTC.
+
 **Current status (2026-07-26):** Latest stable is v3.4.5 (released 2026-07-09). Active development supports v2 and v3 lines. The v2 branch (v2.14.x) is the final v2 stable line; v3 (v3.x) is the current development trajectory with the App-in-Any-Namespace, ServerSideDiff, and Argo CD v3 API improvements — the ServerSideDiff feature introduced two Critical advisories in 2026. Anonymous access (disabled by default) and multi-tenant RBAC configurations are the highest-risk deployment patterns.
 
 ## Dependencies of Note
@@ -83,7 +87,7 @@ Argo CD is a CNCF Graduated project (graduated 2022). It is the dominant GitOps 
 ## Open Questions
 
 - Map the remaining 25 GHSA advisories (GHSA-6w87-g839-9wv7 and others listed above) for complete coverage.
-- Check whether v2.14.x receives the CVE-2026-45738 (stored XSS) fix — advisory notes v2 "up to v2.14.21 unpatched".
+- Check whether v2.14.x receives the CVE-2026-45738 (stored XSS) fix — advisory notes v2 "up to v2.14.21 unpatched". The October 2026 records (CVE-2026-55797, CVE-2026-77459) also list no v2 fix, which suggests v2 is no longer patched; confirm from the project's supported-versions policy.
 - Review whether the SECURITY.md disclosure process includes a bug bounty program or only coordinated disclosure.
 - Assess downstream impact: clusters using the non-default `apps-in-any-namespace` feature should audit for CVE-2023-22736 exposure.
 
@@ -95,4 +99,4 @@ Argo CD is a CNCF Graduated project (graduated 2022). It is the dominant GitOps 
 - [[go/github.com/go-jose/go-jose]]
 
 ---
-*Last updated: 2026-07-26 | Sources: 31 GHSA advisories (github/advisory-database via WebFetch + mcp__github__search_code), argoproj/argo-cd GitHub release page*
+*Last updated: 2026-12-17 | Sources: 34 (33 GHSA advisories from github/advisory-database, CISA KEV catalog 2026.12.16; earlier: argoproj/argo-cd GitHub release page)*

@@ -69,7 +69,7 @@
 - [[npm/uuid]] — foundational UUID generation utility · advisory mapped · 2026 caller-supplied buffer bounds-checking flaw fixed in 14.0.0
 - [[npm/pug]] — templating engine · advisory mapped · compiler-option code-execution fixes in 3.0.1 and 3.0.3
 - [[npm/pac-resolver]] — PAC file parser / executor · advisory mapped · pre-5.0.0 code-injection history tied to unsafe PAC handling and the `degenerator` sandbox boundary
-- [[npm/next]] — Next.js framework · advisory mapped · 84 advisories incl. 5 Critical 2026 RCEs (Image Optimization AVIF / SVG, Windows hosts, next/og, use cache), middleware bypasses, SSRF and cache poisoning; fix floor 15.5.29 / 16.4.5, no 13.x / 14.x backports
+- [[npm/next]] — Next.js framework · advisory mapped · 84 advisories incl. 5 Critical 2026 RCEs (Image Optimization AVIF / SVG, Windows hosts, next/og, use cache), middleware bypasses, SSRF and cache poisoning; fix floor 15.5.29 / 16.4.5, no 13.x / 14.x backports; CVE-2025-29927 middleware authorization bypass on **CISA KEV 2026-12-16**
 - [[npm/next-intl]] — i18n / routing middleware package · advisory mapped · 2026 open redirect fix in 4.9.1
 - [[npm/passport]] — authentication middleware foundation · advisory mapped · pre-0.6.0 session-fixation issue in login/logout session handling
 - [[npm/path-parse]] — path parsing ponyfill · advisory mapped · pre-1.0.7 ReDoS fixed in 1.0.7
