@@ -181,3 +181,17 @@ The TLS and DTLS implementations in OpenSSL do not properly handle Heartbeat Ext
 **References:** 
 
 **Patch status:** None
+
+---
+
+## CVE-2014-0160 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** openssl | **Ecosystem:** Linux
+
+The TLS and DTLS implementations in OpenSSL do not properly handle Heartbeat Extension packets, which allows remote attackers to obtain sensitive information. — Apply updates per vendor instructions.
+
+**ARTEX relevance score:** 80/100
+**Reasons:** High-priority package: openssl, CISA KEV — actively exploited in the wild
+
+**References:** 
+
+**Patch status:** None

@@ -182,3 +182,129 @@ Cisco HyperFlex HX Installer Virtual Machine contains an insufficient input vali
 **References:** 
 
 **Patch status:** None
+
+---
+
+## CVE-2024-38080 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** hyper | **Ecosystem:** crates.io
+
+Microsoft Windows Hyper-V contains a privilege escalation vulnerability that allows a local attacker with user permissions to gain SYSTEM privileges. — Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.
+
+**ARTEX relevance score:** 100/100
+**Reasons:** High-priority package: hyper, ARTEX-relevant type: PRIVILEGE_ESCALATION, CISA KEV — actively exploited in the wild
+
+**References:** 
+
+**Patch status:** None
+
+---
+
+## CVE-2020-1040 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** hyper | **Ecosystem:** crates.io
+
+Microsoft Hyper-V RemoteFX vGPU contains an improper input validation vulnerability due to the host server failing to properly validate input from an authenticated user on a guest operating system. Successful exploitation allows for remote code execution on the host operating system. — Apply updates per vendor instructions.
+
+**ARTEX relevance score:** 100/100
+**Reasons:** High-priority package: hyper, ARTEX-relevant type: REMOTE_CODE_EXECUTION, CISA KEV — actively exploited in the wild
+
+**References:** 
+
+**Patch status:** None
+
+---
+
+## CVE-2025-21335 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** hyper | **Ecosystem:** crates.io
+
+Microsoft Windows Hyper-V NT Kernel Integration VSP contains a use-after-free vulnerability that allows a local attacker to gain SYSTEM privileges. — Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.
+
+**ARTEX relevance score:** 80/100
+**Reasons:** High-priority package: hyper, CISA KEV — actively exploited in the wild
+
+**References:** 
+
+**Patch status:** None
+
+---
+
+## CVE-2025-21334 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** hyper | **Ecosystem:** crates.io
+
+Microsoft Windows Hyper-V NT Kernel Integration VSP contains a use-after-free vulnerability that allows a local attacker to gain SYSTEM privileges. — Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.
+
+**ARTEX relevance score:** 80/100
+**Reasons:** High-priority package: hyper, CISA KEV — actively exploited in the wild
+
+**References:** 
+
+**Patch status:** None
+
+---
+
+## CVE-2025-21333 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** hyper | **Ecosystem:** crates.io
+
+Microsoft Windows Hyper-V NT Kernel Integration VSP contains a heap-based buffer overflow vulnerability that allows a local attacker to gain SYSTEM privileges. — Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.
+
+**ARTEX relevance score:** 80/100
+**Reasons:** High-priority package: hyper, CISA KEV — actively exploited in the wild
+
+**References:** 
+
+**Patch status:** None
+
+---
+
+## CVE-2004-1464 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** hyper | **Ecosystem:** crates.io
+
+Cisco IOS contains an unspecified vulnerability that may block further telnet, reverse telnet, Remote Shell (RSH), Secure Shell (SSH), and in some cases, Hypertext Transport Protocol (HTTP) access to the Cisco device. — Apply updates per vendor instructions.
+
+**ARTEX relevance score:** 80/100
+**Reasons:** High-priority package: hyper, CISA KEV — actively exploited in the wild
+
+**References:** 
+
+**Patch status:** None
+
+---
+
+## CVE-2015-7450 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** hyper | **Ecosystem:** crates.io
+
+Serialized-object interfaces in certain IBM analytics, business solutions, cognitive, IT infrastructure, and mobile and social products allow remote attackers to execute arbitrary commands — Apply updates per vendor instructions.
+
+**ARTEX relevance score:** 80/100
+**Reasons:** High-priority package: hyper, CISA KEV — actively exploited in the wild
+
+**References:** 
+
+**Patch status:** None
+
+---
+
+## CVE-2021-1497 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** hyper | **Ecosystem:** crates.io
+
+Cisco HyperFlex HX Installer Virtual Machine contains an insufficient input validation vulnerability which could allow an attacker to execute commands on an affected device as the root user. — Apply updates per vendor instructions.
+
+**ARTEX relevance score:** 80/100
+**Reasons:** High-priority package: hyper, CISA KEV — actively exploited in the wild
+
+**References:** 
+
+**Patch status:** None
+
+---
+
+## CVE-2021-1498 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** hyper | **Ecosystem:** crates.io
+
+Cisco HyperFlex HX Installer Virtual Machine contains an insufficient input validation vulnerability which could allow an attacker to execute commands on an affected device as the tomcat8 user. — Apply updates per vendor instructions.
+
+**ARTEX relevance score:** 80/100
+**Reasons:** High-priority package: hyper, CISA KEV — actively exploited in the wild
+
+**References:** 
+
+**Patch status:** None

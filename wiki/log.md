@@ -494,3 +494,36 @@ Rust index updated from 42 to 43 pages; Maven index updated from 35 to 36 pages;
 - [CVE-2025-68613] express (npm) CVSS=0.0 score=100 🤖 — n8n contains an improper control of dynamically managed code resources vulnerabi
 - [CVE-2021-22054] requests (PyPI) CVSS=0.0 score=100 🤖 — Omnissa Workspace One UEM formerly known as VMware Workspace One UEM contains a 
 - [CVE-2026-20127] requests (PyPI) CVSS=0.0 score=100 🤖 — Cisco Catalyst SD-WAN Controller, formerly SD-WAN vSmart, and Cisco Catalyst SD-
+
+## ARTEX Intel Run — 2026-12-17 17:46 UTC
+
+- [CVE-2025-29927] next.js (npm) CVSS=0.0 score=100 🤖 — "Vercel Next.js contains an improper authorization vulnerability that could allo
+- [CVE-2025-4123] gin (Go) CVSS=0.0 score=100 🤖 — Grafana contains a cross-site scripting involving client-side path traversal and
+- [CVE-2026-142383] requests (PyPI) CVSS=0.0 score=100 🤖 — Fortinet FortiWeb contains a path traversal vulnerability in the GUI that may al
+- [CVE-2026-90817] requests (PyPI) CVSS=0.0 score=100 🤖 — Vanderbilt University Research Electronic Data Capture (REDCap) contains a code 
+- [CVE-2026-115731] requests (PyPI) CVSS=0.0 score=100 🤖 — Perforce Puppet Enterprise contains a deserialization of untrusted data vulnerab
+- [CVE-2026-111793] gin (Go) CVSS=0.0 score=100 🤖 — Openwave Messaging Limited Webtop Media Transcoder contains an incorrect resourc
+- [CVE-2026-123158] openssh (Linux) CVSS=0.0 score=100 🤖 — OpenBSD OpenSSH on Linux contains an unexpected status code or return value vuln
+- [CVE-2026-96951] Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows Shell contains a command injection vulnerability that allows a
+- [CVE-2026-104286] requests (PyPI) CVSS=0.0 score=100 🤖 — Fortinet FortiMail contains a path traversal and an improper neutralization of N
+- [CVE-2026-87886] gin (Go) CVSS=0.0 score=100 🤖 — Acronis Backup plugin for cPanel & WHM and extension for Plesk contains an incor
+- [CVE-2026-85706] git (Linux) CVSS=0.0 score=100 🤖 — GitLab Community Edition and Enterprise Edition contains a path traversal vulner
+- [CVE-2026-75650] gin (Go) CVSS=0.0 score=100 🤖 — Adobe Commerce and Magento Open Source contain an improper neutralization of spe
+- [CVE-2026-48710] Starlette (unknown) CVSS=0.0 score=100 🤖 — Kludex Starlette contains a HTTP request/response smuggling vulnerability that c
+- [CVE-2019-1068] gin (Go) CVSS=0.0 score=100 🤖 — Microsoft SQL Server contains a remote code execution vulnerability that could a
+- [CVE-2026-60004] git (Linux) CVSS=0.0 score=100 🤖 — Gitea contains a code injection vulnerability that allows an attacker with repos
+- [CVE-2026-73570] requests (PyPI) CVSS=0.0 score=100 🤖 — Zimbra Collaboration Suite (ZCS) contains an OS command injection vulnerability 
+- [CVE-2026-60137] gin (Go) CVSS=0.0 score=100 🤖 — WordPress Core contains a SQL injection vulnerability when a plugin or theme pas
+- [CVE-2026-25089] requests (PyPI) CVSS=0.0 score=100 🤖 — Fortinet FortiSandbox, FortiSandbox Cloud, and FortiSandbox PaaS contain an OS c
+- [CVE-2026-39808] requests (PyPI) CVSS=0.0 score=100 🤖 — Fortinet FortiSandbox contains an OS command injection vulnerability that could 
+- [CVE-2026-48558] gin (Go) CVSS=0.0 score=100 🤖 — SimpleHelp contains an authentication bypass vulnerability in the OIDC authentic
+- [CVE-2026-28318] requests (PyPI) CVSS=0.0 score=100 🤖 — SolarWinds Serv-U contains an uncontrolled resource consumption vulnerability th
+- [CVE-2026-48172] gin (Go) CVSS=0.0 score=100 🤖 — LiteSpeed cPanel Plugin contains privilege escalation vulnerability that is expo
+- [CVE-2026-9082] requests (PyPI) CVSS=0.0 score=100 🤖 — Drupal Core contains a SQL injection vulnerability that could allow for privileg
+- [CVE-2026-41940] gin (Go) CVSS=0.0 score=100 🤖 — WebPros cPanel & WHM (WebHost Manager) and WP2 (WordPress Squared) contain an au
+- [CVE-2025-2749] gin (Go) CVSS=0.0 score=100 🤖 — Kentico Xperience contains a path traversal vulnerability that could allow an au
+- [CVE-2025-60710] Windows (unknown) CVSS=0.0 score=100 🤖 — Microsoft Windows contains a link following vulnerability that allows for privil
+- [CVE-2026-21643] requests (PyPI) CVSS=0.0 score=100 🤖 — Fortinet FortiClient EMS contains a SQL injection vulnerability that may allow a
+- [CVE-2025-68613] express (npm) CVSS=0.0 score=100 🤖 — n8n contains an improper control of dynamically managed code resources vulnerabi
+- [CVE-2021-22054] requests (PyPI) CVSS=0.0 score=100 🤖 — Omnissa Workspace One UEM formerly known as VMware Workspace One UEM contains a 
+- [CVE-2026-20127] requests (PyPI) CVSS=0.0 score=100 🤖 — Cisco Catalyst SD-WAN Controller, formerly SD-WAN vSmart, and Cisco Catalyst SD-

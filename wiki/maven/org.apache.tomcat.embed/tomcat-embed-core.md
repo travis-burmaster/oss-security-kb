@@ -155,3 +155,87 @@ Apache Tomcat treats Apache JServ Protocol (AJP) connections as having higher tr
 **References:** 
 
 **Patch status:** None
+
+---
+
+## CVE-2016-8735 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** tomcat | **Ecosystem:** Maven
+
+Apache Tomcat contains an unspecified vulnerability that allows for remote code execution if JmxRemoteLifecycleListener is used and an attacker can reach Java Management Extension (JMX) ports. This CVE exists because this listener wasn't updated for consistency with the Oracle patched issues for CVE-2016-3427 which affected credential types. — Apply updates per vendor instructions.
+
+**ARTEX relevance score:** 85/100
+**Reasons:** ARTEX-relevant type: REMOTE_CODE_EXECUTION, CISA KEV — actively exploited in the wild, Credential/secret exposure
+
+**References:** 
+
+**Patch status:** None
+
+---
+
+## CVE-2026-34486 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** tomcat | **Ecosystem:** Maven
+
+Apache Tomcat contains a missing encryption of sensitive data vulnerability that allows the bypass of the EncryptInterceptor. This vulnerability can be chained with CVE‑2025‑24813. — Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.
+
+**ARTEX relevance score:** 70/100
+**Reasons:** ARTEX-relevant type: RCE, CISA KEV — actively exploited in the wild
+
+**References:** 
+
+**Patch status:** None
+
+---
+
+## CVE-2025-24813 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** tomcat | **Ecosystem:** Maven
+
+Apache Tomcat contains a path equivalence vulnerability that allows a remote attacker to execute code, disclose information, or inject malicious content via a partial PUT request. This vulnerability can be chained with CVE‑2026‑34486. — Apply mitigations per vendor instructions, follow applicable BOD 22-01 guidance for cloud services, or discontinue use of the product if mitigations are unavailable.
+
+**ARTEX relevance score:** 50/100
+**Reasons:** CISA KEV — actively exploited in the wild
+
+**References:** 
+
+**Patch status:** None
+
+---
+
+## CVE-2017-12617 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** tomcat | **Ecosystem:** Maven
+
+When running Apache Tomcat, it is possible to upload a JSP file to the server via a specially crafted request. This JSP could then be requested and any code it contained would be executed by the server. — Apply updates per vendor instructions.
+
+**ARTEX relevance score:** 50/100
+**Reasons:** CISA KEV — actively exploited in the wild
+
+**References:** 
+
+**Patch status:** None
+
+---
+
+## CVE-2017-12615 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** tomcat | **Ecosystem:** Maven
+
+When running Apache Tomcat on Windows with HTTP PUTs enabled, it is possible to upload a JSP file to the server via a specially crafted request. This JSP could then be requested and any code it contained would be executed by the server. — Apply updates per vendor instructions.
+
+**ARTEX relevance score:** 50/100
+**Reasons:** CISA KEV — actively exploited in the wild
+
+**References:** 
+
+**Patch status:** None
+
+---
+
+## CVE-2020-1938 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** tomcat | **Ecosystem:** Maven
+
+Apache Tomcat treats Apache JServ Protocol (AJP) connections as having higher trust than, for example, a similar HTTP connection. If such connections are available to an attacker, they can be exploited. — Apply updates per vendor instructions.
+
+**ARTEX relevance score:** 50/100
+**Reasons:** CISA KEV — actively exploited in the wild
+
+**References:** 
+
+**Patch status:** None

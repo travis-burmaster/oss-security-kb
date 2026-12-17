@@ -105,3 +105,17 @@ OpenBSD OpenSSH on Linux contains an unexpected status code or return value vuln
 **References:** 
 
 **Patch status:** None
+
+---
+
+## CVE-2026-123158 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** openssh | **Ecosystem:** Linux
+
+OpenBSD OpenSSH on Linux contains an unexpected status code or return value vulnerability that could allow for authentication bypass. — Apply mitigations in accordance with vendor instructions, ensuring compliance with CISA’s BOD 26-04 Prioritizing Security Updates Based on Risk (see URL in Notes) guidance and CISA’s “Forensics Triage Requirements” (see URL in Notes). Follow applicable BOD 26-04 guidance for cloud services or discontinue use of the product if mitigations are unavailable. Stakeholders are responsible for evaluating each asset's internet exposure and ensuring adherence to BOD 26-04 patching guidelines.
+
+**ARTEX relevance score:** 100/100
+**Reasons:** High-priority package: openssh, ARTEX-relevant type: AUTHENTICATION_BYPASS, CISA KEV — actively exploited in the wild
+
+**References:** 
+
+**Patch status:** None

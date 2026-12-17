@@ -82,3 +82,17 @@ Microsoft Windows CryptoAPI (Crypt32.dll) contains a spoofing vulnerability in t
 **References:** 
 
 **Patch status:** None
+
+---
+
+## CVE-2020-0601 (2026-12-17) 🤖 ARTEX-RELEVANT
+**CVSS:** 0.0 | **Package:** cryptography | **Ecosystem:** PyPI
+
+Microsoft Windows CryptoAPI (Crypt32.dll) contains a spoofing vulnerability in the way it validates Elliptic Curve Cryptography (ECC) certificates. An attacker could exploit the vulnerability by using a spoofed code-signing certificate to sign a malicious executable, making it appear the file was from a trusted, legitimate source. A successful exploit could also allow the attacker to conduct man-in-the-middle attacks and decrypt confidential information on user connections to the affected software. The vulnerability is also known under the moniker of CurveBall. — Apply updates per vendor instructions.
+
+**ARTEX relevance score:** 100/100
+**Reasons:** High-priority package: cryptography, ARTEX-relevant type: RCE, CISA KEV — actively exploited in the wild
+
+**References:** 
+
+**Patch status:** None
