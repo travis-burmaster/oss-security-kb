@@ -26,7 +26,7 @@ Scope notes:
 - [[maven/org.yaml/snakeyaml]] — SnakeYAML YAML parser · advisory mapped · unsafe Java object construction / deserialization RCE, alias expansion, nested collection resource exhaustion, and parser stack-overflow DoS history through 2.0+
 - [[maven/io.netty/netty-codec-http]] — Netty HTTP/1.x codec · advisory mapped · request-smuggling / parser-boundary, response-splitting, CRLF injection, decompression DoS, and local disclosure history through the 4.1.133.Final / 4.2.13.Final fix cluster
 - [[maven/org.eclipse.jetty/jetty-server]] — Eclipse Jetty server core artifact · advisory mapped · HTTP request-smuggling / parser-boundary, resource-exhaustion DoS, information-disclosure, error-response XSS, session/logout, cookie, gzip, and TLS handling history through 2026
-- [[maven/org.apache.tomcat.embed/tomcat-embed-core]] — Apache Tomcat embedded servlet-container core · advisory mapped · HTTP parsing, HTTP/2 and multipart DoS, security-constraint / CLIENT_CERT auth bypass, open redirect, and logging / information-disclosure history through 2026
+- [[maven/org.apache.tomcat.embed/tomcat-embed-core]] — Apache Tomcat embedded servlet-container core · advisory mapped · HTTP parsing, HTTP/2 and multipart DoS, security-constraint / CLIENT_CERT auth bypass, open redirect, and logging / information-disclosure history through 2026; three CISA KEV entries flagged: CVE-2020-1938, CVE-2025-24813 partial-PUT RCE and CVE-2023-45648 trailer-header request smuggling (**KEV 2026-12-16**)
 - [[maven/org.bouncycastle/bcprov-jdk18on]] — Bouncy Castle Java cryptography provider · advisory mapped · timing side channels, certificate / ASN.1 DoS, LDAP injection, and DNS-poisoning-relevant certificate-validation history fixed through 1.84
 - [[maven/org.bouncycastle/bcpkix-jdk18on]] — Bouncy Castle Java PKIX / certificate package · advisory mapped · PEM / ASN.1 DoS, PKIX certificate-path allocation, and composite-signature validation history fixed through 1.84
 - [[maven/org.springframework/spring-core]] — Spring Framework core package · advisory mapped · path/resource handling, authorization-boundary, logging, JSONP, deserialization, and web DoS history through CVE-2025-41249
@@ -51,4 +51,4 @@ Scope notes:
 - [[maven/org.geoserver.web/gs-web-app]] — GeoServer OGC map/feature server · advisory mapped · 56 advisories (6 Critical); WFS GetFeatureById XML injection CVE-2026-120705 and service-rule bypass CVE-2026-129243 on CISA KEV 2026-11-27 (steps of a 5-CVE unauthenticated RCE chain fixed in 3.0.2 / 2.28.6 / 2.27.7); 20 of the 56 not yet in the GitHub Advisory Database
 
 ---
-*Last updated: 2026-11-28*
+*Last updated: 2026-12-17*
