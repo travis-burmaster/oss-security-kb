@@ -1,6 +1,6 @@
 # OSS Security KB — Master Index
 
-*335 tracked pages across 9 ecosystems. Last updated: 2026-12-17.*
+*335 tracked pages across 9 ecosystems. Last updated: 2026-12-18.*
 
 ## npm (97)
 
@@ -185,7 +185,7 @@
 - [[python/gpustack]] — GPU cluster manager and model-serving control plane · advisory mapped · 4 advisories 2026: loopback-trust admin bypass CVE-2026-102895 (Critical, exploited, CISA KEV 2026-11-09, fixed 2.2.0), unauthenticated SAML bypass CVE-2026-102894 (Critical), Kubernetes proxy authz gap and worker log exposure; upgrade to 2.2.2+
 - [[python/litellm]] — LLM gateway/proxy package · advisory mapped · 2024-2026 proxy auth-bypass / SSTI / SQLi / MCP command-injection history (4 CVEs on CISA KEV, fixes through 1.100.4) plus March 2026 malicious PyPI release incident
 - [[python/monai]] — PyTorch medical-imaging framework · advisory mapped · 17 advisories 2025-2026, mostly code execution through untrusted bundles, pickles, checkpoints and caches; fixes through 1.6.1, three records with no stated fix
-- [[python/monailabel]] — MONAI Label medical-image annotation server · advisory mapped · CVE-2026-133968 datastore path traversal to RCE (Critical, exploited since September 2026, CISA KEV 2026-11-23), fixed 0.8.6
+- [[python/monailabel]] — MONAI Label medical-image annotation server · advisory mapped · CVE-2026-133968 datastore path traversal to RCE (Critical, exploited since September 2026, CISA KEV 2026-11-23), fixed 0.8.6; canonical record GHSA-qc22-rmgc-vg94 (auth off by default)
 - [[python/telnyx]] — Telnyx SDK · advisory mapped · March 2026 malicious PyPI release incident (PYSEC-2026-3 / GHSA-955r-262c-33jc)
 - [[python/filelock]] — cross-process file locking (virtualenv, tox, huggingface-hub dependency) · advisory mapped · 51 local-attacker advisories 2025-12 to 2026-12 (1 High, 20 Moderate, 30 Low) incl. 31 published 2026-12-04, fixed 4.3.0; Python 3.10 stops at affected 4.1.0
 - [[python/flask]] — dominant Python web framework · advisory mapped · JSON-input DoS plus session / cache / signing-boundary history
@@ -208,7 +208,7 @@
 - [[python/urllib3]] — foundational Python HTTP transport library · advisory mapped · redirect, TLS, parser, and decompression-security history
 - [[python/cryptography]] — foundational Python cryptography library · advisory mapped · primitive, X.509/PKCS, buffer-boundary, and bundled-OpenSSL wheel history
 - [[python/paramiko]] — Python SSH2 protocol library · advisory mapped · server-mode auth bypasses, private-key file race, SSH Terrapin, and 2026 SHA-1 algorithm record
-- [[python/aiohttp]] — async HTTP client/server framework · advisory mapped · parser / request-smuggling, static-file exposure, redirect leakage, and DoS history through 3.13.4
+- [[python/aiohttp]] — async HTTP client/server framework · advisory mapped · 64 advisories: parser / request-smuggling, WebSocket and decompression DoS, cookie / redirect credential leaks and static-file exposure through the 2026-11-16 batch; 3.14.4 clears all (no 3.13.x backports)
 - [[python/gunicorn]] — WSGI HTTP server · advisory mapped · CRLF response/header injection plus 2024 HTTP request/response-smuggling fixes through 22.0.0
 - [[python/uvicorn]] — ASGI HTTP server · advisory mapped · 2020 log-injection and HTTP response-splitting records fixed in 0.11.7
 - [[python/werkzeug]] — foundational WSGI / request utility library · advisory mapped · debugger, multipart-parser, and Windows path-containment history through 3.1.6
