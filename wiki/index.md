@@ -1,6 +1,6 @@
 # OSS Security KB — Master Index
 
-*335 tracked pages across 9 ecosystems. Last updated: 2026-12-18.*
+*336 tracked pages across 9 ecosystems. Last updated: 2026-12-19.*
 
 ## npm (97)
 
@@ -263,7 +263,7 @@
 - [[go/github.com/open-policy-agent/opa]] — CNCF-graduated policy engine (Rego) · advisory mapped · 6 direct advisories 2022–2025 plus opa-envoy-plugin auth bypass (CVE-2026-26205)
 - [[go/github.com/containerd/containerd]] — foundational container runtime (Docker/Kubernetes substrate) · advisory mapped · 4 confirmed advisories 2025–2026 from 36-total GHSA history: TOCTOU host FS modification, CRI label injection RCE, CRI symlink log read, and OCI image index DoS
 
-## Homebrew (9)
+## Homebrew (10)
 
 - [[homebrew/openssl@3]] — cryptographic foundation formula · advisory mapped · formula ships the 3.5 LTS line (3.5.10); 74 OpenSSL advisories affecting 3.5 since 2025-05 (3 High), all fixed in the current formula
 - [[homebrew/curl]] — URL transfer CLI/library formula · advisory mapped · 83 upstream advisories through the 2026-10-14 release (8.23.0, the current formula) incl. High CVE-2026-92392 HTTP/2 upload use-after-free; OpenSSL backend, so GnuTLS/wolfSSL/libssh advisories do not apply
@@ -274,6 +274,7 @@
 - [[homebrew/sqlite]] — embedded database C library formula · advisory mapped · CVE-2022-35737 High printf array-bounds overflow and CVE-2025-6965 High memory corruption fixed upstream 3.50.2
 - [[homebrew/gnupg]] — GNU Privacy Guard OpenPGP implementation · advisory mapped · 4 advisories: CVE-2018-9234 offline-key bypass, CVE-2019-13050 SKS keyserver flood DoS, CVE-2021-40528 ElGamal plaintext recovery, CVE-2022-34903 signature forgery
 - [[homebrew/python]] — Homebrew Python formula tracking upstream CPython · advisory mapped · 6 confirmed GHSA advisories 2024–2026 including CVE-2026-11940 High tarfile path traversal and CVE-2024-12254 High asyncio OOM
+- [[homebrew/node]] — Node.js JavaScript runtime formula · advisory mapped · 34 CVEs from the Nov / Dec 2026 releases incl. Critical CVE-2026-143945 V8 `JSON.parse()` use-after-free with demonstrated RCE (26.x only, fixed 26.15.1 on 2026-12-17); floor 26.15.1 / 24.24.0 / 22.24.0
 
 ## Maven / Java (41)
 
