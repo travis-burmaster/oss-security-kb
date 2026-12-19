@@ -15,5 +15,7 @@
 
 - [[homebrew/python]] — Homebrew Python formula tracking upstream CPython · advisory mapped · 6 confirmed GHSA advisories 2024–2026: CVE-2026-11940 (High: tarfile hardlink→symlink path traversal, incomplete fix for CVE-2025-4330), CVE-2024-12254 (High: asyncio writelines() OOM on 3.12+), CVE-2026-4519 (Moderate: webbrowser.open() leading-dash CLI injection), CVE-2026-3446 (Moderate: base64 silent malformed-data truncation), CVE-2024-3219 (Medium: socket.socketpair() race on Windows), CVE-2026-18503 (Low: csv.Sniffer ReDoS); formula tracks CPython with 1–3 day patch lag; 138 total GHSA records not yet fully mapped
 
+- [[homebrew/node]] — Node.js JavaScript runtime formula (26.15.1; `node@24` 24.24.0, `node@22` 22.24.0) · advisory mapped · 34 CVEs from the 2026-11-11, 2026-12-09 and 2026-12-17 releases incl. Critical CVE-2026-143945 V8 `JSON.parse()` use-after-free (RCE demonstrated, 26.x only, fixed 26.15.1) and 11 High HTTP/2 / TLS flaws; current formulae clear all
+
 ## Future Targets
 - `git-lfs` — Git Large File Storage; separate CVE history from upstream git
