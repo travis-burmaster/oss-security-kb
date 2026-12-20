@@ -40,7 +40,7 @@
 - [[npm/vite]] — dominant frontend build tool / dev server · advisory mapped · 31 advisories: CVE-2026-140097 (Critical, CISA KEV 2026-12-11, due 2026-12-14) dev-server module-ID code injection leading to file disclosure and RCE, fixed 6.4.6 / 7.3.8 / 8.1.7 / 8.2.6 / 8.3.7 (8.2.5 never reached npm); 2026-06 and 2026-10 fix trains add `server.fs` bypasses and five bundled `launch-editor` advisories (Windows command injection, NTLM leak)
 - [[npm/ejs]] — server-side templating engine · advisory mapped · historical renderFile/input-validation bugs plus later SSTI and prototype-pollution hardening
 - [[npm/elliptic]] — JavaScript elliptic-curve crypto library · advisory mapped · signature malleability, ECDH validation, ECDSA private-key extraction, and one currently unfixed deterministic-`k` advisory
-- [[npm/node-forge]] — JavaScript cryptography / PKI toolkit · advisory mapped · signature-verification, certificate-chain, ASN.1 parser, BigInteger DoS, URL parsing, and prototype-pollution history through 1.4.0
+- [[npm/node-forge]] — JavaScript cryptography / PKI toolkit · advisory mapped · 36 advisories: signature-verification, certificate-chain, ASN.1 parser, BigInteger DoS, URL parsing, and prototype-pollution history; 22 records from 2026-10-30 to 2026-12-01 (8 High) fixed in 1.4.1 / 1.4.3 / 1.4.4; 1.4.4 clears all
 - [[npm/express]] — core web framework · advisory mapped · public package history plus a deeper 2026 source review
 - [[npm/express-session]] — session middleware · baseline stub · high-usage package with cautious public-source baseline and deployment-boundary notes
 - [[npm/follow-redirects]] — redirect-following HTTP helper · advisory mapped · repeated redirect credential / header leakage history
