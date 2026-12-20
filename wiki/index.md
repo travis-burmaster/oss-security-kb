@@ -1,6 +1,6 @@
 # OSS Security KB — Master Index
 
-*336 tracked pages across 9 ecosystems. Last updated: 2026-12-19.*
+*336 tracked pages across 9 ecosystems. Last updated: 2026-12-20.*
 
 ## npm (97)
 
@@ -36,7 +36,7 @@
 - [[npm/date-fns]] — date library · advisory mapped · prototype-pollution issue fixed in 1.30.1 and 2.28.0
 - [[npm/ua-parser-js]] — user-agent parser · advisory mapped · supply-chain compromise (malicious publish, Oct 2021) and ReDoS history
 - [[npm/node-fetch]] — Fetch API for Node.js · advisory mapped · SSRF (host header injection), timeout / abort-signal DoS history
-- [[npm/node-forge]] — cryptography library · advisory mapped · RSA PKCS#1 padding oracle, XSS in util.setPath, and URL parsing confusion history through 1.3.1
+- [[npm/node-forge]] — cryptography library · advisory mapped · 36 advisories; 22 late-2026 records (8 High: RSA PKCS#1 v1.5 forgery, X.509 basicConstraints spoofing, PKCS#12 zero-iteration MAC forgery, TLS / PEM DoS); 1.4.4 clears all
 - [[npm/got]] — HTTP client · advisory mapped · SSRF (redirect open redirect) and prototype-pollution gadget history
 - [[npm/superagent]] — HTTP client · advisory mapped · zip-slip path traversal and prototype-pollution history
 - [[npm/request]] — (deprecated) HTTP client · advisory mapped · SSRF / redirect / cookie-domain history; unmaintained
@@ -141,7 +141,7 @@
 - [[rust/curve25519-dalek]] — Curve25519 group operations · advisory mapped · LLVM timing side-channel
 - [[rust/nix]] — POSIX/Unix bindings · advisory mapped · getgrouplist heap overflow
 - [[rust/zerocopy]] — zero-copy memory · advisory mapped · RUSTSEC-2023-0074 Ref unsoundness
-- [[rust/tar]] — tar archive · advisory mapped · 4 advisories symlink/path-traversal
+- [[rust/tar]] — tar archive · advisory mapped · 5 advisories symlink/path-traversal and PAX parser differentials; 0.4.46 clears all
 - [[rust/zip]] — ZIP archive · advisory mapped · RUSTSEC-2025-0168 symlink path traversal
 - [[rust/wasmtime]] — WebAssembly runtime · advisory mapped · 16 advisories Cranelift miscompilation, UAF
 - [[rust/tracing]] — structured logging · advisory mapped · RUSTSEC-2023-0078 UAF in Instrumented
