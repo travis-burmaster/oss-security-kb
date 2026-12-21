@@ -77,7 +77,7 @@
 - [[npm/postcss]] — CSS parser / transform foundation · advisory mapped · source-map ReDoS pair plus 2023 carriage-return parsing integrity bug
 - [[npm/qs]] — query-string parser · advisory mapped · prototype-pollution and parser-limit bypass history
 - [[npm/semver]] — version parsing infrastructure · audit ingested · ReDoS hardening reviewed; CVE-2026-137201 range-parsing ReDoS added 2026-12-16 (fixed 7.8.6 / 6.3.2 / 5.7.3)
-- [[npm/dompurify]] — HTML sanitizer · advisory mapped · dense mutation-XSS / configuration-bypass history plus recent 3.3.2 and 3.4.0 hardening releases
+- [[npm/dompurify]] — HTML sanitizer · advisory mapped · 37 advisories: mutation-XSS / configuration-bypass history plus the 2026-06 to 2026-12 `IN_PLACE`, `SAFE_FOR_TEMPLATES` and hook-state batch (2 High); 3.5.0 clears all with a listed fix, no 2.x fixes after 2.5.9
 - [[npm/sanitize-html]] — HTML sanitizer · advisory mapped · repeated XSS / sanitization-bypass, input-validation, ReDoS, and information-exposure fixes through 2.17.3
 - [[npm/shell-quote]] — shell-escaping helper · advisory mapped · two published command-injection fixes with the later regex hardening in 1.7.3
 - [[npm/tmp]] — temporary-file helper · advisory mapped · symlink-based temp-path boundary bypass fixed in 0.2.4
