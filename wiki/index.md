@@ -1,6 +1,6 @@
 # OSS Security KB — Master Index
 
-*336 tracked pages across 9 ecosystems. Last updated: 2026-12-20.*
+*336 tracked pages across 9 ecosystems. Last updated: 2026-12-21.*
 
 ## npm (97)
 
@@ -195,7 +195,7 @@
 - [[python/lxml]] — high-usage XML/HTML parser and libxml2 binding · advisory mapped · HTML-cleaner XSS bypasses plus parser DoS / XXE history through 6.1.0
 - [[python/bleach]] — HTML sanitization library · advisory mapped · URI-scheme bypass, mutation-XSS allowlist pitfalls, and style-attribute ReDoS history through 3.3.0
 - [[python/python-jose]] — JOSE / JWT implementation · advisory mapped · HMAC timing, ECDSA key algorithm-confusion, and compressed-JWE DoS history through 3.4.0
-- [[python/pyjwt]] — JWT implementation · advisory mapped · key-confusion, issuer partial-match, and JOSE `crit` header verification-boundary history through 2.12.0
+- [[python/pyjwt]] — JWT implementation · advisory mapped · 24 advisories: key-confusion (Critical CVE-2026-102268 PEM-guard bypass and six more HMAC key-confusion / empty-key forgeries in 2026), `PyJWKClient` SSRF / redirect / refetch DoS, issuer partial-match and `crit` header history; 2.15.0 clears all
 - [[python/django]] — dominant Python web framework · advisory mapped · every 2026 security release through 2026-12-02 (5.2.20 / 6.0.11 / 6.1.4; 7 CVEs incl. 2 high) plus SQL-injection, ASGI, upload-limit and cache history
 - [[python/django-cms]] — Django-based CMS · advisory mapped · 21 advisories 2015-2026 (4 High) incl. 11 published 2026-12-08 / 12-09: delegated-admin superuser takeover, plugin copy / paste and page-tree authorization bypasses, editor-to-admin stored XSS; fixed 5.0.13 / 5.1.3 except one multi-site cache leak with no release
 - [[python/pillow]] — Python Imaging Library fork · advisory mapped · 72 advisories: image decoder / encoder memory corruption, decompression-bomb bypasses and parser DoS through the 13.0.0 batch of 43 (5 Critical incl. EPS Ghostscript argument injection); only 13.0.0 clears all
