@@ -1,6 +1,6 @@
 # OSS Security KB — Master Index
 
-*336 tracked pages across 9 ecosystems. Last updated: 2026-12-21.*
+*336 tracked pages across 9 ecosystems. Last updated: 2026-12-22.*
 
 ## npm (97)
 
@@ -198,7 +198,7 @@
 - [[python/pyjwt]] — JWT implementation · advisory mapped · 24 advisories: key-confusion (Critical CVE-2026-102268 PEM-guard bypass and six more HMAC key-confusion / empty-key forgeries in 2026), `PyJWKClient` SSRF / redirect / refetch DoS, issuer partial-match and `crit` header history; 2.15.0 clears all
 - [[python/django]] — dominant Python web framework · advisory mapped · every 2026 security release through 2026-12-02 (5.2.20 / 6.0.11 / 6.1.4; 7 CVEs incl. 2 high) plus SQL-injection, ASGI, upload-limit and cache history
 - [[python/django-cms]] — Django-based CMS · advisory mapped · 21 advisories 2015-2026 (4 High) incl. 11 published 2026-12-08 / 12-09: delegated-admin superuser takeover, plugin copy / paste and page-tree authorization bypasses, editor-to-admin stored XSS; fixed 5.0.13 / 5.1.3 except one multi-site cache leak with no release
-- [[python/pillow]] — Python Imaging Library fork · advisory mapped · 72 advisories: image decoder / encoder memory corruption, decompression-bomb bypasses and parser DoS through the 13.0.0 batch of 43 (5 Critical incl. EPS Ghostscript argument injection); only 13.0.0 clears all
+- [[python/pillow]] — Python Imaging Library fork · advisory mapped · 73 advisories: image decoder / encoder memory corruption, decompression-bomb bypasses and parser DoS through the 13.0.0 batch of 43 (5 Critical incl. EPS Ghostscript argument injection); 13.0.0 clears all but CVE-2026-137940 (ImageMath SIGFPE, Moderate), which has no fixed release yet
 - [[python/pip]] — Python package installer · advisory mapped · archive-extraction, VCS reference, installer import-order, and legacy transport / temp-dir security history through 26.1
 - [[python/setuptools]] — Python packaging/build backend toolkit · advisory mapped · package-index transport, parsing, command-execution, and download path-traversal history through 78.1.1
 - [[python/requests]] — dominant Python HTTP client · advisory mapped · credential, redirect, proxy, and TLS-boundary history
@@ -219,7 +219,7 @@
 - [[python/pydantic]] — Python data-validation library · advisory mapped · compact DoS history in date / datetime and email-validation boundaries
 - [[python/celery]] — distributed task queue · advisory mapped · result-backend metadata command-injection and legacy worker privilege-dropping history
 - [[python/twisted]] — event-driven networking framework · advisory mapped · HTTP parser/request-smuggling, TLS validation, redirect/header exposure, and SSH/DNS/HTTP2 DoS history through CVE-2026-42304
-- [[python/tornado]] — Python web framework and async networking library · advisory mapped · HTTP request-smuggling, cookie / multipart DoS, CRLF / cookie-attribute injection, and legacy XSRF side-channel history through 6.5.5
+- [[python/tornado]] — Python web framework and async networking library · advisory mapped · HTTP request-smuggling, cookie / multipart DoS, CRLF / cookie-attribute injection, and legacy XSRF side-channel history; 28 advisories incl. 17 records from 2026-06 to 2026-11 (7 High: client credential forwarding, gzip bombs, StaticFileHandler symlink traversal, event-loop DoS); 6.6.1 clears all
 
 ## Go (39)
 
@@ -256,7 +256,7 @@
 - [[go/github.com/grafana/grafana]] — Grafana observability and dashboard server · advisory mapped (partial) · 3 CISA KEV entries incl. CVE-2025-4123 XSS / open redirect / SSRF (**KEV 2026-12-16**), plus 10 GitHub-reviewed 2026 records; CHANGELOG names 56 CVE-2026 IDs, most unmapped
 - [[go/github.com/hashicorp/go-getter]] — HashiCorp file-download library (Terraform/Nomad/OpenTofu) · advisory mapped · 10 GHSA advisories 2022–2026: credential logging, command injection, path traversal/symlink, decompression bomb, git argument injection, and git config code execution
 - [[go/github.com/go-git/go-git]] — pure-Go Git implementation · advisory mapped · 6 advisories 2023–2026: path traversal RCE (CVE-2023-49569 Critical), argument injection RCE (CVE-2025-21613 Critical), commit signature bypass, and DoS cluster
-- [[go/github.com/moby/moby]] — Moby / Docker Engine container runtime · advisory mapped · 21 advisories 2021–2026 including Swarm encrypted overlay cluster, AuthZ plugin bypass regression (CVE-2024-41110 Critical CVSS 9.9), and 2026 docker-cp race-condition cluster
+- [[go/github.com/moby/moby]] — Moby / Docker Engine container runtime · advisory mapped · 23 advisories 2021–2026 including Swarm encrypted overlay cluster, AuthZ plugin bypass regression (CVE-2024-41110 Critical CVSS 9.9), and 2026 docker-cp race-condition cluster; Dec 2026: insecure-registry DNS fallback (CVE-2026-92543 High) and Swarm overlay frame injection (CVE-2026-92542), fixed Docker Engine 29.8.2
 - [[go/github.com/nats-io/nats-server]] — NATS high-performance messaging server · advisory mapped · 24 advisories 2019–2026 including Critical CVSS 9.8 directory traversal (CVE-2022-28357), Critical CVSS 9.1 JetStream cross-account admin (CVE-2025-30215), and March 2026 batch
 - [[go/github.com/quic-go/quic-go]] — dominant pure-Go QUIC and HTTP/3 implementation · advisory mapped · 8 advisories 2023–2026 including handshake nil-ptr pair, PATH_CHALLENGE memory exhaustion, and QPACK field-expansion memory exhaustion pair
 - [[go/github.com/pion/dtls]] — pure-Go DTLS 1.2 (Pion WebRTC transport) · advisory mapped · 14 advisories incl. 2026-11/12 batch of 6 (2 Critical auth bypass / impersonation); fixed v3.1.13 / v3.1.14 / v4.0.0-rc.6; v2 has no fixes
