@@ -11,6 +11,7 @@
 
 | Date | Auditor | Scope | Methodology | Findings | Source |
 |------|---------|-------|-------------|----------|--------|
+| 2026-12-22 | Claude Code advisory-review pass | GitHub-reviewed records published after 2026-12-15 | manual mapping of GHSA records and upstream Pillow advisories | 1 added: CVE-2026-137940 (Moderate), no fixed release yet | https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9 |
 | 2026-12-15 | Claude Code advisory-review pass | 2026 GitHub-reviewed advisories not yet on this page | manual mapping of GHSA records and upstream Pillow advisories | 57 added: 1 fixed in 12.2.0, 13 fixed in 12.3.0 (2026-07-20 batch), 43 fixed in 13.0.0 (2026-10-20 to 2026-11-12); 5 Critical, 34 High, 18 Moderate | https://github.com/python-pillow/Pillow/security/advisories |
 | 2026-05-08 | OpenClaw recurring review | package advisory history | manual | 66 unique-ish public Pillow vulnerability records normalized from 118 OSV rows, including duplicate GHSA / PYSEC / Bitnami aliases and OSS-Fuzz records; representative high-signal records mapped below | https://osv.dev/list?ecosystem=PyPI&q=pillow |
 
@@ -18,6 +19,7 @@
 
 | CVE / Issue | Severity | Description | Fixed in | Source |
 |-------------|----------|-------------|----------|--------|
+| CVE-2026-137940 / GHSA-rr9w-vmjp-9cg9 | Moderate | `ImageMath` integer divide and modulo (`DIV_I` / `MOD_I` in `src/_imagingmath.c`) check only for a zero divisor, so `INT32_MIN / -1` or `INT32_MIN % -1` raises a hardware divide exception (SIGFPE) and kills the process. A crafted TIFF (`SampleFormat=2`, `BitsPerSample=32`) yields a mode-`I` image holding `INT32_MIN`; exploitation needs the application to run an ImageMath divide or modulo with a `-1` operand (CWE-190, CVSS 4.0 AV:L/AC:H/AT:P/UI:P/VA:H). GitHub lists 13.0.0 as last affected; GHSA published 2026-12-22. The earlier GHSA-fmhg-jj2c-g77v was withdrawn as its duplicate. | No release yet (fix merged in python-pillow/Pillow PR #10641, commit f1d7ae1; latest PyPI release 13.0.0) | https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9 |
 | CVE-2026-112393 / GHSA-332p-7hrc-92wf | Critical | Heap buffer overflow in _tiffWriteProc when saving TIFF to BytesIO. Affects 2.0.0 and later; GHSA published 2026-10-21. | 13.0.0 | https://github.com/python-pillow/Pillow/security/advisories/GHSA-332p-7hrc-92wf |
 | CVE-2026-112398 / GHSA-5x8w-8jj5-q52h | Critical | Heap buffer overflow in FlashPix (FPX) JPEG decoding leads to code execution. GHSA published 2026-10-23. | 13.0.0 | https://github.com/python-pillow/Pillow/security/advisories/GHSA-5x8w-8jj5-q52h |
 | CVE-2026-112403 / GHSA-8g5g-8vmr-9782 | Critical | Heap buffer overflow in ImagingJpegDecode. GHSA published 2026-10-20. | 13.0.0 | https://github.com/python-pillow/Pillow/security/advisories/GHSA-8g5g-8vmr-9782 |
@@ -100,6 +102,7 @@
 - Recurrent bug classes are image-format memory corruption, integer-overflow-derived bounds mistakes, decompression / allocation denial of service, and historically dangerous helper APIs such as `ImageMath.eval` and temporary-file / external-helper paths.
 - Recent 2025-2026 advisories show active maintenance and coordinated GitHub Security Advisory use, but they also show that new decoder / encoder features can introduce fresh C-memory-safety issues.
 - 2026-12-15 update: GitHub published 57 more reviewed Pillow advisories between 2026-05-04 and 2026-11-12. 13 shipped with 12.3.0 (released 2026-07-01, advisories public 2026-07-20): decompression-bomb check bypasses in font loaders (BDF, PCF, `FontFile.compile`), GD and PDF streams, heap writes in `Image.paste()` / `crop()`, `RankFilter` and `ImageCmsTransform.apply()`, and a `WindowsViewer` command injection. 43 shipped with 13.0.0 (released 2026-10-16, advisories public 2026-10-20 onward), including 5 Critical: a TIFF-to-`BytesIO` heap overflow (CVE-2026-112393), FlashPix JPEG and `ImagingJpegDecode` heap overflows (CVE-2026-112398, CVE-2026-112403), stale native storage reuse in multi-frame loaders (CVE-2026-96639) and Ghostscript argument injection in EPS handling (CVE-2026-112900). GHSA-78g4-xqwv-q3g8 (no CVE) covers the bundled libopenjp2 2.5.4 shipped in wheels from 11.1.0. 13.0.0 is the only release that clears every mapped advisory; there are no 12.x backports for the 13.0.0 batch. None of the records is on the CISA KEV catalog (2026.12.11).
+- 2026-12-22 update: CVE-2026-137940 (GHSA-rr9w-vmjp-9cg9, Moderate) is an `ImageMath` integer divide / modulo crash (SIGFPE on `INT32_MIN / -1`) reachable from a crafted signed 32-bit TIFF. The fix is merged upstream but no release contains it yet; 13.0.0 is the latest release and is listed as last affected. Applications that run `ImageMath` divide or modulo on untrusted mode-`I` images should guard the `-1` operand case until the next release. Not on CISA KEV (2026.12.18).
 - With Ghostscript installed, EPS input remains a high-risk path (CVE-2026-112900, CVE-2026-112899). Services that do not need EPS, PDF, FPX or TIFF should exclude them with `Image.open(..., formats=...)`.
 - For services processing untrusted uploads, version freshness is necessary but not sufficient. Restrict accepted formats with `Image.open(..., formats=...)`, enforce file-size / pixel-count / CPU / memory limits outside Pillow, and isolate image processing where feasible.
 
@@ -109,6 +112,8 @@
 - Web applications that accept uploads should also review their framework upload limits and storage paths; Pillow advisories often become exploitable only when upstream request handling allows large or attacker-controlled image bodies.
 
 ## Open Questions
+
+- Which release ships the CVE-2026-137940 fix (PR #10641)? Update the Fixed in column once it is on PyPI.
 
 - Should the KB split Pillow's advisory history into a dedicated parser-family page covering image decoders, external libraries, and upload isolation patterns?
 - Which downstream packages make Pillow reachable on attacker-controlled input by default and deserve cross-links from this page?
@@ -122,4 +127,4 @@
 - [[python/index]]
 
 ---
-*Last updated: 2026-12-15 | Sources: 57 2026 GitHub-reviewed advisory records (github/advisory-database) and their upstream Pillow advisories, PyPI release metadata, CISA KEV catalog 2026.12.11, plus the 2026-05-08 sources: OSV package query and vulnerability details, GitHub Advisory Database records, public CVE / NVD records, upstream Pillow GitHub Security Advisories, Pillow release notes, and local proxy synthesis used as a drafting aid only after manual evidence review.*
+*Last updated: 2026-12-22 | Sources: GHSA-rr9w-vmjp-9cg9 (and withdrawn duplicate GHSA-fmhg-jj2c-g77v), PyPI JSON 2026-12-22, CISA KEV 2026.12.18; 57 2026 GitHub-reviewed advisory records (github/advisory-database) and their upstream Pillow advisories, PyPI release metadata, CISA KEV catalog 2026.12.11, plus the 2026-05-08 sources: OSV package query and vulnerability details, GitHub Advisory Database records, public CVE / NVD records, upstream Pillow GitHub Security Advisories, Pillow release notes, and local proxy synthesis used as a drafting aid only after manual evidence review.*
