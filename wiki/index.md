@@ -1,10 +1,11 @@
 # OSS Security KB — Master Index
 
-*336 tracked pages across 9 ecosystems. Last updated: 2026-12-22.*
+*337 tracked pages across 9 ecosystems. Last updated: 2026-12-25.*
 
-## npm (97)
+## npm (98)
 
-- [[npm/axios]] — axios HTTP client · advisory mapped · 57 advisories: SSRF / NO_PROXY bypasses, proxy credential leaks, prototype-pollution gadget chains and DoS through the 2026-09-30 batch (fixed 1.20.0 / 0.34.0), plus the 2026 supply-chain compromise
+- [[npm/axios]] — axios HTTP client · advisory mapped · 59 advisories: SSRF / NO_PROXY bypasses, proxy credential leaks, prototype-pollution gadget chains and DoS through the 2026-12-22 batch (fixed 1.22.0 / 0.36.0), plus the 2026 supply-chain compromise
+- [[npm/domutils]] — DOM traversal for htmlparser2 / css-select / cheerio · advisory mapped · 6 DoS advisories published 2026-12-22 (2 High), fixed only in 4.1.0; no 3.x fix
 - [[npm/ajv]] — JSON Schema validator · advisory mapped · prototype-pollution and `$data` / pattern ReDoS history across 6.x and 8.x
 - [[npm/async]] — async control-flow utility · advisory mapped · prototype-pollution issue fixed in 2.6.4 and 3.2.2
 - [[npm/graphql]] — GraphQL reference implementation · advisory mapped · 2023 overlapping-fields resource-exhaustion / DoS fixed in 16.8.1

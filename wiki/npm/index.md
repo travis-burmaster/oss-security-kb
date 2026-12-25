@@ -2,7 +2,8 @@
 
 ## Advisory-Mapped / Audited Pages
 - [[npm/merge]] — object merge utility · advisory mapped · two high-severity prototype-pollution advisories (CVE-2018-16469, CVE-2020-28499) fixed in 1.2.1 and 2.1.1
-- [[npm/axios]] — widely used HTTP client · advisory mapped · 57 advisories: SSRF / NO_PROXY bypasses, proxy credential leaks, prototype-pollution gadget chains and DoS through the 2026-09-30 batch (fixed 1.20.0 / 0.34.0), plus the 2026 supply-chain compromise
+- [[npm/axios]] — widely used HTTP client · advisory mapped · 59 advisories: SSRF / NO_PROXY bypasses, proxy credential leaks, prototype-pollution gadget chains and DoS through the 2026-12-22 batch (fixed 1.22.0 / 0.36.0), plus the 2026 supply-chain compromise
+- [[npm/domutils]] — DOM traversal for htmlparser2 / css-select / cheerio · advisory mapped · 6 DoS advisories published 2026-12-22 (2 High), fixed only in 4.1.0; no 3.x fix
 - [[npm/ajv]] — JSON Schema validator · advisory mapped · prototype-pollution and `$data` / pattern ReDoS history across 6.x and 8.x
 - [[npm/async]] — async control-flow utility · advisory mapped · prototype-pollution issue fixed in 2.6.4 and 3.2.2
 - [[npm/graphql]] — GraphQL reference implementation · advisory mapped · 2023 overlapping-fields resource-exhaustion / DoS fixed in 16.8.1
@@ -78,7 +79,7 @@
 - [[npm/qs]] — query-string parser · advisory mapped · prototype-pollution and parser-limit bypass history
 - [[npm/semver]] — version parsing infrastructure · audit ingested · ReDoS hardening reviewed; CVE-2026-137201 range-parsing ReDoS added 2026-12-16 (fixed 7.8.6 / 6.3.2 / 5.7.3)
 - [[npm/dompurify]] — HTML sanitizer · advisory mapped · 37 advisories: mutation-XSS / configuration-bypass history plus the 2026-06 to 2026-12 `IN_PLACE`, `SAFE_FOR_TEMPLATES` and hook-state batch (2 High); 3.5.0 clears all with a listed fix, no 2.x fixes after 2.5.9
-- [[npm/sanitize-html]] — HTML sanitizer · advisory mapped · repeated XSS / sanitization-bypass, input-validation, ReDoS, and information-exposure fixes through 2.17.3
+- [[npm/sanitize-html]] — HTML sanitizer · advisory mapped · 18 advisories: repeated XSS / sanitizer-bypass fixes (incl. Critical default-config CVE-2026-44990), ReDoS and recursion DoS; 2.18.2 clears all
 - [[npm/shell-quote]] — shell-escaping helper · advisory mapped · two published command-injection fixes with the later regex hardening in 1.7.3
 - [[npm/tmp]] — temporary-file helper · advisory mapped · symlink-based temp-path boundary bypass fixed in 0.2.4
 - [[npm/cookie]] — cookie parser/serializer · advisory mapped · strict serialize validation, parse-side minimal by design
