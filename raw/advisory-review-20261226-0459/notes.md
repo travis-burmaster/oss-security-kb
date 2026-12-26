@@ -1,0 +1,95 @@
+# Advisory review 2026-12-26 (nightly pass)
+
+Target: rust/wasmtime (priority b, stale-page backlog leader). No new KEV entries since 2026.12.23 and no GitHub-reviewed records published 2026-12-23 to 12-26 for KB packages (new records: @novu/application-generic, wsgidav, @line/liff).
+
+## Sources consulted
+- https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json (catalog 2026.12.23; no wasmtime / Bytecode Alliance entry)
+- github/advisory-database sparse clone (git clone --depth 1 --filter=blob:none --sparse), HEAD dated 2026-12-26 03:36 UTC; advisories/github-reviewed/2021-2026 scanned for crates.io `wasmtime`
+- rustsec/advisory-db shallow clone: https://github.com/rustsec/advisory-db/tree/main/crates/wasmtime (94 RustSec IDs; 3 duplicate pairs merged)
+- https://crates.io/api/v1/crates/wasmtime (max_stable 52.0.1; recent_downloads 16,494,473 over 90 days; total 53,892,925)
+- https://crates.io/api/v1/crates/wasmtime/versions?per_page=100&sort=semver (and seek page 2): latest per line 52.0.1 (2026-12-22), 51.0.2, 50.0.5, 48.0.12 (2026-12-17), 49.0.7 (2026-11-19), 47.0.4 / 46.0.3 (2026-08-20), 36.0.25 (2026-12-17), 24.0.13 (2026-08-20)
+- Per-advisory upstream links (cited in page, not fetched: github.com advisory HTML is blocked): https://github.com/bytecodealliance/wasmtime/security/advisories/<GHSA-id>
+- RustSec pages cited as https://rustsec.org/advisories/<id>.html (content taken from the advisory-db clone)
+
+## Method notes
+- Severity: GitHub-reviewed rating where present (41 rows). For the other 50 rows (42 with a vector), the qualitative band was computed from the RustSec `cvss` vector with the `cvss` Python package (v3.1 and v4.0 base scores); 8 rows have no vector and are marked "Not rated".
+- Fix floors checked programmatically against RustSec patched/unaffected ranges: 52.0.1, 51.0.2, 50.0.5, 48.0.12 and 36.0.25 are affected by none of the 91 advisories; 49.0.7 by 17; 47.0.4 by 46.
+- GitHub ranges start several Winch records at 25.0.0, while RustSec records no unaffected range; left as an open question for 24.x.
+- Severity corrections from the 2026-07-25 page to GitHub's ratings: RUSTSEC-2021-0110, -2022-0096, -2022-0076, -2022-0100 (High to Moderate); RUSTSEC-2026-0085 and -0089 (High to Moderate); RUSTSEC-2026-0087 (Low to Moderate). CVE-2022-31169 moved from the RUSTSEC-2022-0096 row to its own advisory (RUSTSEC-2022-0101). RUSTSEC-2025-0046 now carries CVE-2025-53901.
+
+## Advisories added (74 advisories, 75 RustSec IDs; RUSTSEC-2022-0098 duplicates RUSTSEC-2022-0075)
+- RUSTSEC-2022-0075 CVE-2022-39393, GHSA-wh6w-3828-g9qf - Bug in pooling instance allocator
+- RUSTSEC-2022-0098 CVE-2022-39393, GHSA-wh6w-3828-g9qf - Data leakage between instances in the pooling allocator
+- RUSTSEC-2022-0101 CVE-2022-31169, GHSA-7f6x-jwh5-m9r4 - Miscompilation of constant values in division on AArch64
+- RUSTSEC-2023-0091 CVE-2023-41880, GHSA-gw5p-q8mj-p7gh - Miscompilation of wasm `i64x2.shr_s` instruction with constant input on x86\_64
+- RUSTSEC-2023-0092 CVE-2023-30624, GHSA-ch89-5g45-qwc7 - Undefined Behavior in Rust runtime functions
+- RUSTSEC-2024-0438 CVE-2024-51745, GHSA-c2f5-jxjv-2hh8 - Wasmtime doesn't fully sandbox all the Windows device filenames
+- RUSTSEC-2024-0440 CVE-2024-47763, GHSA-q8hx-mm92-4wvg - Runtime crash when combining tail calls with stack traces
+- RUSTSEC-2024-0441 CVE-2024-30266, GHSA-75hq-h6g9-h4q5 - Panic when using a dropped extenref-typed element segment
+- RUSTSEC-2025-0112 CVE-2025-62711, GHSA-4h67-722j-5pmc - Possible host crash with host-to-wasm component intrinsics
+- RUSTSEC-2026-0006 CVE-2026-24116, GHSA-vc8c-j3xm-xj73 - Wasmtime segfault or unused out-of-sandbox load with `f64.copysign` operator on x86-64 
+- RUSTSEC-2026-0021 CVE-2026-27572, GHSA-243v-98vx-264h - Panic adding excessive fields to a `wasi:http/types.fields` instance
+- RUSTSEC-2026-0022 CVE-2026-27195, GHSA-xjhv-v822-pf94 - Panic when dropping a `[Typed]Func::call_async` future
+- RUSTSEC-2026-0086 CVE-2026-34945, GHSA-m9w2-8782-2946 - Host data leakage with 64-bit tables and Winch
+- RUSTSEC-2026-0090 CVE-2026-34983, GHSA-hfr4-7c6c-48w2 - Use-after-free bug after cloning `wasmtime::Linker`
+- RUSTSEC-2026-0091 CVE-2026-35195, GHSA-394w-hwhg-8vgm - Out-of-bounds write or crash when transcoding component model strings
+- RUSTSEC-2026-0092 CVE-2026-34942, GHSA-jxhv-7h78-9775 - Panic when transcoding misaligned component model UTF-16 strings
+- RUSTSEC-2026-0093 CVE-2026-34941, GHSA-hx6p-xpx3-jvvv - Heap OOB read in component model UTF-16 to latin1+utf16 string transcoding
+- RUSTSEC-2026-0094 CVE-2026-35186, GHSA-f984-pcp8-v2p7 - Improperly masked return value from `table.grow` with Winch compiler backend
+- RUSTSEC-2026-0095 CVE-2026-34987, GHSA-xx5w-cvp6-jv83 - Wasmtime with Winch compiler backend may allow a sandbox-escaping memory access
+- RUSTSEC-2026-0096 CVE-2026-34971, GHSA-jhxm-h53p-jm7w - Miscompiled guest heap access enables sandbox escape on aarch64 Cranelift
+- RUSTSEC-2026-0114 CVE-2026-44216, GHSA-p8xm-42r7-89xg - Panic when allocating a table exceeding the size of the host's address space
+- RUSTSEC-2026-0222 CVE-2026-115393, GHSA-hgjw-h833-99q9 - Stores can mix up type indices between engines
+- RUSTSEC-2026-0223 CVE-2026-104855, GHSA-2hw9-mc66-jc2q - Preemption and traps during bulk operations enable breaking internal VM state
+- RUSTSEC-2026-0268 CVE-2026-115391, GHSA-x84v-gj2h-g759 - Guest controlled-size host heap allocation through WASIp3 streams
+- RUSTSEC-2026-0269 CVE-2026-115392, GHSA-vqjp-4c8c-hfgg - Filesystem sandbox escape when paths or symlinks contain trailing slashes
+- RUSTSEC-2026-0315 CVE-2026-115390, GHSA-m63x-6p34-q65x - `call_ref` and exception `catch` can drop some fuel accounting, leading to exponential fuel amplification
+- RUSTSEC-2026-0316 CVE-2026-115389, GHSA-jqpg-j7w6-42pr - Dynamic record lifting can allocate beyond the hostcall fuel limit
+- RUSTSEC-2026-0325 CVE-2026-115383, GHSA-cfhf-m2cr-62wj - Mis-typed WebAssembly tag imports can lead to GC heap corruption
+- RUSTSEC-2026-0326 CVE-2026-115379, GHSA-hw8m-q44c-ggrf - Rooting for GC values live across `try_call` may be missing, causing GC heap corruption
+- RUSTSEC-2026-0327 CVE-2026-115384, GHSA-32h6-97mm-8q3c - Wasmtime component async-lifted callback result count is unvalidated, causing a native stack buffer overflow
+- RUSTSEC-2026-0353 CVE-2026-119139, GHSA-m6w2-jwq2-cv2c - Panic when invoking an async-lifted function via `call`
+- RUSTSEC-2026-0354 CVE-2026-119142, GHSA-3r89-v5mq-j5xf - Host panic when component `call_async` is cancelled under some conditions
+- RUSTSEC-2026-0355 CVE-2026-119135, GHSA-63h4-6cx9-pjfj - Panic viewing component model stream or future as the wrong type
+- RUSTSEC-2026-0356 CVE-2026-119141, GHSA-7v24-42x9-pxf7 - Panic on erroneous call-to-host from guest realloc call
+- RUSTSEC-2026-0357 CVE-2026-119143, GHSA-93g3-36p8-x2gc - Out-of-bounds zero-length stream writes can panic
+- RUSTSEC-2026-0358 CVE-2026-119140, GHSA-5hhx-4wrr-3j9g - Yielding in a component start function can lead to a host panic
+- RUSTSEC-2026-0359 CVE-2026-119137, GHSA-wjc8-633q-pwxr - Stack overflow dropping a long chain of recursive types
+- RUSTSEC-2026-0360 CVE-2026-119132, GHSA-54p9-vhhq-8f7q - Overlapping string transcode in a fused adapter can panic
+- RUSTSEC-2026-0361 CVE-2026-119138, GHSA-hmwq-g22x-qjw5 - Panic when pending calls are run after a trap
+- RUSTSEC-2026-0362 CVE-2026-119136, GHSA-vcg5-q8m5-8379 - Wasmtime may not properly enforce async-entrypoint requirement
+- RUSTSEC-2026-0363 CVE-2026-119134, GHSA-q554-3cjc-rx7p - Component-model handle tables are capped only per instance and charged to no limit
+- RUSTSEC-2026-0364 CVE-2026-119133, GHSA-p79w-pv2r-29qp - Exception tags can cause host data structures to be unaligned
+- RUSTSEC-2026-0378 CVE-2026-115892, GHSA-9pvw-hwfg-92h5 - Panic lowering a host-created component model stream into a guest that expects a different payload type
+- RUSTSEC-2026-0379 CVE-2026-115893, GHSA-mghf-wjfp-p5xm - Cranelift backend on aarch64 can jump to incorrect target on large Wasm `br_table` instruction
+- RUSTSEC-2026-0380 CVE-2026-115889, GHSA-897f-g5gm-fmxm - Bit-packing in Cranelift compiler causes silent overflow and miscompilation
+- RUSTSEC-2026-0422 CVE-2026-126408, GHSA-3982-jqvv-277m - Typed functions with `i31` or `nullref` arguments may panic due to insufficient type-check
+- RUSTSEC-2026-0423 CVE-2026-126409, GHSA-qw58-7h65-crq2 - Cross-engine type confusion with host-created struct-types-with-supertypes
+- RUSTSEC-2026-0424 GHSA-6fr9-xmw9-5352 - Unchecked memory usage in transferring borrowed resources between components
+- RUSTSEC-2026-0566 GHSA-5m8g-xhq4-4h93 - wasmtime-wasi: Unbounded host memory growth via empty writes to `AsyncWriteStream`
+- RUSTSEC-2026-0567 GHSA-2674-w29h-wqvj - Abort in Wasmtime builds without the `threads` cargo feature
+- RUSTSEC-2026-0568 GHSA-43j2-gcp4-m22g - Stale GC heap base pointer in compiled code lets a Wasm guest abort the host process
+- RUSTSEC-2026-0569 GHSA-hj27-mpw9-ff4c - Panic in `Caller::get_module_export` when a host function isn't called from WebAssembly
+- RUSTSEC-2026-0570 GHSA-rc4p-x33f-vpr2 - Abort in Wasmtime builds without the `gc` cargo feature
+- RUSTSEC-2026-0571 GHSA-f8mm-ggr3-89wh - wasmtime-wasi-http: Empty Body Writes can result in Unbound Heap Usage with HTTP/2
+- RUSTSEC-2026-0572 GHSA-xrvr-8678-5wp8 - Panic when a component cancels a stream or future copy on the wrong end
+- RUSTSEC-2026-0573 GHSA-wvgq-g5hf-6gm6 - Process abort when a GC heap's reservation isn't a multiple of the page size
+- RUSTSEC-2026-0633 GHSA-m52w-cccm-qw7c - Memory corruption when a non-exported module from a component is instantiated
+- RUSTSEC-2026-0634 CVE-2026-147383, GHSA-grwg-pjfq-cww7 - Cranelift spillslot offsets wrap for very large function frames
+- RUSTSEC-2026-0635 GHSA-f3r3-8j58-f227 - Incorrect state on partial writes and cancellation can lead to a host-side panic
+- RUSTSEC-2026-0636 GHSA-3w86-2w25-m799 - Call hook error in table.grow: null in non-nullable table segfaults host
+- RUSTSEC-2026-0637 CVE-2026-147386, GHSA-wpp4-fx5c-2pjv - Cranelift: various jump offsets could overflow at extreme ends of ranges.
+- RUSTSEC-2026-0638 GHSA-pv4f-cfmc-gph7 - Fuel amplification: Cranelift LICM can cause execution time superlinear in fuel use
+- RUSTSEC-2026-0639 GHSA-2w65-gj86-pqc2 - Wasm bulk memory operations (`memory.copy`, `memory.fill`) lack Spectre guards
+- RUSTSEC-2026-0640 GHSA-5465-gf7f-ghgp - Invalid roots returned from struct/array downcasts on `OwnedRooted`/`ManuallyRooted`
+- RUSTSEC-2026-0641 GHSA-ww46-ggg6-p7m4 - Stale exit FP in resource.drop lets guest segfault host via call hooks
+- RUSTSEC-2026-0642 GHSA-6f38-8qp3-g7gf - Stale stack limit on cross-thread re-entry allows guest to overflow stack
+- RUSTSEC-2026-0643 GHSA-68w3-gjjh-vrrc - Guest can panic host after a host resource destructor swallows a trap
+- RUSTSEC-2026-0644 GHSA-2r66-xccj-ch65 - Guest-triggered host abort from component-model async internal errors
+- RUSTSEC-2026-0645 GHSA-52vg-7v39-w5jm - Dangling TLS store pointer when unknown async import stub drops a resource
+- RUSTSEC-2026-0646 GHSA-6gh3-x826-qmwh - Component self-instantiation with resources may lead to runtime panics
+- RUSTSEC-2026-0647 GHSA-5gh2-8r5m-vwxm - Panic from reusing subtask id from canceled task
+- RUSTSEC-2026-0648 GHSA-fc7q-w4mv-833p - Lists of zero-sized types consume no hostcall fuel; guest can stall host
+- RUSTSEC-2026-0691 GHSA-gcf4-4grr-pjg8 - Nested Wasm entry on an async fiber gets a fresh stack limit, guest can abort host
+- RUSTSEC-2026-0692 GHSA-pjcp-54pf-p75p - Winch: `table.copy`, `table.fill` and `table.init` desynchronise the native stack pointer, which can let a guest corrupt host memory
+- RUSTSEC-2026-0693 GHSA-2fwf-9c8x-wc25 - GC on another thread misses Wasm stack roots and corrupts GC heap leading to host panic

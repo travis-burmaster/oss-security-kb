@@ -1,6 +1,6 @@
 # OSS Security KB — Master Index
 
-*337 tracked pages across 9 ecosystems. Last updated: 2026-12-25.*
+*337 tracked pages across 9 ecosystems. Last updated: 2026-12-26.*
 
 ## npm (98)
 
@@ -144,7 +144,7 @@
 - [[rust/zerocopy]] — zero-copy memory · advisory mapped · RUSTSEC-2023-0074 Ref unsoundness
 - [[rust/tar]] — tar archive · advisory mapped · 5 advisories symlink/path-traversal and PAX parser differentials; 0.4.46 clears all
 - [[rust/zip]] — ZIP archive · advisory mapped · RUSTSEC-2025-0168 symlink path traversal
-- [[rust/wasmtime]] — WebAssembly runtime · advisory mapped · 16 advisories Cranelift miscompilation, UAF
+- [[rust/wasmtime]] — WebAssembly runtime · advisory mapped · 91 advisories incl. 7 Critical 2026 sandbox escapes; 52.0.1 / 36.0.25 clear all
 - [[rust/tracing]] — structured logging · advisory mapped · RUSTSEC-2023-0078 UAF in Instrumented
 - [[rust/base64]] — base64 encoding · advisory mapped · RUSTSEC-2017-0004 heap overflow
 - [[rust/lettre]] — email sending · advisory mapped · 3 advisories SMTP injection, TLS bypass
