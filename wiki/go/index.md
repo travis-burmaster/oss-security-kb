@@ -8,11 +8,11 @@
 - [[go/github.com/gorilla/websocket]] — foundational Go WebSocket implementation · advisory mapped · integer-overflow / read-limit bypass DoS fixed in 1.4.1
 - [[go/github.com/grafana/grafana]] — Grafana observability and dashboard server · advisory mapped (partial) · 3 CISA KEV entries incl. CVE-2025-4123 XSS / open redirect / SSRF (**KEV 2026-12-16**), plus 10 GitHub-reviewed 2026 records; CHANGELOG names 56 CVE-2026 IDs, most unmapped
 - [[go/github.com/gorilla/schema]] — Gorilla form decoder/encoder · advisory mapped · sparse slice index memory-exhaustion DoS fixed in 1.4.1
-- [[go/github.com/labstack/echo-v4]] — high-usage Go web framework line · advisory mapped · static-handler traversal and open-redirect history plus current support-policy context
+- [[go/github.com/labstack/echo-v4]] — high-usage Go web framework line · advisory mapped · 17 v4 advisories incl. Critical proxy WebSocket route-control bypass CVE-2026-118264 and 2026 static-path / forwarded-header flaws; 4.16.3 clears all; v4 bug fixes end 2026-12-31
 - [[go/github.com/go-chi/chi]] — widely used Go router · advisory mapped · `RedirectSlashes` open-redirect and incomplete-fix chain through 5.2.4
 - [[go/github.com/prometheus/client_golang]] — Prometheus Go instrumentation library · advisory mapped · promhttp method-label cardinality DoS fixed in 1.11.1
 - [[go/go.opentelemetry.io/otel]] — core OpenTelemetry-Go API / propagation module · advisory mapped · multi-value W3C baggage header allocation-amplification DoS fixed in 1.41.0
-- [[go/golang.org-x-crypto]] — foundational Go crypto module · advisory mapped · repeated SSH boundary flaws plus cryptobyte, autocert, and openpgp security history
+- [[go/golang.org-x-crypto]] — foundational Go crypto module · advisory mapped · 28 advisories incl. 13 2026 `ssh` / `ssh/agent` records (7 Critical) fixed in 0.52.0, plus cryptobyte, autocert, and openpgp history
 - [[go/golang.org-x-net]] — foundational Go networking module · advisory mapped · HTTP/2 DoS / request-smuggling, HTML rendering / parser, and proxy-boundary history through 2025
 - [[go/google.golang.org/grpc]] — core Go gRPC transport stack · advisory mapped · transport, metadata, and authz-sensitive surface
 - [[go/google.golang.org/protobuf]] — foundational Go protobuf implementation · advisory mapped · prototext panic and protojson infinite-loop DoS history
