@@ -1,6 +1,6 @@
 # OSS Security KB — Master Index
 
-*337 tracked pages across 9 ecosystems. Last updated: 2026-12-26.*
+*337 tracked pages across 9 ecosystems. Last updated: 2026-12-27.*
 
 ## npm (98)
 
@@ -225,12 +225,12 @@
 ## Go (39)
 
 - [[go/golang.org-x-net]] — foundational Go networking module · advisory mapped · HTTP/2 DoS / request-smuggling, HTML rendering / parser, and proxy-boundary history through 2025
-- [[go/golang.org-x-crypto]] — foundational Go crypto module · advisory mapped · repeated SSH boundary flaws plus cryptobyte, autocert, and openpgp security history
+- [[go/golang.org-x-crypto]] — foundational Go crypto module · advisory mapped · 28 advisories incl. 13 2026 `ssh` / `ssh/agent` records (7 Critical) fixed in 0.52.0, plus cryptobyte, autocert, and openpgp history
 - [[go/golang.org-x-text]] — foundational Go text / i18n / Unicode module · advisory mapped · UTF-16 decoder infinite loop, BCP 47 language tag OOB read panic, and ParseAcceptLanguage quadratic-time DoS fixed through 0.3.8
 - [[go/golang.org-x-oauth2]] — canonical Go OAuth 2.0 client library · advisory mapped · CVE-2025-22868 JWS/Bearer token memory exhaustion fixed in v0.27.0
 - [[go/github.com/gin-gonic/gin]] — high-usage Go web framework · advisory mapped · proxy-header, logging, and attachment-sanitization history
 - [[go/github.com/gin-contrib/cors]] — standalone Gin CORS middleware · advisory mapped · wildcard-origin trust-boundary flaw fixed in 1.6.0
-- [[go/github.com/labstack/echo-v4]] — high-usage Go web framework line · advisory mapped · static-handler traversal and open-redirect history plus current support-policy context
+- [[go/github.com/labstack/echo-v4]] — high-usage Go web framework line · advisory mapped · 17 v4 advisories incl. Critical proxy WebSocket route-control bypass CVE-2026-118264 and 2026 static-path / forwarded-header flaws; 4.16.3 clears all; v4 bug fixes end 2026-12-31
 - [[go/github.com/go-chi/chi]] — widely used Go router · advisory mapped · RedirectSlashes open-redirect and incomplete-fix chain through 5.2.4
 - [[go/github.com/gofiber/fiber]] — Express-inspired Go web framework (Fasthttp-based) · advisory mapped · 19 advisories 2020–2026: CORS/credentials bypass, CSRF, session fixation, UUID zero-fallback, BodyParser DoS, Windows path traversal, msgpack-DoS, BasicAuth timing oracle
 - [[go/github.com/gorilla/mux]] — established Go router · baseline stub · no package-scoped OSV / GitHub advisory confirmed in this pass, disclosure path unclear
