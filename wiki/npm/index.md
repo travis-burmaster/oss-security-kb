@@ -4,6 +4,7 @@
 - [[npm/merge]] — object merge utility · advisory mapped · two high-severity prototype-pollution advisories (CVE-2018-16469, CVE-2020-28499) fixed in 1.2.1 and 2.1.1
 - [[npm/axios]] — widely used HTTP client · advisory mapped · 59 advisories: SSRF / NO_PROXY bypasses, proxy credential leaks, prototype-pollution gadget chains and DoS through the 2026-12-22 batch (fixed 1.22.0 / 0.36.0), plus the 2026 supply-chain compromise
 - [[npm/domutils]] — DOM traversal for htmlparser2 / css-select / cheerio · advisory mapped · 6 DoS advisories published 2026-12-22 (2 High), fixed only in 4.1.0; no 3.x fix
+- [[npm/vm2]] — Node.js JavaScript sandbox · advisory mapped · 80 advisories (53 Critical), mostly sandbox escapes to host code execution, 68 published in 2026; 3.12.2 clears all with a listed fix
 - [[npm/ajv]] — JSON Schema validator · advisory mapped · prototype-pollution and `$data` / pattern ReDoS history across 6.x and 8.x
 - [[npm/async]] — async control-flow utility · advisory mapped · prototype-pollution issue fixed in 2.6.4 and 3.2.2
 - [[npm/graphql]] — GraphQL reference implementation · advisory mapped · 2023 overlapping-fields resource-exhaustion / DoS fixed in 16.8.1
