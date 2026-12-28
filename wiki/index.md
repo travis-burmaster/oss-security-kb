@@ -1,11 +1,12 @@
 # OSS Security KB — Master Index
 
-*337 tracked pages across 9 ecosystems. Last updated: 2026-12-27.*
+*338 tracked pages across 9 ecosystems. Last updated: 2026-12-28.*
 
-## npm (98)
+## npm (99)
 
 - [[npm/axios]] — axios HTTP client · advisory mapped · 59 advisories: SSRF / NO_PROXY bypasses, proxy credential leaks, prototype-pollution gadget chains and DoS through the 2026-12-22 batch (fixed 1.22.0 / 0.36.0), plus the 2026 supply-chain compromise
 - [[npm/domutils]] — DOM traversal for htmlparser2 / css-select / cheerio · advisory mapped · 6 DoS advisories published 2026-12-22 (2 High), fixed only in 4.1.0; no 3.x fix
+- [[npm/vm2]] — Node.js JavaScript sandbox · advisory mapped · 80 advisories (53 Critical), mostly sandbox escapes to host code execution, 68 published in 2026; 3.12.2 clears all with a listed fix
 - [[npm/ajv]] — JSON Schema validator · advisory mapped · prototype-pollution and `$data` / pattern ReDoS history across 6.x and 8.x
 - [[npm/async]] — async control-flow utility · advisory mapped · prototype-pollution issue fixed in 2.6.4 and 3.2.2
 - [[npm/graphql]] — GraphQL reference implementation · advisory mapped · 2023 overlapping-fields resource-exhaustion / DoS fixed in 16.8.1
@@ -77,7 +78,6 @@
 - [[npm/flat]] — flat/unflatten utility · advisory mapped · prototype-pollution history through 5.0.2
 - [[npm/cross-spawn]] — cross-platform child-process spawning · advisory mapped · 2024 ReDoS plus 2026 Windows `cmd.exe` command injection (Critical) and argument injection, fixed 7.1.0 / 6.0.7
 - [[npm/shell-quote]] — shell argument quoting · advisory mapped · RCE via shell-metacharacter injection history through 1.7.3
-- [[npm/vm2]] — sandboxed VM · advisory mapped · repeated sandbox-escape / RCE history; unmaintained
 - [[npm/node-uuid]] — UUID generation · advisory mapped · predictable-random-values history; superseded by `uuid`
 - [[npm/uuid]] — UUID generation · advisory mapped · predictable-random-values history through 9.0.0
 - [[npm/nanoid]] — ID generation · advisory mapped · predictable-random-values history through 3.3.4
