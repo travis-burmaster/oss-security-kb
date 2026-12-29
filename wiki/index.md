@@ -1,12 +1,13 @@
 # OSS Security KB — Master Index
 
-*338 tracked pages across 9 ecosystems. Last updated: 2026-12-28.*
+*339 tracked pages across 9 ecosystems. Last updated: 2026-12-29.*
 
-## npm (99)
+## npm (100)
 
 - [[npm/axios]] — axios HTTP client · advisory mapped · 59 advisories: SSRF / NO_PROXY bypasses, proxy credential leaks, prototype-pollution gadget chains and DoS through the 2026-12-22 batch (fixed 1.22.0 / 0.36.0), plus the 2026 supply-chain compromise
 - [[npm/domutils]] — DOM traversal for htmlparser2 / css-select / cheerio · advisory mapped · 6 DoS advisories published 2026-12-22 (2 High), fixed only in 4.1.0; no 3.x fix
 - [[npm/vm2]] — Node.js JavaScript sandbox · advisory mapped · 80 advisories (53 Critical), mostly sandbox escapes to host code execution, 68 published in 2026; 3.12.2 clears all with a listed fix
+- [[npm/pnpm]] — package manager · advisory mapped · 33 advisories (1 Critical, 18 High), mostly install-time path traversal, lockfile-integrity and credential-leak flaws, 29 published in 2026; 10.34.5 / 11.11.0 / 12.10.0 clear all
 - [[npm/ajv]] — JSON Schema validator · advisory mapped · prototype-pollution and `$data` / pattern ReDoS history across 6.x and 8.x
 - [[npm/async]] — async control-flow utility · advisory mapped · prototype-pollution issue fixed in 2.6.4 and 3.2.2
 - [[npm/graphql]] — GraphQL reference implementation · advisory mapped · 2023 overlapping-fields resource-exhaustion / DoS fixed in 16.8.1
@@ -38,7 +39,7 @@
 - [[npm/date-fns]] — date library · advisory mapped · prototype-pollution issue fixed in 1.30.1 and 2.28.0
 - [[npm/ua-parser-js]] — user-agent parser · advisory mapped · supply-chain compromise (malicious publish, Oct 2021) and ReDoS history
 - [[npm/node-fetch]] — Fetch API for Node.js · advisory mapped · SSRF (host header injection), timeout / abort-signal DoS history
-- [[npm/node-forge]] — cryptography library · advisory mapped · 36 advisories; 22 late-2026 records (8 High: RSA PKCS#1 v1.5 forgery, X.509 basicConstraints spoofing, PKCS#12 zero-iteration MAC forgery, TLS / PEM DoS); 1.4.4 clears all
+- [[npm/node-forge]] — cryptography library · advisory mapped · 43 advisories; 29 late-2026 records (10 High: RSA PKCS#1 v1.5 forgery, X.509 basicConstraints spoofing, PEM base64 certificate tampering, PKCS#12 zero-iteration MAC forgery, TLS / PEM DoS); 1.5.0 clears all
 - [[npm/got]] — HTTP client · advisory mapped · SSRF (redirect open redirect) and prototype-pollution gadget history
 - [[npm/superagent]] — HTTP client · advisory mapped · zip-slip path traversal and prototype-pollution history
 - [[npm/request]] — (deprecated) HTTP client · advisory mapped · SSRF / redirect / cookie-domain history; unmaintained

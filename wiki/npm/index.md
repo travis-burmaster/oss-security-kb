@@ -5,6 +5,7 @@
 - [[npm/axios]] — widely used HTTP client · advisory mapped · 59 advisories: SSRF / NO_PROXY bypasses, proxy credential leaks, prototype-pollution gadget chains and DoS through the 2026-12-22 batch (fixed 1.22.0 / 0.36.0), plus the 2026 supply-chain compromise
 - [[npm/domutils]] — DOM traversal for htmlparser2 / css-select / cheerio · advisory mapped · 6 DoS advisories published 2026-12-22 (2 High), fixed only in 4.1.0; no 3.x fix
 - [[npm/vm2]] — Node.js JavaScript sandbox · advisory mapped · 80 advisories (53 Critical), mostly sandbox escapes to host code execution, 68 published in 2026; 3.12.2 clears all with a listed fix
+- [[npm/pnpm]] — package manager · advisory mapped · 33 advisories (1 Critical, 18 High), mostly install-time path traversal, lockfile-integrity and credential-leak flaws, 29 published in 2026; 10.34.5 / 11.11.0 / 12.10.0 clear all
 - [[npm/ajv]] — JSON Schema validator · advisory mapped · prototype-pollution and `$data` / pattern ReDoS history across 6.x and 8.x
 - [[npm/async]] — async control-flow utility · advisory mapped · prototype-pollution issue fixed in 2.6.4 and 3.2.2
 - [[npm/graphql]] — GraphQL reference implementation · advisory mapped · 2023 overlapping-fields resource-exhaustion / DoS fixed in 16.8.1
@@ -42,7 +43,7 @@
 - [[npm/vite]] — dominant frontend build tool / dev server · advisory mapped · 31 advisories: CVE-2026-140097 (Critical, CISA KEV 2026-12-11, due 2026-12-14) dev-server module-ID code injection leading to file disclosure and RCE, fixed 6.4.6 / 7.3.8 / 8.1.7 / 8.2.6 / 8.3.7 (8.2.5 never reached npm); 2026-06 and 2026-10 fix trains add `server.fs` bypasses and five bundled `launch-editor` advisories (Windows command injection, NTLM leak)
 - [[npm/ejs]] — server-side templating engine · advisory mapped · historical renderFile/input-validation bugs plus later SSTI and prototype-pollution hardening
 - [[npm/elliptic]] — JavaScript elliptic-curve crypto library · advisory mapped · signature malleability, ECDH validation, ECDSA private-key extraction, and one currently unfixed deterministic-`k` advisory
-- [[npm/node-forge]] — JavaScript cryptography / PKI toolkit · advisory mapped · 36 advisories: signature-verification, certificate-chain, ASN.1 parser, BigInteger DoS, URL parsing, and prototype-pollution history; 22 records from 2026-10-30 to 2026-12-01 (8 High) fixed in 1.4.1 / 1.4.3 / 1.4.4; 1.4.4 clears all
+- [[npm/node-forge]] — JavaScript cryptography / PKI toolkit · advisory mapped · 43 advisories: signature-verification, certificate-chain, ASN.1 parser, BigInteger DoS, URL parsing, and prototype-pollution history; 29 records from 2026-10-30 to 2026-12-28 (10 High) fixed in 1.4.1 / 1.4.3 / 1.4.4 / 1.4.6 / 1.5.0; 1.5.0 clears all
 - [[npm/express]] — core web framework · advisory mapped · public package history plus a deeper 2026 source review
 - [[npm/express-session]] — session middleware · baseline stub · high-usage package with cautious public-source baseline and deployment-boundary notes
 - [[npm/follow-redirects]] — redirect-following HTTP helper · advisory mapped · repeated redirect credential / header leakage history
