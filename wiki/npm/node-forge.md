@@ -1,7 +1,7 @@
 # node-forge (npm)
 
 **Registry:** npm
-**Weekly Downloads:** ~33,510,143 (2026-05-06 to 2026-05-12; not refreshed 2026-12-20, api.npmjs.org blocked)
+**Weekly Downloads:** ~33,510,143 (2026-05-06 to 2026-05-12; not refreshed 2026-12-29, api.npmjs.org blocked)
 **Repository:** https://github.com/digitalbazaar/forge
 **Security Contact:** GitHub Security Advisories / repository maintainers
 **Disclosure Policy:** https://github.com/digitalbazaar/forge/security/advisories
@@ -11,6 +11,7 @@
 
 | Date | Auditor | Scope | Methodology | Findings | Source |
 |------|---------|-------|-------------|----------|--------|
+| 2026-12-29 | OSS Security KB (nightly pass) | public advisory database mapping | sparse clone of github/advisory-database (GitHub-reviewed 2026 records), npm registry metadata, CISA KEV | 7 GHSA records published 2026-12-28 added (2 High, 2 Moderate, 3 Low), all X.509 / PEM integrity and name-constraint flaws fixed in 1.4.6 or 1.5.0; 1.5.0 now clears all 43 mapped advisories | [GitHub Advisory Database](https://github.com/advisories?query=node-forge) |
 | 2026-12-20 | OSS Security KB (nightly pass) | public advisory database mapping | sparse clone of github/advisory-database (GitHub-reviewed 2026 records), npm registry metadata | 22 GHSA records published 2026-10-30 to 2026-12-01 added (8 High, 7 Moderate, 7 Low); 1 withdrawn duplicate excluded; 1.4.4 clears all mapped advisories | [GitHub Advisory Database](https://github.com/advisories?query=node-forge) |
 | 2026-05-14 | OpenClaw recurring review | package advisory mapping | public-source curation (OSV.dev, GitHub Advisory Database / upstream repository advisories surfaced through OSV, public CVE / NVD records, upstream commits / PRs referenced by public advisories, npm registry metadata, npm downloads API, GitHub repository metadata, local Claude-compatible proxy synthesis used as a drafting aid) | Added an advisory-mapped baseline for `node-forge`, covering public signature-verification, certificate-chain-validation, ASN.1 parsing, BigInteger denial-of-service, URL parsing / open redirect, and legacy prototype-pollution advisories through the `1.4.0` fix train. | [oss-security-kb](https://github.com/travis-burmaster/oss-security-kb) |
 | *No public proactive audits on record yet.* | — | — | — | — | — |
@@ -19,6 +20,13 @@
 
 | CVE / Issue | Severity | Description | Fixed in | Source |
 |-------------|----------|-------------|----------|--------|
+| CVE-2026-161164 / GHSA-q5xr-2c22-5qfr | High | `util.decode64()` (also used for PEM) decoded a misplaced `=` to a non-byte character that SHA-1 / SHA-2 truncate but the parsers keep, so certificate PEM can be altered without a key while the signature still verifies (for example an explicit basicConstraints `cA` FALSE read as TRUE, letting `verifyCertificateChain()` accept certificates issued with that key). Published 2026-12-28. | 1.4.6 | [GHSA-q5xr-2c22-5qfr](https://github.com/advisories/GHSA-q5xr-2c22-5qfr) |
+| CVE-2026-159117 / GHSA-9qhm-wq3j-j774 | High | The default `verify` callback of `forge.http.createClient()` (and `forge.xhr`, plus the `forge.tls` README example) compared the host only with the subject CN and ignored subjectAltName, so a name-constrained CA could issue a certificate accepted for a host outside its constraints. Affects 1.4.3 onward. Published 2026-12-28. | 1.5.0 | [GHSA-9qhm-wq3j-j774](https://github.com/advisories/GHSA-9qhm-wq3j-j774) |
+| CVE-2026-159116 / GHSA-j9p8-jr9h-jf4f | Moderate | `verifyCertificateChain()` ignored basicConstraints, keyUsage and pathLenConstraint of a CA-store certificate that issued the last chain certificate but was not in the chain, so certificates issued by a non-CA store certificate or beyond a path length limit were accepted. Published 2026-12-28. | 1.5.0 | [GHSA-j9p8-jr9h-jf4f](https://github.com/advisories/GHSA-j9p8-jr9h-jf4f) |
+| CVE-2026-159119 / GHSA-v27q-xm59-5w47 | Moderate | `cert.setSubject()` / `setIssuer()` and DNS, e-mail and URI alternative names kept only the low byte of characters above 0xFF, so an application issuing certificates for checked names could issue one for a different ASCII name (for example `adm\u0169n` became `admin`). Published 2026-12-28. | 1.4.6 | [GHSA-v27q-xm59-5w47](https://github.com/advisories/GHSA-v27q-xm59-5w47) |
+| CVE-2026-159118 / GHSA-cr65-7wx4-q5vw | Low | Name-constraint checks compared directory names without RDN boundaries, so multi-valued RDNs (for example `O=Good+OU=Evil`) could pass a permitted subtree or evade an excluded one. Affects 1.4.3 onward. Published 2026-12-28. | 1.4.6 | [GHSA-cr65-7wx4-q5vw](https://github.com/advisories/GHSA-cr65-7wx4-q5vw) |
+| CVE-2026-159084 / GHSA-8vcw-c7rf-mfwq | Low | rfc822Name name constraints were not applied to SmtpUTF8Mailbox (RFC 9598) addresses in subjectAltName. Affects 1.4.3 onward. Published 2026-12-28. | 1.5.0 | [GHSA-8vcw-c7rf-mfwq](https://github.com/advisories/GHSA-8vcw-c7rf-mfwq) |
+| CVE-2026-159115 / GHSA-4f24-j528-49r3 | Low | `cert.verify()` and `verifyCertificateChain()` hashed a re-encoded TBSCertificate instead of the received bytes and did not compare `signatureAlgorithm` with the signed `signature` field, so encodings (such as `serialNumber` with leading zeros) could change while the signature still verified; also applies to CSRs. Published 2026-12-28. | 1.5.0 | [GHSA-4f24-j528-49r3](https://github.com/advisories/GHSA-4f24-j528-49r3) |
 | CVE-2026-140099 / GHSA-w73w-hhm4-q25p | Low | `pki.privateKeyFromPem()` / `privateKeyFromAsn1()` ignore `otherPrimeInfos`, so a multi-prime RSA key is read as two-prime; signatures made with it are invalid and each one reveals a factor of the modulus. | 1.4.4 | [GHSA-w73w-hhm4-q25p](https://github.com/advisories/GHSA-w73w-hhm4-q25p) |
 | CVE-2026-85393 / GHSA-2g46-22mc-6gwp | High | RSASSA-PKCS1-v1_5 verification (also used for X.509 and PKCS#7) ignored extra elements in the nested DigestAlgorithm SEQUENCE, allowing signature forgery for low-exponent (e=3) RSA keys. Incomplete fix of CVE-2026-33894. GHSA-86w9-cpqp-85rv was withdrawn as its duplicate. | 1.4.1 | [GHSA-2g46-22mc-6gwp](https://github.com/advisories/GHSA-2g46-22mc-6gwp) |
 | CVE-2026-125335 / GHSA-6889-vf6x-f3g5 | Low | `ed25519.verify()` does not reject small-order public keys (such as the identity point), so `S = 0` signatures verify for many or all messages under such a key. | 1.4.3 | [GHSA-6889-vf6x-f3g5](https://github.com/advisories/GHSA-6889-vf6x-f3g5) |
@@ -59,12 +67,13 @@
 ## Security Posture Notes
 
 - `node-forge` is a high-blast-radius JavaScript cryptography and PKI package, with roughly 33.5M npm downloads per week as of May 2026 (not refreshed).
-- **Late-2026 fix train.** After the March 2026 batch fixed in 1.4.0, GitHub reviewed 22 more records between 2026-10-30 and 2026-12-01: 17 fixed in 1.4.1 (2026-10-27), 4 in 1.4.3 (2026-11-04) and 1 in 1.4.4 (2026-11-23). By GitHub severity, 8 are High, 7 Moderate and 7 Low. **1.4.4 is the minimum release that clears every mapped advisory**; npm `latest` is 1.4.5 (2026-12-14), which has no matching GitHub-reviewed advisory yet. Every 2026 record lists `introduced: 0` (one, CVE-2026-125333, from 0.1.2), and no record names a backport, so all 0.x and 1.0 to 1.3 pins are affected.
+- **Late-2026 fix train.** After the March 2026 batch fixed in 1.4.0, GitHub reviewed 22 more records between 2026-10-30 and 2026-12-01: 17 fixed in 1.4.1 (2026-10-27), 4 in 1.4.3 (2026-11-04) and 1 in 1.4.4 (2026-11-23). By GitHub severity, 8 are High, 7 Moderate and 7 Low. 1.4.5 (2026-12-14) carries no GitHub-reviewed fix. Every 2026 record lists `introduced: 0` (one, CVE-2026-125333, from 0.1.2), and no record names a backport, so all 0.x and 1.0 to 1.3 pins are affected.
+- **2026-12-28 batch.** GitHub reviewed 7 more records on 2026-12-28 (2 High, 2 Moderate, 3 Low), fixed in 1.4.6 (2026-12-27) and 1.5.0 (2026-12-27). Two let certificate bytes change while the signature still verifies: a misplaced `=` in base64 / PEM (CVE-2026-161164, High) and signature checks over a re-encoded TBSCertificate (CVE-2026-159115). Others: `forge.http` / `forge.xhr` default host check ignores subjectAltName (CVE-2026-159117, High), CA-store issuer constraints not enforced (CVE-2026-159116), certificate issuance truncates characters above 0xFF in names (CVE-2026-159119), and two name-constraint gaps (CVE-2026-159118, CVE-2026-159084). Three records list 1.4.3 as the first affected release; GHSA-8vcw-c7rf-mfwq notes 1.4.3 was the first version to check name constraints. **1.5.0 is now the minimum release that clears every mapped advisory**; npm `latest` is 1.6.0 (published 2026-12-29 00:21 UTC), which has no matching GitHub-reviewed advisory yet.
 - **Incomplete earlier fixes.** Four records are explicitly incomplete fixes of earlier CVEs: RSA DigestInfo forgery (CVE-2026-85393 for CVE-2026-33894), ASN.1 recursion (CVE-2026-119191 for CVE-2025-66031), OID truncation (CVE-2026-118775 for CVE-2025-66030) and `modInverse()` loops (CVE-2026-118781 for CVE-2026-33891). A fifth, CVE-2026-119192, is another route to the same e=3 RSA PKCS#1 v1.5 forgery class.
 - **Certificate-chain validation.** `verifyCertificateChain()` had four more flaws: deprecated-OID `basicConstraints` spoofing that makes a leaf act as a CA (CVE-2026-119190), `pathLenConstraint` ignored without `keyUsage` (CVE-2026-119189), padding scheme taken from the wrong certificate (CVE-2026-118774) and CA-store corruption (CVE-2026-118780). Applications that make trust decisions with node-forge should upgrade before relying on it for X.509 validation.
 - **`forge.tls` and `forge.http` availability.** Seven records let a peer crash or stall the pure-JavaScript TLS client / connection or HTTP client with an uncaught exception, call-stack exhaustion or ReDoS. These affect only code that uses `forge.tls` / `forge.http`, not Node.js's built-in TLS.
 - **Symmetric crypto and PKCS#12.** AES-GCM accepts a zero-length tag (CVE-2026-119186), CBC / ECB unpadding is lax (CVE-2026-118776) and PKCS#12 accepts zero MAC iterations, making MAC and PBE keys password-independent (CVE-2026-118782).
-- No node-forge CVE is on CISA KEV (catalog 2026.12.18).
+- No node-forge CVE is on CISA KEV (catalog 2026.12.28).
 
 ## Dependencies of Note
 
@@ -73,8 +82,8 @@
 
 ## Open Questions
 
-- Which top-level npm packages still pin `node-forge` below `1.4.4` after the 2026 advisory clusters?
-- Does the 1.4.5 release (2026-12-14) carry security fixes that have not yet reached the GitHub Advisory Database?
+- Which top-level npm packages still pin `node-forge` below `1.5.0` after the 2026 advisory clusters?
+- Does the 1.6.0 release (2026-12-29) carry security fixes that have not yet reached the GitHub Advisory Database?
 - Are downstream applications relying on `node-forge` for certificate-chain decisions that should instead use platform TLS / PKI validation?
 - Would a cross-package JavaScript crypto-primitives page help compare recurring issues across `node-forge`, `elliptic`, `jsonwebtoken`, `crypto-js`, and platform APIs?
 
@@ -85,4 +94,4 @@
 - [[npm/index]]
 
 ---
-*Last updated: 2026-12-20 | Sources: 43 (22 GitHub-reviewed 2026 GHSA records added this pass from github/advisory-database, plus the 21 sources listed for the 2026-05-14 baseline: OSV.dev, GitHub Advisory Database / upstream repository advisories, public CVE / NVD records, upstream commits / PRs, npm registry metadata, npm downloads API, GitHub repository metadata; npm registry metadata re-checked 2026-12-20)*
+*Last updated: 2026-12-29 | Sources: 50 (7 GitHub-reviewed records published 2026-12-28 added this pass, npm registry metadata 2026-12-29 and CISA KEV 2026.12.28, plus 22 GitHub-reviewed 2026 GHSA records added 2026-12-20 from github/advisory-database, plus the 21 sources listed for the 2026-05-14 baseline: OSV.dev, GitHub Advisory Database / upstream repository advisories, public CVE / NVD records, upstream commits / PRs, npm registry metadata, npm downloads API, GitHub repository metadata; npm registry metadata re-checked 2026-12-20)*
