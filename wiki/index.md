@@ -1,6 +1,6 @@
 # OSS Security KB — Master Index
 
-*339 tracked pages across 9 ecosystems. Last updated: 2026-12-29.*
+*340 tracked pages across 9 ecosystems. Last updated: 2026-12-30.*
 
 ## npm (100)
 
@@ -39,7 +39,7 @@
 - [[npm/date-fns]] — date library · advisory mapped · prototype-pollution issue fixed in 1.30.1 and 2.28.0
 - [[npm/ua-parser-js]] — user-agent parser · advisory mapped · supply-chain compromise (malicious publish, Oct 2021) and ReDoS history
 - [[npm/node-fetch]] — Fetch API for Node.js · advisory mapped · SSRF (host header injection), timeout / abort-signal DoS history
-- [[npm/node-forge]] — cryptography library · advisory mapped · 43 advisories; 29 late-2026 records (10 High: RSA PKCS#1 v1.5 forgery, X.509 basicConstraints spoofing, PEM base64 certificate tampering, PKCS#12 zero-iteration MAC forgery, TLS / PEM DoS); 1.5.0 clears all
+- [[npm/node-forge]] — cryptography library · advisory mapped · 67 advisories; 52 late-2026 records (22 High: RSA PKCS#1 v1.5 forgery, X.509 name-constraint and basicConstraints bypasses, PEM base64 certificate tampering, `forge.tls` session-resumption certificate-verification bypasses, PKCS#12 MAC forgery, CPU DoS); 1.5.0 clears all
 - [[npm/got]] — HTTP client · advisory mapped · SSRF (redirect open redirect) and prototype-pollution gadget history
 - [[npm/superagent]] — HTTP client · advisory mapped · zip-slip path traversal and prototype-pollution history
 - [[npm/request]] — (deprecated) HTTP client · advisory mapped · SSRF / redirect / cookie-domain history; unmaintained
@@ -278,8 +278,9 @@
 - [[homebrew/python]] — Homebrew Python formula tracking upstream CPython · advisory mapped · 6 confirmed GHSA advisories 2024–2026 including CVE-2026-11940 High tarfile path traversal and CVE-2024-12254 High asyncio OOM
 - [[homebrew/node]] — Node.js JavaScript runtime formula · advisory mapped · 34 CVEs from the Nov / Dec 2026 releases incl. Critical CVE-2026-143945 V8 `JSON.parse()` use-after-free with demonstrated RCE (26.x only, fixed 26.15.1 on 2026-12-17); floor 26.15.1 / 24.24.0 / 22.24.0
 
-## Maven / Java (41)
+## Maven / Java (42)
 
+- [[maven/nu.validator/validator]] — Nu Html Checker (vnu; also npm `vnu-jar`) · advisory mapped · 2 advisories: CVE-2026-161211 Critical checker-service RCE via request-supplied Schematron schemas (**CISA KEV 2026-12-29**, fixed 26.12.22) and CVE-2025-15104 Moderate SSRF (no fix listed)
 - [[maven/axis/axis]] — Apache Axis 1.x (EOL) · advisory mapped · 8 advisories incl. CVE-2026-90436 SOAP-fault RCE on CISA KEV (2026-11-18); no fixed 1.x release
 - [[maven/org.apache.axis2/axis2-kernel]] — Apache Axis2/Java · advisory mapped · 14 advisories incl. 2026 SSRF / XXE / DoS / deserialization cluster fixed through 2.0.2
 - [[maven/org.apache.roller/roller-webapp]] — Apache Roller Java blog server · advisory mapped · 47 advisories (9 Critical); XML-RPC pre-auth deserialization RCE CVE-2026-129448 on CISA KEV 2026-11-20 (4.0.0 to 6.1.5, fixed 6.1.6), plus 33 more 2026 issues fixed in 6.1.6 / 6.1.7
