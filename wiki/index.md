@@ -1,6 +1,6 @@
 # OSS Security KB — Master Index
 
-*340 tracked pages across 9 ecosystems. Last updated: 2026-12-30.*
+*340 tracked pages across 9 ecosystems. Last updated: 2026-12-31.*
 
 ## npm (100)
 
@@ -61,10 +61,10 @@
 - [[npm/pg]] — PostgreSQL client · advisory mapped · SQL-injection (via tagged-template literals) history through 8.11.3
 - [[npm/redis]] — Redis client · advisory mapped · SSRF (RESP3 injection) history through 4.6.12
 - [[npm/ioredis]] — Redis client · advisory mapped · SSRF (RESP3 injection) history through 5.3.2
-- [[npm/ws]] — WebSocket library · advisory mapped · 8 records: header-parser ReDoS / crash and memory-exhaustion DoS history through CVE-2026-140009 (auto-pong DoS, fixed 5.2.8 / 6.2.7 / 7.5.14 / 8.23.0)
+- [[npm/ws]] — WebSocket library · advisory mapped · 12 records: header-parser ReDoS / crash and memory-exhaustion DoS history through the 2026-12-30 / 12-31 batch of 4 High DoS (CVE-2026-162250 to 162253, fixed 5.2.10 / 6.2.9 / 7.5.16 / 8.23.4)
 - [[npm/websocket-driver]] — WebSocket protocol driver (Faye; used by faye-websocket and sockjs) · advisory mapped · 10 remote DoS / message-corruption advisories 2026-07 to 2026-12 (2 Critical), fixed only in 0.8.x (0.8.3); sockjs 0.3.24 pins ^0.7.4
 - [[npm/socket.io]] — real-time WebSocket framework · advisory mapped · credential-fixation, header-injection, and resource-exhaustion history through 4.6.2
-- [[npm/tar]] — tar archive library · advisory mapped · 44 advisories; 2026-12 batches of 23 (22 High) mostly fixed only in breaking 8.0.0, leaving 7.5.24 affected by 22
+- [[npm/tar]] — tar archive library · advisory mapped · 59 advisories; 2026-12 batches mostly fixed only in breaking 8.x (8.2.2 clears all), leaving 7.5.24 affected by 33; 2026-12-29 / 12-30 batch of 15 adds parser differentials and an 8.x memory disclosure
 - [[npm/node-tar]] — (alias for npm/tar) · see [[npm/tar]]
 - [[npm/glob]] — file-globbing library · advisory mapped · CLI command injection (fixed 10.5.0 / 11.1.0) plus 3 library advisories 2026-10 to 2026-12 (AbortSignal bypass, `ignore` bypass / DoS); fixed 14.0.6, no 13.x fix for two
 - [[npm/micromatch]] — glob matching · advisory mapped · ReDoS history through 4.0.8

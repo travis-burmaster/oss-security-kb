@@ -26,9 +26,9 @@
 - [[npm/prismjs]] — syntax highlighter · advisory mapped · plugin XSS, grammar ReDoS, and DOM-clobbering history fixed through 1.30.0
 - [[npm/protobufjs]] — protobuf serialization library · advisory mapped · 20 advisories: prototype-pollution / generated-code injection (Critical CVE-2026-41242) and recursion / parser / memory DoS through the 2026-12-09 batch of 3; 7.6.6 / 8.8.0 clear all, no 6.x fixes after 6.11.6
 - [[npm/helmet]] — security-header middleware · baseline stub · no package-level GHSA / OSV record confirmed in this pass; strong disclosure posture via upstream SECURITY.md
-- [[npm/ws]] — widely used WebSocket library · advisory mapped · repeated header-parser and resource-exhaustion / DoS history, incl. 2026 tiny-fragment and auto-pong memory-exhaustion DoS
+- [[npm/ws]] — widely used WebSocket library · advisory mapped · repeated header-parser and resource-exhaustion / DoS history, incl. 2026 tiny-fragment, auto-pong, retained-buffer, decompression and event-loop-blocking DoS (12 records; 8.23.4 clears all)
 - [[npm/websocket-driver]] — WebSocket protocol driver (Faye; used by faye-websocket and sockjs) · advisory mapped · 10 remote DoS / message-corruption advisories 2026-07 to 2026-12 (2 Critical), fixed only in 0.8.x (0.8.3); sockjs 0.3.24 pins ^0.7.4
-- [[npm/tar]] — archive extraction library · advisory mapped · long-running symlink / hardlink traversal, overwrite, and path-sanitization history; 2026-12 batches of 23 (incl. 3 DoS published 2026-12-05 / 12-07) mostly fixed only in breaking 8.0.0
+- [[npm/tar]] — archive extraction library · advisory mapped · long-running symlink / hardlink traversal, overwrite, and path-sanitization history; 2026-12 batches mostly fixed only in breaking 8.x; 59 advisories, 8.2.2 clears all
 - [[npm/tar-fs]] — tar extraction helper · advisory mapped · recurring archive extraction boundary flaws across hardlinks, symlinks, and path traversal fixes through 3.1.1
 - [[npm/tough-cookie]] — cookie-jar library · advisory mapped · parser ReDoS history plus the 2023 prototype-pollution fix in 4.1.3
 - [[npm/vue]] — core frontend framework package · advisory mapped · currently one published package-level Vue 2 ReDoS record in public sources

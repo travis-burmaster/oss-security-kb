@@ -11,6 +11,7 @@
 
 | Date | Auditor | Scope | Methodology | Findings | Source |
 |------|---------|-------|-------------|----------|--------|
+| 2026-12-31 | nightly advisory review | GitHub-reviewed advisories published 2026-12-30 to 2026-12-31 | public-source curation (GitHub Advisory Database clone, npm registry metadata) | Added 4 High DoS advisories (CVE-2026-162250 to CVE-2026-162253); page now maps 12 records; 5.2.10 / 6.2.9 / 7.5.16 / 8.23.4 clear all | [GHSA-8862-65x6-997w](https://github.com/advisories/GHSA-8862-65x6-997w) |
 | 2026-12-04 | nightly advisory review | GitHub-reviewed advisories published 2026-05 to 2026-12-04 | public-source curation (GitHub Advisory Database clone, npm registry metadata) | Added 3 advisories (2 High DoS, 1 Moderate memory disclosure); page now maps 8 records | [GHSA-37g9-w4hg-h9qr](https://github.com/advisories/GHSA-37g9-w4hg-h9qr) |
 | 2026-04-14 | OpenClaw recurring review | package advisory curation | public-source curation (OSV.dev, GitHub Advisory Database, public repository security advisories, upstream release notes, npm registry metadata) | 5 published records mapped; repeated header-parser and resource-exhaustion history confirmed | [oss-security-kb](https://github.com/travis-burmaster/oss-security-kb) |
 
@@ -26,6 +27,10 @@
 | GHSA-58qx-3vcg-4xpx / CVE-2026-45736 | Moderate (CVSS 3.1 AV:N/AC:H/PR:H) | Uninitialized memory disclosure in the 8.x line. | 8.20.1 | [GitHub Advisory Database](https://github.com/advisories/GHSA-58qx-3vcg-4xpx) |
 | GHSA-96hv-2xvq-fx4p / CVE-2026-48779 | High | Memory exhaustion denial of service from many tiny message fragments and data chunks; fixed on every maintained major line. | 5.2.5 / 6.2.4 / 7.5.11 / 8.21.0 | [GitHub Advisory Database](https://github.com/advisories/GHSA-96hv-2xvq-fx4p) |
 | GHSA-37g9-w4hg-h9qr / CVE-2026-140009 | High | Memory exhaustion denial of service through unbounded automatic pong responses to pings; the advisory's workaround is rate limiting with heartbeats or setting `autoPong: false` where available. | 5.2.8 / 6.2.7 / 7.5.14 / 8.23.0 | [GitHub Advisory Database](https://github.com/advisories/GHSA-37g9-w4hg-h9qr), [fix commit](https://github.com/websockets/ws/commit/ace7248f685b10a87eff882e66c5b37fbee03d63) |
+| GHSA-rx28-c24h-x234 / CVE-2026-162253 | High (CVSS 3.1 7.5) | Memory exhaustion: a peer sends an incomplete fragmented message and forces the receiver to retain a large backing buffer per fragment, while only a few bytes per fragment count toward `maxPayload`. Published 2026-12-30. | 5.2.9 / 6.2.8 / 7.5.15 / 8.23.2 | [GHSA](https://github.com/advisories/GHSA-rx28-c24h-x234), [upstream advisory](https://github.com/websockets/ws/security/advisories/GHSA-rx28-c24h-x234) |
+| GHSA-w7p6-25gg-jppr / CVE-2026-162252 | High (CVSS 3.1 7.5) | Properly timed frames with `permessage-deflate` trigger an uncaught `TypeError` that crashes the receiving process (affects 5.0.0 and later). Published 2026-12-30. | 5.2.9 / 6.2.8 / 7.5.15 / 8.23.2 | [GHSA](https://github.com/advisories/GHSA-w7p6-25gg-jppr), [upstream advisory](https://github.com/websockets/ws/security/advisories/GHSA-w7p6-25gg-jppr) |
+| GHSA-8862-65x6-997w / CVE-2026-162250 | High (CVSS 3.1 7.5) | With `permessage-deflate` enabled, zlib inflation continues after the payload limit is exceeded, so compact frames (under 5% of the maximum message size on the wire) cause gigabytes of work per frame and starve other connections (affects 2.0.0 and later). Published 2026-12-31. | 5.2.10 / 6.2.9 / 7.5.16 / 8.23.4 | [GHSA](https://github.com/advisories/GHSA-8862-65x6-997w), [upstream advisory](https://github.com/websockets/ws/security/advisories/GHSA-8862-65x6-997w) |
+| GHSA-25qv-j4h4-x525 / CVE-2026-162251 | High (CVSS 3.1 7.5) | Quadratic time when processing many tiny buffered chunks blocks the receiver's event loop for seconds; easiest over TLS, where each record reaches the application as its own chunk (affects 2.0.0 and later). Published 2026-12-31. | 5.2.10 / 6.2.9 / 7.5.16 / 8.23.4 | [GHSA](https://github.com/advisories/GHSA-25qv-j4h4-x525), [upstream advisory](https://github.com/websockets/ws/security/advisories/GHSA-25qv-j4h4-x525) |
 
 ## Security Posture Notes
 
@@ -34,14 +39,16 @@
 - Public release and advisory material shows active backporting discipline across older major lines. Both the 2021 ReDoS and 2024 header-count DoS were fixed on several supported branches instead of only in the latest major release.
 - The package's operational blast radius is high: npm download data in this review was ~184.2M per week, putting even "just DoS" bugs in a high-impact ecosystem position because `ws` is frequently pulled in transitively by developer tooling and server frameworks.
 - 2026 added three records: an 8.x uninitialized memory disclosure (fixed 8.20.1) and two remotely triggerable memory-exhaustion DoS issues (tiny fragments, fixed 2026-06; automatic pong responses, published 2026-12-01 with fixes released 2026-11-12), both backported to 5.x, 6.x and 7.x. npm `latest` on 2026-12-04 is 8.23.1. No ws CVE is in CISA KEV (catalog 2026.11.30).
+- **2026-12-30 / 12-31 batch:** GitHub published four more High (CVSS 7.5) network-triggerable DoS records, each with an upstream websockets/ws advisory: retained backing buffers per fragment (CVE-2026-162253) and an uncaught `TypeError` crash under `permessage-deflate` (CVE-2026-162252), fixed 2026-12-09 in 5.2.9 / 6.2.8 / 7.5.15 / 8.23.2; and unaborted decompression after the payload limit (CVE-2026-162250) plus quadratic tiny-chunk processing that blocks the event loop (CVE-2026-162251), fixed 2026-12-18 in 5.2.10 / 6.2.9 / 7.5.16 / 8.23.4. The fixes shipped before the records were published. Two records start at 2.0.0 and one at 0, but list no fix for the 2.x, 3.x or 4.x lines. npm `latest` on 2026-12-31 is 8.23.4. None of these CVEs is in CISA KEV (catalog 2026.12.30).
 
 ## Recommendations for Developers
 
-1. **Run a patched line**: at minimum `5.2.8`, `6.2.7`, `7.5.14`, or `8.23.0` (needed for CVE-2026-140009), and preferably the current latest on your active branch.
-2. **Set `maxPayload` explicitly** for production servers so payload-size handling is not left entirely to defaults.
-3. **Use Node.js header limits defensively** (`server.maxHeadersCount`, `maxHeaderSize`, and/or `--max-http-header-size`) because multiple public `ws` advisories center on upgrade-header parsing pressure.
-4. **Check transitive consumers**, not just direct dependencies — `ws` often arrives through build tooling, test tooling, and higher-level websocket stacks.
-5. **Watch upstream security advisories and release notes** if you are pinned to an older major line, since the project has historically shipped targeted backports for security fixes.
+1. **Run a patched line**: at minimum `5.2.10`, `6.2.9`, `7.5.16`, or `8.23.4` (needed for CVE-2026-162250 and CVE-2026-162251), and preferably the current latest on your active branch.
+2. **Review `permessage-deflate`**: two of the 2026-12 DoS records need it enabled; disable it where compression is not needed.
+3. **Set `maxPayload` explicitly** for production servers so payload-size handling is not left entirely to defaults.
+4. **Use Node.js header limits defensively** (`server.maxHeadersCount`, `maxHeaderSize`, and/or `--max-http-header-size`) because multiple public `ws` advisories center on upgrade-header parsing pressure.
+5. **Check transitive consumers**, not just direct dependencies — `ws` often arrives through build tooling, test tooling, and higher-level websocket stacks.
+6. **Watch upstream security advisories and release notes** if you are pinned to an older major line, since the project has historically shipped targeted backports for security fixes.
 
 ## Dependencies of Note
 
@@ -62,4 +69,4 @@
 - [[npm/index]]
 
 ---
-*Last updated: 2026-12-04 | Sources: 8 (GitHub Advisory Database records via github/advisory-database clone for the 2026 GHSA set, OSV.dev package query for npm/ws, GitHub Advisory Database entries for the published GHSA/CVE set, upstream repository security-policy page, GitHub release notes for 1.0.1 / 3.3.1 / 7.4.6 / 8.17.1, npm registry metadata, npm downloads API)*
+*Last updated: 2026-12-31 | Sources: 9 (upstream websockets/ws GHSA advisories for the 2026-12-30 / 12-31 batch, GitHub Advisory Database records via github/advisory-database clone for the 2026 GHSA set, OSV.dev package query for npm/ws, GitHub Advisory Database entries for the published GHSA/CVE set, upstream repository security-policy page, GitHub release notes for 1.0.1 / 3.3.1 / 7.4.6 / 8.17.1, npm registry metadata, npm downloads API)*
