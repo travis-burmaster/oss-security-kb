@@ -1,8 +1,8 @@
 # minimatch (npm)
 
 **Registry:** npm
-**Weekly Downloads:** ~107,981,168 (week before 2026-04-23; not refreshed 2026-12-08 because api.npmjs.org is blocked from the review environment)
-**Current Version:** 11.0.11 (`latest`, published 2026-12-07); legacy dist-tags 9.0.9, 8.0.7, 7.4.9, 6.2.3, 5.1.9, 4.2.6, 3.1.5
+**Weekly Downloads:** ~107,981,168 (week before 2026-04-23; not refreshed 2027-01-01 because api.npmjs.org is blocked from the review environment)
+**Current Version:** 11.0.33 (`latest`, published 2026-12-31); legacy dist-tags 9.0.9, 8.0.7, 7.4.9, 6.2.3, 5.1.9, 4.2.6, 3.1.5
 **Repository:** https://github.com/isaacs/minimatch
 **Security Contact:** GitHub Security Advisories
 **Disclosure Policy:** https://github.com/isaacs/minimatch/security/advisories
@@ -12,6 +12,7 @@
 
 | Date | Auditor | Scope | Methodology | Findings | Source |
 |------|---------|-------|-------------|----------|--------|
+| 2027-01-01 | OSS Security KB | advisory update | GHSA database lookup (sparse clone of github/advisory-database, current to 2027-01-01 03:40 UTC) + npm registry metadata | 5 new advisories mapped (published 2026-12-30 / 12-31), all 11.x-only: a residual of the `mergeRows` quadratic-compile fix, two more matcher-cache poisoning paths, and two memory-retention flaws (DFA cache eviction bypass, cache weight ignoring `optimizationLevel: 2` rows). Fix floor moves from 11.0.10 to 11.0.25. | [github/advisory-database](https://github.com/github/advisory-database), [npm registry](https://registry.npmjs.org/minimatch) |
 | 2026-12-08 | OSS Security KB | advisory update | GHSA database lookup (sparse clone of github/advisory-database, 2025-2026 reviewed records) + npm registry metadata | 5 new advisories mapped (2026-10-30 to 2026-12-04): globparts amplification, `escape()` contract break, quadratic compile, cache memory exhaustion, `__proto__` cache poisoning. Four are 11.x-only regressions or need 11.x to fix; GHSA lists no fix on the 7.x to 10.x lines for two of them. Severity labels for CVE-2026-26996 and CVE-2026-27903 corrected to GHSA's current High. | [github/advisory-database](https://github.com/github/advisory-database), [npm registry](https://registry.npmjs.org/minimatch) |
 | 2026-04-23 | OpenClaw recurring review | package gap review / new page | public-source curation (OSV.dev package query, GitHub Advisory Database records, upstream advisory pages / fix references, upstream changelog, GitHub releases API, npm registry metadata, npm downloads API) | Added a new KB page mapping 5 published ReDoS records; the public history clusters tightly around regex/backtracking hardening in glob, extglob, and GLOBSTAR processing. | [oss-security-kb](https://github.com/travis-burmaster/oss-security-kb) |
 
@@ -23,6 +24,11 @@ Severity is the GitHub Advisory Database label; a CVSS 3.1 score is shown where 
 
 | CVE / Issue | Severity | Description | Fixed in | Source |
 |-------------|----------|-------------|----------|--------|
+| GHSA-69rp-mmxg-f33g / CVE-2026-162208 | Moderate — CVSS 3.1 5.9 | DFA cache eviction bypass: the bundled matching engine from `@isaacs/nonrecursive-glob-match` checks its transition-cache budget only when it creates a new state, so untrusted non-ASCII characters that lead to existing states are retained across calls without eviction. Reachable with fixed, trusted patterns and untrusted strings to match; the advisory reports about 90 MB retained from four patterns and 6,400 file names, and a fatal allocation error under a 64 MiB heap. CWE-770. Published 2026-12-31. Affected: >= 11.0.0, < 11.0.23 (also `@isaacs/nonrecursive-glob-match` >= 1.0.1, < 1.1.11). | 11.0.23 | [GHSA-69rp-mmxg-f33g](https://github.com/advisories/GHSA-69rp-mmxg-f33g) |
+| GHSA-x3pc-7mcg-p4r2 / CVE-2026-162209 | Moderate — CVSS 3.1 5.9 | The cache weight added in 11.0.8 (the CVE-2026-140007 fix) ignores rows produced by the `optimizationLevel: 2` preprocessor: a 144-byte pattern with 14 `**/..` pairs weighs 289 but expands to 16,384 rows, retaining about 50 MB per cached entry. The advisory crashed a 256 MB-heap HTTP service with six small requests. CWE-400 / CWE-770. Published 2026-12-31. Affected: >= 11.0.8, < 11.0.14. | 11.0.14 | [GHSA-x3pc-7mcg-p4r2](https://github.com/advisories/GHSA-x3pc-7mcg-p4r2) |
+| GHSA-2mvf-44v5-7m6v / CVE-2026-162249 | Low — CVSS 3.1 3.7 | Incomplete fix for the `__proto__` cache poisoning (GHSA-3924-r96c-gp9w): options passed through a `minimatch.defaults()` function have their `__proto__` key turned into a real prototype by `ext()`, and `optionsKey()`'s JSON key leaves out inherited options that the cached matcher still uses, so a later caller can get, for example, a case-insensitive matcher. Does not modify `Object.prototype`. CWE-1321. Published 2026-12-30. Affected: >= 11.0.6, < 11.0.11. | 11.0.11 | [GHSA-2mvf-44v5-7m6v](https://github.com/advisories/GHSA-2mvf-44v5-7m6v) |
+| GHSA-49wm-jrhm-7jr8 / CVE-2026-162211 | Low — CVSS 3.1 3.7 | Cache poisoning through `optionsKey()` value coercion: `JSON.stringify` writes `null`, `NaN` and `±Infinity` all as `null`, so a call with `maxGlobstarRecursion` or `braceExpandMax` set to `Infinity` (for example `1e999` from attacker JSON) fills the cache entry a later call using `null` reads, changing its match result. CWE-1289. Published 2026-12-30. Affected: >= 11.0.3, < 11.0.12. | 11.0.12 | [GHSA-49wm-jrhm-7jr8](https://github.com/advisories/GHSA-49wm-jrhm-7jr8) |
+| GHSA-p9q2-3w37-w9wr / CVE-2026-162207 | Moderate — CVSS 3.1 5.9 | Residual of the `mergeRows` quadratic-compile fix (GHSA-cf2h-pxjq-68xw): under default options `mergeRows()` recomputes the full key matrix inside its per-column loop. The advisory reports a single 6.5 KB pattern blocking the event loop for about 3.8 s on 11.0.23, and the pattern is too heavy to cache, so every repeat pays again. CWE-407. Published 2026-12-30. Affected: >= 11.0.0, < 11.0.25. | 11.0.25 | [GHSA-p9q2-3w37-w9wr](https://github.com/advisories/GHSA-p9q2-3w37-w9wr) |
 | GHSA-3924-r96c-gp9w / CVE-2026-141514 | Low — CVSS 3.1 3.7 | A `__proto__` key in the `options` object poisons the module-global matcher cache: `optionsKey()` weights it like no options, while `copyOptions()` re-parents the copy onto the attacker's prototype. One caller can flip case-sensitivity of the cached matcher for every later caller using the same pattern. CWE-1321. Published 2026-12-04. Affected: >= 11.0.6, < 11.0.10. | 11.0.10 | [GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w) |
 | GHSA-cf2h-pxjq-68xw / CVE-2026-140008 | High (CVSS 4.0 vector only) | Regression in 11.0.0 `mergeRows()`: compile time is quadratic in the number of wildcard-only path parts, so one uncached long pattern (up to the 64 KB limit) can block the event loop for seconds. CWE-407. Published 2026-12-01. Affected: >= 11.0.0, < 11.0.7. | 11.0.7 | [GHSA-cf2h-pxjq-68xw](https://github.com/advisories/GHSA-cf2h-pxjq-68xw) |
 | GHSA-hqmv-qgp3-jx75 / CVE-2026-140007 | Moderate — CVSS 3.1 5.9 | The 256-entry module-level cache added in 11.0.3 is bounded by entry count only, and each compiled object can retain up to 100,000 expanded rows; a few small unique untrusted patterns passed to `minimatch()` can exhaust memory. CWE-400. Published 2026-12-01. Affected: >= 11.0.3, < 11.0.8. | 11.0.8 | [GHSA-hqmv-qgp3-jx75](https://github.com/advisories/GHSA-hqmv-qgp3-jx75) |
@@ -41,6 +47,7 @@ Severity is the GitHub Advisory Database label; a CVSS 3.1 score is shown where 
 
 ## Security Posture Notes
 
+- **Late-December 2026 batch:** five more records published 2026-12-30 / 12-31, all affecting 11.x only. Four are follow-ups to earlier 11.x fixes (the `mergeRows` fix, the `__proto__` cache fix, and the cache-weight limit) or to the bundled `@isaacs/nonrecursive-glob-match` engine. One, the DFA cache eviction bypass (CVE-2026-162208), is reachable with fixed, trusted patterns and only untrusted strings to match, which widens exposure beyond callers that accept untrusted patterns. 11.0.33 was `latest` on 2027-01-01, after more than twenty patch releases in December.
 - **October to December 2026 (11.x line):** minimatch 11.0.0 shipped on 2026-10-27 and reached 11.0.11 by 2026-12-07. Five advisories followed. Three are regressions introduced in 11.x itself (quadratic `mergeRows`, the new matcher cache's memory growth, and `__proto__` cache-key poisoning), so the rewrite that shipped 11.0.0 added new attack surface while closing old ReDoS paths. The other two (globparts amplification, `escape()` contract break) reach back to 7.x, and the GHSA records list fixes only on 11.x.
 - The history is no longer purely ReDoS: alongside algorithmic-complexity DoS, the 2026-12 records add an output-correctness flaw in `escape()` (CWE-116) and a prototype-pollution-style cache poisoning (CWE-1321).
 - Before 2026-10, the public advisory history was unusually consistent: every published record was a ReDoS finding.
@@ -54,7 +61,7 @@ Severity is the GitHub Advisory Database label; a CVSS 3.1 score is shown where 
 
 ## Recommendations for Developers
 
-1. **Move to minimatch 11.0.10 or later** (11.0.11 was `latest` on 2026-12-08). That is the only line with fixes for all ten mapped advisories. If you consume 7.x to 10.x (directly or through glob), GHSA lists no in-line fix for CVE-2026-118764 or CVE-2026-140006.
+1. **Move to minimatch 11.0.25 or later** (11.0.33 was `latest` on 2027-01-01). That is the only line with fixes for all fifteen mapped advisories; 11.0.10 to 11.0.24 are affected by between one and five of the late-December records. If you consume 7.x to 10.x (directly or through glob), GHSA lists no in-line fix for CVE-2026-118764 or CVE-2026-140006.
 2. **If you cannot leave an older line**, take at least `3.1.4`, `4.2.5`, `5.1.8`, `6.2.2`, `7.4.8`, `8.0.6`, `9.0.7` or `10.2.3` for the February 2026 ReDoS fixes. The 3.x to 6.x lines fall outside the affected ranges of the October to December 2026 records.
 3. **Do not rely on `minimatch.escape()` below 11.0.8** to make untrusted file names safe to use as patterns.
 4. **Avoid feeding untrusted user input into glob-pattern APIs**. The public record here is entirely about crafted-pattern complexity, so treat the pattern itself as a sensitive input surface.
@@ -71,6 +78,7 @@ Severity is the GitHub Advisory Database label; a CVSS 3.1 score is shown where 
 
 - Has upstream published any broader guidance on safe use of complex or user-influenced glob patterns beyond the advisory text and fix commits?
 - Which high-download downstream packages still pin pre-2026 patch lines in practice?
+- Which other packages depend on `@isaacs/nonrecursive-glob-match` directly and need its 1.1.11 fix for CVE-2026-162208, separately from minimatch?
 - Will upstream backport the CVE-2026-118764 and CVE-2026-140006 fixes to the `legacy-v7` / `legacy-v9` lines or to 10.x? glob 10.5.0 depends on `minimatch ^9.0.4` and glob 13.0.7 on `^10.2.2` (npm registry metadata, 2026-12-08), so those glob lines inherit the unfixed ranges.
 - Would future public research show additional distinct pattern families beyond repeated wildcards, multiple `GLOBSTAR` segments, and nested `*()` extglobs?
 
@@ -83,4 +91,4 @@ Severity is the GitHub Advisory Database label; a CVSS 3.1 score is shown where 
 - [[npm/index]]
 
 ---
-*Last updated: 2026-12-08 | Sources: 15 (5 GHSA records added 2026-12-08: GHSA-3924-r96c-gp9w, GHSA-cf2h-pxjq-68xw, GHSA-hqmv-qgp3-jx75, GHSA-c859-jr93-m5j4, GHSA-g3hv-75wg-m249; npm registry metadata 2026-12-08; OSV.dev package query for npm/minimatch, 5 public GitHub Advisory Database / repository advisory records for the published GHSA/CVE set, upstream changelog, GitHub releases API, npm registry metadata, npm downloads API)*
+*Last updated: 2027-01-01 | Sources: 21 (5 GHSA records added 2027-01-01: GHSA-69rp-mmxg-f33g, GHSA-x3pc-7mcg-p4r2, GHSA-2mvf-44v5-7m6v, GHSA-49wm-jrhm-7jr8, GHSA-p9q2-3w37-w9wr; npm registry metadata 2027-01-01; 5 GHSA records added 2026-12-08: GHSA-3924-r96c-gp9w, GHSA-cf2h-pxjq-68xw, GHSA-hqmv-qgp3-jx75, GHSA-c859-jr93-m5j4, GHSA-g3hv-75wg-m249; npm registry metadata 2026-12-08; OSV.dev package query for npm/minimatch, 5 public GitHub Advisory Database / repository advisory records for the published GHSA/CVE set, upstream changelog, GitHub releases API, npm registry metadata, npm downloads API)*

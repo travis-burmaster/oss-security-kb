@@ -50,10 +50,10 @@
 - [[npm/form-data]] — multipart request builder · advisory mapped · 2025 predictable-boundary fix across 2.x, 3.x, and 4.x
 - [[npm/got]] — HTTP client · advisory mapped · redirect-to-UNIX-socket boundary flaw fixed in 11.8.5 and 12.1.0
 - [[npm/glob-parent]] — glob utility dependency · advisory mapped · two ReDoS fixes across 5.1.2 and 6.0.1
-- [[npm/glob]] — glob CLI/library package · advisory mapped · CLI `-c` / `--cmd` command-injection flaw fixed in 10.5.0 / 11.1.0, plus 3 library advisories (2026-10 to 2026-12) fixed in 14.0.6
+- [[npm/glob]] — glob CLI/library package · advisory mapped · CLI `-c` / `--cmd` command-injection flaw fixed in 10.5.0 / 11.1.0, plus 7 library advisories (2026-10 to 2026-12, 4 published 2026-12-30 / 12-31); 15.0.14 clears all, `v14-legacy` 14.0.9 still affected by 2
 - [[npm/undici]] — modern HTTP client / fetch foundation · advisory mapped · 56 advisories: redirect leakage, CRLF / cookie injection, TLS validation bypasses through dropped dispatcher options, cache cross-user disclosure and WebSocket / decompression DoS through the 2026-10-27 batch (fixed 8.12.2 / 7.30.1 / 6.29.1; no 5.x fixes)
 - [[npm/jsonwebtoken]] — JWT verification surface · advisory mapped · 9.0.0 security watershed and one rejected CVE to interpret carefully
-- [[npm/js-yaml]] — YAML parser · audit ingested · historical RCE plus 2026 alias-expansion DoS finding
+- [[npm/js-yaml]] — YAML parser · advisory mapped + audit ingested · historical RCE, 2025 merge prototype pollution, 9 DoS records 2026-06 to 2026-12 (5 High); 3.15.3 / 4.3.3 / 5.4.1 clear all; plus maintainer-disputed alias-expansion audit finding
 - [[npm/serialize-javascript]] — serialization helper · advisory mapped · recurring XSS / code-injection boundary bugs plus 2026 CPU-exhaustion DoS
 - [[npm/loader-utils]] — webpack ecosystem utility · advisory mapped · 2022 ReDoS pair plus prototype-pollution fixes across 1.x, 2.x, and 3.x
 - [[npm/lodash]] — utility library · advisory mapped · prototype pollution, ReDoS, and template-injection history
@@ -63,7 +63,7 @@
 - [[npm/morgan]] — HTTP request logger · advisory mapped · 2019 format-compilation code injection fixed in 1.9.1
 - [[npm/multer]] — multipart upload middleware · advisory mapped · dense 2025-2026 DoS fix train from 2.0.0 through 2.1.1
 - [[npm/mime]] — MIME lookup utility · advisory mapped · historical ReDoS fixed in 1.4.1 and 2.0.3
-- [[npm/minimatch]] — foundational glob matcher · advisory mapped · repeated ReDoS / backtracking hardening across many major lines through 10.2.3, plus 5 advisories 2026-10 to 2026-12 fixed only on 11.x (11.0.10+)
+- [[npm/minimatch]] — foundational glob matcher · advisory mapped · repeated ReDoS / backtracking hardening across many major lines through 10.2.3, plus 10 advisories 2026-10 to 2026-12 fixed only on 11.x (11.0.25+ clears all)
 - [[npm/minimist]] — tiny CLI parser with outsized transitive blast radius
 - [[npm/react-router]] — routing framework/library · advisory mapped · 26 advisories: mode-sensitive cache poisoning, SSR / RSC XSS, open-redirect bypasses, CSRF and manifest DoS through the 2026-12-01 batch (fixed 7.18.5 / 8.5.1); 4 list no 6.x fix
 - [[npm/nanoid]] — ID generator · advisory mapped · collision/predictability flaws fixed in 3.1.31, 3.3.8, and 5.0.9
