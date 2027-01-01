@@ -1,6 +1,6 @@
 # OSS Security KB — Master Index
 
-*340 tracked pages across 9 ecosystems. Last updated: 2026-12-31.*
+*340 tracked pages across 9 ecosystems. Last updated: 2027-01-01.*
 
 ## npm (100)
 
@@ -66,9 +66,10 @@
 - [[npm/socket.io]] — real-time WebSocket framework · advisory mapped · credential-fixation, header-injection, and resource-exhaustion history through 4.6.2
 - [[npm/tar]] — tar archive library · advisory mapped · 59 advisories; 2026-12 batches mostly fixed only in breaking 8.x (8.2.2 clears all), leaving 7.5.24 affected by 33; 2026-12-29 / 12-30 batch of 15 adds parser differentials and an 8.x memory disclosure
 - [[npm/node-tar]] — (alias for npm/tar) · see [[npm/tar]]
-- [[npm/glob]] — file-globbing library · advisory mapped · CLI command injection (fixed 10.5.0 / 11.1.0) plus 3 library advisories 2026-10 to 2026-12 (AbortSignal bypass, `ignore` bypass / DoS); fixed 14.0.6, no 13.x fix for two
+- [[npm/glob]] — file-globbing library · advisory mapped · 8 advisories: CLI command injection (fixed 10.5.0 / 11.1.0) plus 7 library records 2026-10 to 2026-12 (AbortSignal bypass, `ignore` bypasses / DoS, `childrenIgnored()` bypass, `includeChildMatches` ignore injection); 15.0.14 clears all, no 14.x fix for two
+- [[npm/js-yaml]] — YAML parser · advisory mapped + audit ingested · 13 advisories incl. 9 DoS records 2026-06 to 2026-12 (merge keys, `!!omap`, flow collections, alias fan-out heap exhaustion CVE-2026-162278); 3.15.3 / 4.3.3 / 5.4.1 clear all; maintainer-disputed alias-expansion audit finding
 - [[npm/micromatch]] — glob matching · advisory mapped · ReDoS history through 4.0.8
-- [[npm/minimatch]] — glob matching · advisory mapped · 10 advisories: ReDoS history plus 5 records 2026-10 to 2026-12 (11.x regressions, `escape()` flaw, cache poisoning); all fixed only in 11.0.10+
+- [[npm/minimatch]] — glob matching · advisory mapped · 15 advisories: ReDoS history plus 10 records 2026-10 to 2026-12 (11.x regressions, `escape()` flaw, cache poisoning, memory retention); all fixed only in 11.0.25+
 - [[npm/ansi-regex]] — ANSI escape code matching · advisory mapped · ReDoS history through 6.0.1 / 5.0.1
 - [[npm/semver]] — semantic version parsing · audit ingested · 3 ReDoS advisories incl. CVE-2026-137201 range-parsing ReDoS (2026-12-15, fixed 7.8.6 / 6.3.2 / 5.7.3)
 - [[npm/tough-cookie]] — cookie parsing · advisory mapped · prototype-pollution history through 4.1.3
