@@ -1,6 +1,6 @@
 # OSS Security KB — Master Index
 
-*340 tracked pages across 9 ecosystems. Last updated: 2027-01-01.*
+*341 tracked pages across 9 ecosystems. Last updated: 2027-01-02.*
 
 ## npm (100)
 
@@ -183,7 +183,7 @@
 - [[dotnet/Microsoft.NET.Framework]] — Microsoft .NET Framework (classic Windows ASP.NET, 3.5 / 4.6.2–4.8.1) · advisory mapped · CVE-2026-142748 ("NemesIIS") Critical CWE-94 RCE in ASP.NET dynamic compilation (**CISA KEV 2026-12-09**, ransomware: Known, BOD 26-04); fixed in Dec 2026 updates (reboot required)
 - [[dotnet/Microsoft.IIS]] — Microsoft Internet Information Services (Windows IIS) · advisory mapped · CVE-2026-105519 High CWE-41 path-equivalence RCE with ASP.NET Forms auth (**CISA KEV 2026-12-10**, BOD 26-04); fixed in 2026-12-10 out-of-band updates (reboot required)
 
-## Python / PyPI (38)
+## Python / PyPI (39)
 
 - [[python/gpustack]] — GPU cluster manager and model-serving control plane · advisory mapped · 4 advisories 2026: loopback-trust admin bypass CVE-2026-102895 (Critical, exploited, CISA KEV 2026-11-09, fixed 2.2.0), unauthenticated SAML bypass CVE-2026-102894 (Critical), Kubernetes proxy authz gap and worker log exposure; upgrade to 2.2.2+
 - [[python/litellm]] — LLM gateway/proxy package · advisory mapped · 2024-2026 proxy auth-bypass / SSTI / SQLi / MCP command-injection history (4 CVEs on CISA KEV, fixes through 1.100.4) plus March 2026 malicious PyPI release incident
@@ -208,6 +208,7 @@
 - [[python/redis]] — Redis client / redis-py · advisory mapped · async connection-cancellation race-condition data-leak chain fixed through 4.4.4 / 4.5.4
 - [[python/httpx]] — async/sync Python HTTP client · advisory mapped · URL input-validation history with duplicate-advisory discrepancy
 - [[python/h11]] — pure-Python HTTP/1.1 state machine · advisory mapped · malformed chunked-transfer parsing / request-smuggling boundary fixed in 0.16.0
+- [[python/orjson]] — fast Rust-backed JSON library · advisory mapped · 5 advisories incl. four December 2026 Trail of Bits disclosures (Critical compact-serializer heap overflow CVE-2026-120506, key-cache hash-collision field confusion CVE-2026-111182) with no fixed release as of 3.13.0; recursion DoS fixed 3.11.6
 - [[python/urllib3]] — foundational Python HTTP transport library · advisory mapped · redirect, TLS, parser, and decompression-security history
 - [[python/cryptography]] — foundational Python cryptography library · advisory mapped · primitive, X.509/PKCS, buffer-boundary, and bundled-OpenSSL wheel history
 - [[python/paramiko]] — Python SSH2 protocol library · advisory mapped · server-mode auth bypasses, private-key file race, SSH Terrapin, and 2026 SHA-1 algorithm record
@@ -348,7 +349,7 @@
 - [[linux/openssh]] — remote access daemon · advisory mapped · ssh-agent PKCS#11 RCE, regreSSHion SIGALRM race, Terrapin prefix truncation, and VerifyHostKeyDNS MITM history through 9.9p2; 2026 fix train through 10.6p2 (sshhole musl/no-PAM password bypass on CISA KEV, UAF, sftp/scp path traversal, compression and GSSAPI issues)
 - [[linux/bash]] — GNU Bash · advisory mapped · Shellshock cluster (CVE-2014-6271 Critical CVSS 9.8) and heap-buffer overflow (CVE-2022-3715 Critical CVSS 9.8); fixed through bash 5.2
 - [[linux/curl]] — data transfer tool · advisory mapped · all 78 upstream advisories from 2025-2026 through 8.23.0 (incl. High CVE-2026-92392 HTTP/2 upload UAF) plus SOCKS5 heap overflow and earlier history
-- [[linux/glibc]] — GNU C Library · advisory mapped · GHOST, getaddrinfo overflow, Looney Tunables LPE (CISA KEV), plus all 32 upstream 2026 advisories (GLIBC-SA-2026-0001 to 0032) incl. ld.so $ORIGIN LPE and gettext LANGUAGE traversal
+- [[linux/glibc]] — GNU C Library · advisory mapped · GHOST, getaddrinfo overflow, Looney Tunables LPE (CISA KEV), plus all 37 upstream 2026 advisories (GLIBC-SA-2026-0001 to 0037) incl. December 2026 OUTPUT_CHARSET setuid root escalation CVE-2026-136270, ld.so $ORIGIN LPE and gettext / catopen locale traversal; only CVE-2026-146837 still lacks a fix commit
 - [[linux/nginx]] — dominant web server and reverse proxy · advisory mapped · 37 CVEs fixed in 2026 through 1.31.10 / 1.30.8 (2026-11-23 `ssl_early_data` DoS CVE-2026-132779 added 2026-12-08), including the 2026-11-18 "nginx2root" HTTP/2, HTTP/3 and mail use-after-free / overflow cluster (CVE-2026-123007 and four others), the exploited "NGINX Rift" rewrite overflow (CVE-2026-42945), plus historical range-filter, resolver and MP4-module history
 - [[linux/openjdk]] — OpenJDK / Java SE runtime (openjdk-* distro packages, Corretto, Temurin) · advisory mapped · 87 CVEs fixed in 2026 from the January CPU through the 2026-11-17 out-of-band release, including Java4Shell (CVE-2026-114938, HotSpot compiler heap overflow, CVSS 8.1) and two Critical java.security fixes (CVE-2026-91403, CVE-2026-114820); 13 older Java SE CVEs on CISA KEV
 - [[linux/php]] — PHP language runtime (php-src; php8.x distro packages, PHP-FPM, PHP-CGI) · advisory mapped · 52 CVEs fixed in 2026 releases through 8.5.13 / 8.4.28 / 8.3.37 / 8.2.36 (2026-11-19), including the PHP2Shell bailout pair on CISA KEV (CVE-2026-109618, CVE-2026-109619) and the November session, timezone-cache and PHP-FPM / PHP-CGI fixes
